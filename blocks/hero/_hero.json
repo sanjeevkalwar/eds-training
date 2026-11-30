@@ -229,6 +229,28 @@
         },
         {
           "component": "select",
+          "name": "classes_titleunderline",
+          "label": "Title underline",
+          "description": "Red line below the title. Variant default: shown for With tabs only",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Variant default",
+              "value": ""
+            },
+            {
+              "name": "Underline",
+              "value": "title-underline"
+            },
+            {
+              "name": "No underline",
+              "value": "title-no-underline"
+            }
+          ]
+        },
+        {
+          "component": "select",
           "name": "classes_textcolor",
           "label": "Text color theme",
           "description": "Variant default: Black, or Plum for Hero split",
@@ -250,6 +272,58 @@
             {
               "name": "Charcoal",
               "value": "text-charcoal"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "classes_button1",
+          "label": "Primary button style",
+          "description": "Variant default: Primary then Secondary; Secondary then Tertiary for No image; Tertiary for With tabs (also used for the buttons in every tab)",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Variant default",
+              "value": ""
+            },
+            {
+              "name": "Primary (filled red button)",
+              "value": "button1-primary"
+            },
+            {
+              "name": "Secondary (outlined button)",
+              "value": "button1-secondary"
+            },
+            {
+              "name": "Tertiary (arrow link)",
+              "value": "button1-tertiary"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "classes_button2",
+          "label": "Secondary button style",
+          "description": "Variant default: Primary then Secondary; Secondary then Tertiary for No image; Tertiary for With tabs (also used for the buttons in every tab)",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Variant default",
+              "value": ""
+            },
+            {
+              "name": "Primary (filled red button)",
+              "value": "button2-primary"
+            },
+            {
+              "name": "Secondary (outlined button)",
+              "value": "button2-secondary"
+            },
+            {
+              "name": "Tertiary (arrow link)",
+              "value": "button2-tertiary"
             }
           ]
         },

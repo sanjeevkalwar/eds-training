@@ -9,6 +9,8 @@
  * The description keeps the field name "text" so content authored before the separate fields
  * existed (heading, text and links in that one rich text field) still renders. Cells are read
  * by their content: the first heading is the title, paragraphs holding only links are buttons.
+ * Button styles (primary, secondary, tertiary) come from the block options button1-* and
+ * button2-*, or else from the variant.
  */
 
 let heroCount = 0;
@@ -103,12 +105,29 @@ function extractLinks(el) {
   });
 }
 
+const CTA_STYLES = ['primary', 'secondary', 'tertiary'];
+
+/**
+ * Returns the style of the first and second button: the button style options
+ * (block classes button1-* and button2-*) or else the variant default.
+ * @param {Element} block The block element
+ * @returns {string[]} The styles of button 1 and button 2
+ */
+function getCtaStyles(block) {
+  let defaults = ['primary', 'secondary'];
+  if (block.classList.contains('with-tabs')) defaults = ['tertiary', 'tertiary'];
+  else if (block.classList.contains('no-image')) defaults = ['secondary', 'tertiary'];
+  return defaults.map((fallback, i) => CTA_STYLES
+    .find((style) => block.classList.contains(`button${i + 1}-${style}`)) || fallback);
+}
+
 /**
  * Builds the hero content (title, description, CTAs) from the authored cells.
  * @param {Element[]} cells The content cells, in authored order
+ * @param {string[]} ctaStyles The styles of the first and the following buttons
  * @returns {Element} The content container
  */
-function buildContent(cells) {
+function buildContent(cells, ctaStyles) {
   const content = createElement('div', 'hero-content');
   let title;
   let description;
@@ -151,7 +170,7 @@ function buildContent(cells) {
   if (links.length) {
     const ctas = createElement('div', 'hero-ctas');
     links.forEach((a, i) => {
-      a.classList.add(i === 0 ? 'hero-cta-primary' : 'hero-cta-secondary');
+      a.classList.add(`hero-cta-${ctaStyles[Math.min(i, ctaStyles.length - 1)]}`);
       ctas.append(a);
     });
     content.append(ctas);
@@ -233,7 +252,7 @@ function buildTabs(block, stage, inner, tabRows, sharedPicture) {
       const picture = tab.picture || fallbackPicture?.cloneNode(true);
       if (picture) panel.append(createMedia(picture));
     }
-    const content = buildContent(tab.contentCells);
+    const content = buildContent(tab.contentCells, getCtaStyles(block));
     panel.append(content);
     panels.append(panel);
     panelEls.push(panel);
@@ -335,6 +354,6 @@ export default function decorate(block) {
 
   if (picture && !isNoImage) stage.prepend(createMedia(picture));
   else block.classList.add('hero-no-media');
-  inner.append(buildContent(contentCells));
+  inner.append(buildContent(contentCells, getCtaStyles(block)));
   block.replaceChildren(stage);
 }

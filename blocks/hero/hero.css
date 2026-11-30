@@ -10,6 +10,10 @@
  *               image-right (default) or image-left, image-40 (default) or image-50
  * Width: contained (default, max content width) or full-width (whole screen width)
  * Content background themes (no-image and split): bg-grey, bg-sand, bg-blush, bg-white, bg-plum
+ * Button styles: button1-primary|secondary|tertiary, button2-primary|secondary|tertiary
+ *   (no class: variant default; Default and Hero split: primary + secondary,
+ *    No image: secondary + tertiary, With tabs: tertiary)
+ * Title underline: title-underline (any variant), title-no-underline (also removes the With tabs one)
  * Text color themes: title-plum, title-red, title-deep-plum, title-black,
  *                    text-black, text-plum, text-charcoal (no class: the variant's own colors)
  * Breakpoints: mobile up to 767px, tablet 768px to 1023px, desktop from 1024px
@@ -44,7 +48,8 @@
   --hero-tab-active-text-color: var(--hero-color-charcoal);
   --hero-tablist-bg-color: var(--hero-color-white);
 
-  /* CTAs: the first link is primary, every other link is secondary */
+  /* CTA styles: primary (filled), secondary (outlined), tertiary (arrow link);
+     the button style options pick one per button, otherwise the variant default applies */
   --hero-cta-primary-bg-color: var(--hero-color-red);
   --hero-cta-primary-text-color: var(--hero-color-white);
   --hero-cta-primary-border-color: transparent;
@@ -57,6 +62,8 @@
   --hero-cta-secondary-hover-bg-color: var(--hero-color-red);
   --hero-cta-secondary-hover-text-color: var(--hero-color-white);
   --hero-cta-secondary-hover-border-color: var(--hero-color-red);
+  --hero-cta-tertiary-text-color: var(--hero-text-color);
+  --hero-cta-tertiary-arrow-color: var(--hero-accent-color);
 
   /* typography */
   --hero-title-font-family: "Superior Title", georgia, "Times New Roman", serif;
@@ -110,6 +117,7 @@
   --hero-cta-border-width: 2px;
   --hero-accent-line-width: 4px;
   --hero-accent-line-gap: var(--hero-space-2xs);
+  --hero-title-underline-color: var(--hero-accent-color);
   --hero-arrow-size: 16px;
   --hero-tabs-min-height: 380px;
   --hero-tab-gap: 4px;
@@ -320,11 +328,7 @@
   --hero-cta-font-weight: 700;
   --hero-cta-line-height: 24px;
   --hero-cta-text-transform: none;
-  --hero-cta-primary-bg-color: var(--hero-color-white);
-  --hero-cta-primary-text-color: var(--hero-color-black);
-  --hero-cta-primary-border-color: var(--hero-color-black);
-  --hero-cta-primary-hover-bg-color: var(--hero-color-red);
-  --hero-cta-primary-hover-border-color: transparent;
+  --hero-cta-secondary-hover-border-color: transparent;
 
   background-color: var(--hero-no-image-bg-color);
 }
@@ -347,6 +351,12 @@
 
 .hero.no-image .hero-content > .hero-title {
   width: 100%;
+}
+
+/* centered title: the underline is as wide as the title text */
+.hero.no-image.title-underline .hero-content > .hero-title {
+  width: fit-content;
+  max-width: 100%;
 }
 
 .hero.no-image .hero-content > .hero-ctas {
@@ -380,34 +390,39 @@
   aspect-ratio: 2 / 1;
 }
 
-.hero.with-tabs .hero-title::after {
+/* title underline: on by default for With tabs, on any variant with title-underline,
+   off with title-no-underline */
+.hero:is(.with-tabs, .title-underline):not(.title-no-underline) .hero-title::after {
   content: '';
   display: block;
   margin-top: var(--hero-accent-line-gap);
-  border-bottom: var(--hero-accent-line-width) solid var(--hero-accent-color);
+  border-bottom: var(--hero-accent-line-width) solid var(--hero-title-underline-color);
 }
 
-/* tab CTAs are arrow links */
-.hero.with-tabs a.hero-cta:any-link {
+/* tertiary CTA: uppercase underlined link with a red arrow (default on With tabs) */
+.hero a.hero-cta-tertiary:any-link {
   position: relative;
   border: 0;
   border-radius: 0;
   padding: 3px 0 0 22px;
   background-color: transparent;
-  color: var(--hero-text-color);
+  color: var(--hero-cta-tertiary-text-color);
   font-size: var(--hero-body-font-size);
+  font-weight: 600;
   line-height: var(--hero-body-line-height);
   text-decoration: underline 1px;
+  text-transform: uppercase;
 }
 
-.hero.with-tabs a.hero-cta:hover,
-.hero.with-tabs a.hero-cta:focus-visible {
+.hero a.hero-cta-tertiary:hover,
+.hero a.hero-cta-tertiary:focus-visible {
+  border: 0;
   background-color: transparent;
-  color: var(--hero-text-color);
+  color: var(--hero-cta-tertiary-text-color);
   text-decoration: underline 2px;
 }
 
-.hero.with-tabs a.hero-cta::before {
+.hero a.hero-cta-tertiary::before {
   content: '';
   position: absolute;
   top: 50%;
@@ -415,7 +430,7 @@
   width: var(--hero-arrow-size);
   height: var(--hero-arrow-size);
   translate: 0 -50%;
-  background-color: var(--hero-accent-color);
+  background-color: var(--hero-cta-tertiary-arrow-color);
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3Cpath d='M4.5 8h6.5M8.5 5.25 11.25 8 8.5 10.75' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
