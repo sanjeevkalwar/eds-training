@@ -565,9 +565,25 @@
         }
       },
       {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "text",
+        "label": "Description",
+        "value": "",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes"
+            },
+            "with-tabs"
+          ]
+        },
+        "description": "Text below the title. Existing hero content (heading, text and links in one field) also works here."
+      },
+      {
         "component": "text",
         "valueType": "string",
-        "name": "content_title",
+        "name": "text_title",
         "label": "Title",
         "value": "",
         "condition": {
@@ -582,7 +598,7 @@
       {
         "component": "select",
         "valueType": "string",
-        "name": "content_titleType",
+        "name": "text_titleType",
         "label": "Title heading level",
         "description": "Use Heading 1 for the hero that opens the page",
         "value": "h1",
@@ -610,24 +626,9 @@
         }
       },
       {
-        "component": "richtext",
-        "valueType": "string",
-        "name": "content_description",
-        "label": "Description",
-        "value": "",
-        "condition": {
-          "!==": [
-            {
-              "var": "classes"
-            },
-            "with-tabs"
-          ]
-        }
-      },
-      {
         "component": "aem-content",
         "valueType": "string",
-        "name": "content_link",
+        "name": "text_link",
         "label": "Primary button link",
         "condition": {
           "!==": [
@@ -641,7 +642,7 @@
       {
         "component": "text",
         "valueType": "string",
-        "name": "content_linkText",
+        "name": "text_linkText",
         "label": "Primary button text",
         "value": "",
         "condition": {
@@ -656,7 +657,7 @@
       {
         "component": "aem-content",
         "valueType": "string",
-        "name": "content_secondaryLink",
+        "name": "text_secondaryLink",
         "label": "Secondary button link",
         "condition": {
           "!==": [
@@ -670,7 +671,7 @@
       {
         "component": "text",
         "valueType": "string",
-        "name": "content_secondaryLinkText",
+        "name": "text_secondaryLinkText",
         "label": "Secondary button text",
         "value": "",
         "condition": {
@@ -710,16 +711,24 @@
         "value": ""
       },
       {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "text",
+        "label": "Tab Description",
+        "value": "",
+        "description": "Text below the title. Existing hero content (heading, text and links in one field) also works here."
+      },
+      {
         "component": "text",
         "valueType": "string",
-        "name": "content_title",
+        "name": "text_title",
         "label": "Tab Title",
         "value": ""
       },
       {
         "component": "select",
         "valueType": "string",
-        "name": "content_titleType",
+        "name": "text_titleType",
         "label": "Title heading level",
         "description": "Use Heading 1 for the hero that opens the page",
         "value": "h1",
@@ -739,35 +748,28 @@
         ]
       },
       {
-        "component": "richtext",
-        "valueType": "string",
-        "name": "content_description",
-        "label": "Tab Description",
-        "value": ""
-      },
-      {
         "component": "aem-content",
         "valueType": "string",
-        "name": "content_link",
+        "name": "text_link",
         "label": "Primary button link"
       },
       {
         "component": "text",
         "valueType": "string",
-        "name": "content_linkText",
+        "name": "text_linkText",
         "label": "Primary button text",
         "value": ""
       },
       {
         "component": "aem-content",
         "valueType": "string",
-        "name": "content_secondaryLink",
+        "name": "text_secondaryLink",
         "label": "Secondary button link"
       },
       {
         "component": "text",
         "valueType": "string",
-        "name": "content_secondaryLinkText",
+        "name": "text_secondaryLinkText",
         "label": "Secondary button text",
         "value": ""
       }

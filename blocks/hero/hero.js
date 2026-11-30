@@ -1,12 +1,14 @@
 /*
  * Hero block. Self-contained: it imports nothing from the project scripts.
  *
- * Authored rows (Universal Editor model "hero", one row per field, empty fields keep their row):
- *   image (+ alt) | title (+ heading level) | description | link (+ text) | secondary link (+ text)
- * With tabs: every "Hero Tab" item is a row with one cell per field:
- *   label | image (+ alt) | title | description | link | secondary link
- * Cells are recognised by their content, so older content (one rich text cell holding the
- * heading, text and links) still works.
+ * Authored rows (Universal Editor model "hero"):
+ *   row 1: image (+ alt)
+ *   row 2: the "text" group in one cell: description (field "text"), title (+ heading level),
+ *          primary link (+ text), secondary link (+ text)
+ * With tabs: every "Hero Tab" item is a row with the cells label | image (+ alt) | text group.
+ * The description keeps the field name "text" so content authored before the separate fields
+ * existed (heading, text and links in that one rich text field) still renders. Cells are read
+ * by their content: the first heading is the title, paragraphs holding only links are buttons.
  */
 
 let heroCount = 0;
@@ -176,10 +178,12 @@ function createMedia(picture) {
 function parseTab(row) {
   const cells = [...row.children];
   const imageCell = cells.find((cell) => cellKind(cell) === 'image');
-  let labelCell = null;
-  if (cells.length > 2 && cells[0] !== imageCell && !cells[0].children.length) {
-    [labelCell] = cells;
-  }
+  // the label is a text field: plain text, which the page loader may wrap in one paragraph
+  const [first] = cells;
+  const isPlainText = first.children.length === 0
+    || (first.children.length === 1 && first.firstElementChild.matches('p')
+      && !first.querySelector('a, picture, img'));
+  const labelCell = cells.length > 2 && first !== imageCell && isPlainText ? first : null;
   return {
     row,
     label: labelCell?.textContent.trim(),
