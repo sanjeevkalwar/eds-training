@@ -210,25 +210,47 @@ function createMedia(picture) {
   return media;
 }
 
+/** The per tab theme options, rendered as text values in the tab's label cell. */
+const TAB_THEME = /^(title-(plum|red|deep-plum|black)|text-(black|plum|charcoal)|bg-(grey|sand|blush|white|plum))$/;
+
 /**
- * Reads a Hero Tab item row: the first plain text cell is the tab label,
- * the image cell is the tab background, the other cells are the tab content.
+ * Reads a Hero Tab item row. Cells: the "label" group (tab label, background image and the
+ * tab theme options) | the "text" group (description, title) | the "ctas" group.
+ * Tabs authored before the label group existed have the cells label | image | text | ctas.
  * @param {Element} row The item row
  */
 function parseTab(row) {
   const cells = [...row.children];
-  const imageCell = cells.find((cell) => cellKind(cell) === 'image');
-  // the label is a text field: plain text, which the page loader may wrap in one paragraph
   const [first] = cells;
-  const isPlainText = first.children.length === 0
-    || (first.children.length === 1 && first.firstElementChild.matches('p')
-      && !first.querySelector('a, picture, img'));
-  const labelCell = cells.length > 2 && first !== imageCell && isPlainText ? first : null;
+  const themes = [];
+  let picture;
+  let labelCell = null;
+
+  // the first cell is the label group unless it holds the tab content (a heading or links)
+  if (cells.length > 2 && !first.querySelector(`${HEADING}, a[href]`)) {
+    labelCell = first;
+    [...labelCell.querySelectorAll('p')].forEach((p) => {
+      const value = p.textContent.trim();
+      if (TAB_THEME.test(value)) {
+        themes.push(value);
+        p.remove();
+      }
+    });
+    picture = labelCell.querySelector('picture');
+    picture?.closest('p')?.remove();
+    picture?.remove();
+  }
+
+  // older tabs: the background image is a cell of its own
+  const imageCell = cells.find((cell) => cell !== labelCell && cellKind(cell) === 'image');
+  picture = picture || imageCell?.querySelector('picture');
+
   return {
     row,
     label: labelCell?.textContent.trim(),
     labelCell,
-    picture: imageCell?.querySelector('picture'),
+    picture,
+    themes,
     contentCells: cells.filter((cell) => cell !== imageCell && cell !== labelCell),
   };
 }
@@ -265,6 +287,7 @@ function buildTabs(block, stage, inner, tabRows, sharedPicture) {
   tabs.forEach((tab, index) => {
     const panel = createElement('div', 'hero-panel');
     moveInstrumentation(tab.row, panel);
+    panel.classList.add(...tab.themes);
     panel.id = `${idPrefix}-panel-${index + 1}`;
     panel.setAttribute('role', 'tabpanel');
 

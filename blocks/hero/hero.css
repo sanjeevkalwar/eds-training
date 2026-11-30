@@ -9,7 +9,8 @@
  *   split       content panel next to an image column (not a background)
  *               image-right (default) or image-left, image-40 (default) or image-50
  * Width: contained (default, max content width) or full-width (whole screen width)
- * Content background themes (no-image and split): bg-grey, bg-sand, bg-blush, bg-white, bg-plum
+ * Content background themes (No image, Hero split, and per Hero Tab): bg-grey, bg-sand, bg-blush,
+ *   bg-white, bg-plum; title and text color themes can also be set per Hero Tab
  * CTA styles: hero-cta-primary, hero-cta-secondary, hero-cta-tertiary, set on each link by
  *   hero.js from the "CTA n style" field (older rich text links: Default and Hero split
  *   primary + secondary, No image secondary + tertiary, With tabs tertiary)
@@ -528,63 +529,86 @@
   display: none;
 }
 
-/* content background themes (block options, no-image and split); no class keeps the variant's own
-   background. They come before the text color themes, so a chosen text color still wins. */
-.hero.bg-grey {
+/* content background themes: block options (No image, Hero split) and Hero Tab options
+   (the tab's content card); no class keeps the variant's own background. They come before
+   the text color themes, so a chosen text color still wins. */
+.hero.bg-grey,
+.hero .hero-panel.bg-grey {
   --hero-no-image-bg-color: var(--hero-color-grey);
+  --hero-card-bg-color: var(--hero-color-grey);
   --hero-split-bg-color: var(--hero-color-grey);
 }
 
-.hero.bg-sand {
+.hero.bg-sand,
+.hero .hero-panel.bg-sand {
   --hero-no-image-bg-color: var(--hero-color-sand);
+  --hero-card-bg-color: var(--hero-color-sand);
   --hero-split-bg-color: var(--hero-color-sand);
 }
 
-.hero.bg-blush {
+.hero.bg-blush,
+.hero .hero-panel.bg-blush {
   --hero-no-image-bg-color: var(--hero-color-blush);
+  --hero-card-bg-color: var(--hero-color-blush);
   --hero-split-bg-color: var(--hero-color-blush);
 }
 
-.hero.bg-white {
+.hero.bg-white,
+.hero .hero-panel.bg-white {
   --hero-no-image-bg-color: var(--hero-color-white);
+  --hero-card-bg-color: var(--hero-color-white);
   --hero-split-bg-color: var(--hero-color-white);
 }
 
 /* dark background: title and text turn white */
-.hero.bg-plum {
+.hero.bg-plum,
+.hero .hero-panel.bg-plum {
   --hero-no-image-bg-color: var(--hero-color-plum);
+  --hero-card-bg-color: var(--hero-color-plum);
   --hero-split-bg-color: var(--hero-color-plum);
   --hero-title-color: var(--hero-color-white);
   --hero-text-color: var(--hero-color-white);
 }
 
-/* text color themes (block options); no class keeps the variant's own colors */
-.hero.title-plum {
+/* text color themes: block options and Hero Tab options; no class keeps the variant's own colors */
+.hero.title-plum,
+.hero .hero-panel.title-plum {
   --hero-title-color: var(--hero-color-plum);
 }
 
-.hero.title-red {
+.hero.title-red,
+.hero .hero-panel.title-red {
   --hero-title-color: var(--hero-color-red);
 }
 
-.hero.title-deep-plum {
+.hero.title-deep-plum,
+.hero .hero-panel.title-deep-plum {
   --hero-title-color: var(--hero-color-deep-plum);
 }
 
-.hero.title-black {
+.hero.title-black,
+.hero .hero-panel.title-black {
   --hero-title-color: var(--hero-color-black);
 }
 
-.hero.text-black {
+.hero.text-black,
+.hero .hero-panel.text-black {
   --hero-text-color: var(--hero-color-black);
 }
 
-.hero.text-plum {
+.hero.text-plum,
+.hero .hero-panel.text-plum {
   --hero-text-color: var(--hero-color-plum);
 }
 
-.hero.text-charcoal {
+.hero.text-charcoal,
+.hero .hero-panel.text-charcoal {
   --hero-text-color: var(--hero-color-charcoal);
+}
+
+/* a tab with its own text color: colors derived from the text color follow it */
+.hero .hero-panel {
+  --hero-cta-tertiary-text-color: var(--hero-text-color);
 }
 
 /* tablet */

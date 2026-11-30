@@ -834,7 +834,7 @@
       {
         "component": "reference",
         "valueType": "string",
-        "name": "image",
+        "name": "label_image",
         "label": "Tab background image",
         "description": "Used when the hero Tab background is Separate background per tab",
         "multi": false
@@ -842,9 +842,99 @@
       {
         "component": "text",
         "valueType": "string",
-        "name": "imageAlt",
+        "name": "label_imageAlt",
         "label": "Image alt text",
         "value": ""
+      },
+      {
+        "component": "select",
+        "name": "label_titleColor",
+        "label": "Tab title color theme",
+        "description": "Overrides the hero Title color theme for this tab. Variant default: Red",
+        "valueType": "string",
+        "value": "",
+        "options": [
+          {
+            "name": "Variant default",
+            "value": ""
+          },
+          {
+            "name": "Plum",
+            "value": "title-plum"
+          },
+          {
+            "name": "Red",
+            "value": "title-red"
+          },
+          {
+            "name": "Deep plum",
+            "value": "title-deep-plum"
+          },
+          {
+            "name": "Black",
+            "value": "title-black"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "label_textColor",
+        "label": "Tab text color theme",
+        "description": "Overrides the hero Text color theme for this tab. Variant default: Black",
+        "valueType": "string",
+        "value": "",
+        "options": [
+          {
+            "name": "Variant default",
+            "value": ""
+          },
+          {
+            "name": "Black",
+            "value": "text-black"
+          },
+          {
+            "name": "Plum",
+            "value": "text-plum"
+          },
+          {
+            "name": "Charcoal",
+            "value": "text-charcoal"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "label_contentBg",
+        "label": "Tab content background",
+        "description": "Background of this tab's content card. Variant default: White",
+        "valueType": "string",
+        "value": "",
+        "options": [
+          {
+            "name": "Variant default (white)",
+            "value": ""
+          },
+          {
+            "name": "Grey",
+            "value": "bg-grey"
+          },
+          {
+            "name": "Sand",
+            "value": "bg-sand"
+          },
+          {
+            "name": "Blush",
+            "value": "bg-blush"
+          },
+          {
+            "name": "White",
+            "value": "bg-white"
+          },
+          {
+            "name": "Plum (white text)",
+            "value": "bg-plum"
+          }
+        ]
       },
       {
         "component": "richtext",
