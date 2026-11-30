@@ -16,7 +16,7 @@
   --hero-accent-color: #eb0028;
   --hero-accent-hover-color: #5c2642;
   --hero-title-color: #5c2642;
-  --hero-text-color: var(--text-color);
+  --hero-text-color: #000;
   --hero-surface-color: #fff;
   --hero-border-color: #dadada;
   --hero-no-image-bg-color: #ebebeb;
@@ -41,11 +41,11 @@
   --hero-cta-secondary-hover-text-color: #fff;
 
   /* typography */
-  --hero-title-font-family: var(--heading-font-family);
+  --hero-title-font-family: roboto, roboto-fallback, sans-serif;
   --hero-title-font-weight: 700;
   --hero-title-font-size: 3.2rem;
   --hero-title-line-height: 4rem;
-  --hero-body-font-family: var(--body-font-family);
+  --hero-body-font-family: roboto, roboto-fallback, sans-serif;
   --hero-body-font-weight: 400;
   --hero-body-font-size: 1.6rem;
   --hero-body-line-height: 2.4rem;
@@ -56,24 +56,41 @@
   --hero-tab-line-height: 2.2rem;
   --hero-tab-font-weight: 600;
 
+  /* spacing scale (1rem = 10px) */
+  --hero-space-2xs: 1rem;
+  --hero-space-xs: 1.6rem;
+  --hero-space-s: 2rem;
+  --hero-space-m: 2.4rem;
+  --hero-space-l: 3rem;
+  --hero-space-xl: 4rem;
+  --hero-space-2xl: 4.8rem;
+  --hero-space-4xl: 8rem;
+
+  /* page layout the hero aligns with: 144rem max width, inline padding and margin below it */
+  --hero-section-max-width: 144rem;
+  --hero-section-padding-inline: 20px;
+  --hero-section-margin-inline: 4px;
+
   /* sizes and spacing */
   --hero-min-height: 40rem;
+  --hero-tabs-min-height: 38rem;
+  --hero-no-image-text-width: 100%;
   --hero-inner-padding-inline: 0;
   --hero-content-width: auto;
   --hero-content-max-width: none;
-  --hero-content-margin: var(--space-s);
-  --hero-content-padding: var(--space-m);
+  --hero-content-margin: var(--hero-space-s);
+  --hero-content-padding: var(--hero-space-m);
   --hero-content-border: 0;
-  --hero-title-margin-bottom: var(--space-xs);
-  --hero-paragraph-spacing: var(--space-xs);
-  --hero-cta-margin-top: var(--space-m);
-  --hero-cta-gap: var(--space-xs);
+  --hero-title-margin-bottom: var(--hero-space-xs);
+  --hero-paragraph-spacing: var(--hero-space-xs);
+  --hero-cta-margin-top: var(--hero-space-m);
+  --hero-cta-gap: var(--hero-space-xs);
   --hero-cta-padding: 1.5rem 3.2rem 1.4rem;
   --hero-cta-radius: 2.7rem;
   --hero-accent-line-width: 0.4rem;
-  --hero-accent-line-gap: var(--space-2xs);
+  --hero-accent-line-gap: var(--hero-space-2xs);
   --hero-tab-gap: 0.4rem;
-  --hero-tab-padding: var(--space-2xs) 0.5rem;
+  --hero-tab-padding: var(--hero-space-2xs) 0.5rem;
   --hero-tab-indicator-width: 0.3rem;
 
   position: relative;
@@ -92,7 +109,7 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
 }
 
 .hero.full-width {
-  --hero-inner-padding-inline: calc(var(--section-margin-inline) + var(--section-padding-inline));
+  --hero-inner-padding-inline: calc(var(--hero-section-margin-inline) + var(--hero-section-padding-inline));
 }
 
 /* layout */
@@ -122,7 +139,7 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
 .hero .hero-inner {
   box-sizing: border-box;
   width: 100%;
-  max-width: var(--section-max-width);
+  max-width: var(--hero-section-max-width);
   margin-inline: auto;
   padding-inline: var(--hero-inner-padding-inline);
 }
@@ -225,9 +242,8 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
   --hero-title-font-size: 4rem;
   --hero-title-line-height: 4.8rem;
   --hero-content-margin: 0;
-  --hero-content-padding: 7.2rem var(--space-m);
-  --hero-no-image-text-width: 100%;
-  --hero-cta-margin-top: var(--space-l);
+  --hero-content-padding: 7.2rem var(--hero-space-m);
+  --hero-cta-margin-top: var(--hero-space-l);
   --hero-cta-primary-bg-color: #fff;
   --hero-cta-primary-text-color: #000;
   --hero-cta-primary-border-color: #000;
@@ -261,10 +277,10 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
   --hero-title-color: var(--hero-accent-color);
   --hero-title-font-size: 2.8rem;
   --hero-title-line-height: 3.6rem;
-  --hero-title-margin-bottom: var(--space-2xs);
+  --hero-title-margin-bottom: var(--hero-space-2xs);
   --hero-content-margin: 0;
-  --hero-content-padding: var(--space-s) var(--hero-inner-padding-inline);
-  --hero-cta-margin-top: var(--space-s);
+  --hero-content-padding: var(--hero-space-s) var(--hero-inner-padding-inline);
+  --hero-cta-margin-top: var(--hero-space-s);
 }
 
 .hero.with-tabs .hero-stage {
@@ -374,7 +390,7 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
   --hero-title-color: var(--hero-split-text-color);
   --hero-text-color: var(--hero-split-text-color);
   --hero-content-margin: 0;
-  --hero-content-padding: var(--space-m) var(--space-s);
+  --hero-content-padding: var(--hero-space-m) var(--hero-space-s);
 }
 
 .hero.split .hero-stage {
@@ -411,7 +427,7 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
     --hero-title-line-height: 5rem;
     --hero-body-font-size: 2rem;
     --hero-body-line-height: 2.6rem;
-    --hero-content-padding: var(--space-l);
+    --hero-content-padding: var(--hero-space-l);
   }
 
   .hero.no-image {
@@ -419,7 +435,7 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
     --hero-title-line-height: 6.4rem;
     --hero-body-font-size: 1.6rem;
     --hero-body-line-height: 2.4rem;
-    --hero-content-padding: 7.2rem var(--space-m);
+    --hero-content-padding: 7.2rem var(--hero-space-m);
     --hero-no-image-text-width: 75%;
   }
 
@@ -429,16 +445,15 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
     --hero-body-font-size: 1.9rem;
     --hero-content-width: 100%;
     --hero-content-max-width: 65rem;
-    --hero-content-margin: var(--space-s) 0;
-    --hero-content-padding: var(--space-s);
+    --hero-content-margin: var(--hero-space-s) 0;
+    --hero-content-padding: var(--hero-space-s);
     --hero-content-border: 1px solid var(--hero-border-color);
     --hero-tab-font-size: 1.9rem;
     --hero-tab-line-height: 2.6rem;
-    --hero-tabs-min-height: 38rem;
   }
 
   .hero.with-tabs:not(.full-width) {
-    --hero-inner-padding-inline: var(--space-s);
+    --hero-inner-padding-inline: var(--hero-space-s);
   }
 
   .hero.with-tabs .hero-stage {
@@ -470,7 +485,7 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
     --hero-min-height: 27.5rem;
     --hero-title-font-size: 4.6rem;
     --hero-title-line-height: 5.6rem;
-    --hero-content-padding: 2.5rem var(--space-xl);
+    --hero-content-padding: 2.5rem var(--hero-space-xl);
   }
 }
 
@@ -478,14 +493,14 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
 @media (width >= 1024px) {
   .hero {
     --hero-content-width: 41%;
-    --hero-content-margin: var(--space-s) 6.5rem;
+    --hero-content-margin: var(--hero-space-s) 6.5rem;
   }
 
   .hero.no-image {
     --hero-title-font-size: 7.2rem;
     --hero-title-line-height: 8rem;
     --hero-content-width: auto;
-    --hero-content-padding: var(--space-4xl) var(--space-2xl);
+    --hero-content-padding: var(--hero-space-4xl) var(--hero-space-2xl);
     --hero-no-image-text-width: 45%;
   }
 
@@ -493,7 +508,7 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
     --hero-title-font-size: 4.6rem;
     --hero-title-line-height: 5.6rem;
     --hero-content-max-width: 80rem;
-    --hero-content-padding: var(--space-l);
+    --hero-content-padding: var(--hero-space-l);
   }
 
   .hero.split {
@@ -534,6 +549,6 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
 
   /* keep the tab content card off the image edge */
   .hero.with-tabs.full-width {
-    --hero-inner-padding-inline: var(--space-s);
+    --hero-inner-padding-inline: var(--hero-space-s);
   }
 }
