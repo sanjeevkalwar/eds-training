@@ -128,6 +128,7 @@
   --hero-split-min-height: 275px;
   --hero-split-image-width: 40%;
   --hero-scrollbar-width: 0px; /* stylelint-disable-line length-zero-no-unit -- set by hero.js */
+  --hero-tablist-edge: 0px; /* stylelint-disable-line length-zero-no-unit -- used in max() */
 
   /* contained (default): never wider than the max content width */
   position: relative;
@@ -145,6 +146,7 @@
    its content stays aligned with the max content width */
 .hero.full-width {
   --hero-inner-padding-inline: calc(var(--hero-section-margin-inline) + var(--hero-section-padding-inline));
+  --hero-tablist-edge: var(--hero-inner-padding-inline);
 
   width: calc(100vw - var(--hero-scrollbar-width));
   max-width: none;
@@ -437,11 +439,20 @@
 
 /* the tab bar stays within the section max width, also on a full width hero */
 .hero .hero-tablist {
+  box-sizing: border-box;
   display: flex;
   gap: var(--hero-tab-gap);
   max-width: var(--hero-section-max-width);
   margin-inline: auto;
   background-color: var(--hero-tablist-bg-color);
+}
+
+/* full width: the tab bar spans the screen in the inactive tab color,
+   the tabs stay within the section max width, aligned with the page content */
+.hero.full-width .hero-tablist {
+  max-width: none;
+  padding-inline: max(var(--hero-tablist-edge), calc((100% - var(--hero-section-max-width)) / 2));
+  background-color: var(--hero-tab-bg-color);
 }
 
 .hero .hero-tab {
@@ -729,6 +740,7 @@
   /* full width content aligns with the sections */
   .hero.full-width {
     --hero-inner-padding-inline: 0;
+    --hero-tablist-edge: 0px; /* stylelint-disable-line length-zero-no-unit -- used in max() */
   }
 
   /* keep the tab content card off the image edge; the full width background grows with the screen */
