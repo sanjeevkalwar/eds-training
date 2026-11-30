@@ -3,14 +3,15 @@
  *
  * Authored rows (Universal Editor model "hero"):
  *   row 1: image (+ alt)
- *   row 2: the "text" group in one cell: description (field "text"), title (+ heading level),
- *          primary link (+ text), secondary link (+ text)
- * With tabs: every "Hero Tab" item is a row with the cells label | image (+ alt) | text group.
+ *   row 2: the "text" group in one cell: description (field "text"), title (+ heading level)
+ *   row 3: the "ctas" group in one cell: CTA 1 link (+ text), CTA 2 link (+ text)
+ * With tabs: every "Hero Tab" item is a row with the cells label | image (+ alt) | text | ctas.
  * The description keeps the field name "text" so content authored before the separate fields
  * existed (heading, text and links in that one rich text field) still renders. Cells are read
- * by their content: the first heading is the title, paragraphs holding only links are buttons.
- * Button styles (primary, secondary, tertiary) come from the block options button1-* and
- * button2-*, or else from the variant.
+ * by their content: the first heading is the title, links (with or without a paragraph around
+ * them) are the CTAs, in order CTA 1, CTA 2.
+ * CTA styles (primary, secondary, tertiary) come from the block options cta1-* and cta2-*
+ * ("CTA 1 style", "CTA 2 style"), or else from the variant.
  */
 
 let heroCount = 0;
@@ -92,33 +93,40 @@ function createTitle(cell) {
 }
 
 /**
+ * Turns a link into a CTA element.
+ * @param {Element} a The link
+ * @returns {Element}
+ */
+function toCta(a) {
+  a.classList.remove('button', 'primary', 'secondary', 'accent');
+  a.classList.add('hero-cta');
+  if (!a.title) a.title = a.textContent.trim();
+  return a;
+}
+
+/**
  * Takes the links out of a links cell (or paragraph) as CTA elements.
  * @param {Element} el The element holding the links
  * @returns {Element[]} The links
  */
 function extractLinks(el) {
-  return [...el.querySelectorAll('a[href]')].map((a) => {
-    a.classList.remove('button', 'primary', 'secondary', 'accent');
-    a.classList.add('hero-cta');
-    if (!a.title) a.title = a.textContent.trim();
-    return a;
-  });
+  return [...el.querySelectorAll('a[href]')].map(toCta);
 }
 
 const CTA_STYLES = ['primary', 'secondary', 'tertiary'];
 
 /**
- * Returns the style of the first and second button: the button style options
- * (block classes button1-* and button2-*) or else the variant default.
+ * Returns the style of CTA 1 and CTA 2: the "CTA 1 style" and "CTA 2 style" options
+ * (block classes cta1-* and cta2-*) or else the variant default.
  * @param {Element} block The block element
- * @returns {string[]} The styles of button 1 and button 2
+ * @returns {string[]} The styles of CTA 1 and CTA 2
  */
 function getCtaStyles(block) {
   let defaults = ['primary', 'secondary'];
   if (block.classList.contains('with-tabs')) defaults = ['tertiary', 'tertiary'];
   else if (block.classList.contains('no-image')) defaults = ['secondary', 'tertiary'];
   return defaults.map((fallback, i) => CTA_STYLES
-    .find((style) => block.classList.contains(`button${i + 1}-${style}`)) || fallback);
+    .find((style) => block.classList.contains(`cta${i + 1}-${style}`)) || fallback);
 }
 
 /**
@@ -159,10 +167,16 @@ function buildContent(cells, ctaStyles) {
     }
   }
   if (description && !links.length) {
-    [...description.querySelectorAll(':scope > p')].filter(isLinksOnly).forEach((p) => {
-      links.push(...extractLinks(p));
-      p.remove();
-    });
+    // a link on its own (bare, or alone in a paragraph) is a CTA
+    [...description.children].filter((el) => el.matches('a[href]') || isLinksOnly(el))
+      .forEach((el) => {
+        if (el.matches('a')) {
+          links.push(toCta(el));
+        } else {
+          links.push(...extractLinks(el));
+          el.remove();
+        }
+      });
   }
 
   if (title) content.append(title);

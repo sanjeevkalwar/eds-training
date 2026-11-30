@@ -262,7 +262,9 @@
                   "classes_width": "contained",
                   "classes_tabbackground": "shared-background",
                   "classes_imageposition": "image-right",
-                  "classes_imagewidth": "image-40"
+                  "classes_imagewidth": "image-40",
+                  "classes_cta1style": "cta1-primary",
+                  "classes_cta2style": "cta2-secondary"
                 }
               }
             }

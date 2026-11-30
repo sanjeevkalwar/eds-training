@@ -704,8 +704,8 @@
       {
         "component": "aem-content",
         "valueType": "string",
-        "name": "text_link",
-        "label": "Primary button link",
+        "name": "ctas_cta1",
+        "label": "CTA 1 link",
         "condition": {
           "!==": [
             {
@@ -718,8 +718,8 @@
       {
         "component": "text",
         "valueType": "string",
-        "name": "text_linkText",
-        "label": "Primary button text",
+        "name": "ctas_cta1Text",
+        "label": "CTA 1 text",
         "value": "",
         "condition": {
           "!==": [
@@ -732,35 +732,31 @@
       },
       {
         "component": "select",
-        "name": "classes_button1",
-        "label": "Primary button type",
-        "description": "Variant default: Primary then Secondary; Secondary then Tertiary for No image; Tertiary for With tabs. With tabs: applies to the buttons in every tab.",
+        "name": "classes_cta1style",
+        "label": "CTA 1 style",
+        "description": "Primary: filled red button. Secondary: outlined button. Tertiary: arrow link. With tabs: applies to CTA 1 of every tab.",
         "valueType": "string",
-        "value": "",
+        "value": "cta1-primary",
         "options": [
           {
-            "name": "Variant default",
-            "value": ""
+            "name": "Primary",
+            "value": "cta1-primary"
           },
           {
-            "name": "Primary (filled red button)",
-            "value": "button1-primary"
+            "name": "Secondary",
+            "value": "cta1-secondary"
           },
           {
-            "name": "Secondary (outlined button)",
-            "value": "button1-secondary"
-          },
-          {
-            "name": "Tertiary (arrow link)",
-            "value": "button1-tertiary"
+            "name": "Tertiary",
+            "value": "cta1-tertiary"
           }
         ]
       },
       {
         "component": "aem-content",
         "valueType": "string",
-        "name": "text_secondaryLink",
-        "label": "Secondary button link",
+        "name": "ctas_cta2",
+        "label": "CTA 2 link",
         "condition": {
           "!==": [
             {
@@ -773,8 +769,8 @@
       {
         "component": "text",
         "valueType": "string",
-        "name": "text_secondaryLinkText",
-        "label": "Secondary button text",
+        "name": "ctas_cta2Text",
+        "label": "CTA 2 text",
         "value": "",
         "condition": {
           "!==": [
@@ -787,27 +783,23 @@
       },
       {
         "component": "select",
-        "name": "classes_button2",
-        "label": "Secondary button type",
-        "description": "Variant default: Primary then Secondary; Secondary then Tertiary for No image; Tertiary for With tabs. With tabs: applies to the buttons in every tab.",
+        "name": "classes_cta2style",
+        "label": "CTA 2 style",
+        "description": "Primary: filled red button. Secondary: outlined button. Tertiary: arrow link. With tabs: applies to CTA 2 of every tab.",
         "valueType": "string",
-        "value": "",
+        "value": "cta2-secondary",
         "options": [
           {
-            "name": "Variant default",
-            "value": ""
+            "name": "Primary",
+            "value": "cta2-primary"
           },
           {
-            "name": "Primary (filled red button)",
-            "value": "button2-primary"
+            "name": "Secondary",
+            "value": "cta2-secondary"
           },
           {
-            "name": "Secondary (outlined button)",
-            "value": "button2-secondary"
-          },
-          {
-            "name": "Tertiary (arrow link)",
-            "value": "button2-tertiary"
+            "name": "Tertiary",
+            "value": "cta2-tertiary"
           }
         ]
       }
@@ -878,27 +870,27 @@
       {
         "component": "aem-content",
         "valueType": "string",
-        "name": "text_link",
-        "label": "Primary button link"
+        "name": "ctas_cta1",
+        "label": "CTA 1 link"
       },
       {
         "component": "text",
         "valueType": "string",
-        "name": "text_linkText",
-        "label": "Primary button text",
+        "name": "ctas_cta1Text",
+        "label": "CTA 1 text",
         "value": ""
       },
       {
         "component": "aem-content",
         "valueType": "string",
-        "name": "text_secondaryLink",
-        "label": "Secondary button link"
+        "name": "ctas_cta2",
+        "label": "CTA 2 link"
       },
       {
         "component": "text",
         "valueType": "string",
-        "name": "text_secondaryLinkText",
-        "label": "Secondary button text",
+        "name": "ctas_cta2Text",
+        "label": "CTA 2 text",
         "value": ""
       }
     ]
