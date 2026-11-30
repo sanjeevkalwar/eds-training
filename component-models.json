@@ -360,7 +360,7 @@
         "component": "select",
         "name": "classes",
         "label": "Variant",
-        "description": "Default shows a content card on a background image. With tabs uses Hero Tab items for its content.",
+        "description": "Default: content card on a background image. With tabs: add a Hero Tab item per tab; the title, description and buttons are set on each tab.",
         "valueType": "string",
         "value": "",
         "options": [
@@ -565,12 +565,114 @@
         }
       },
       {
-        "component": "richtext",
-        "name": "text",
-        "value": "",
-        "label": "Content",
-        "description": "Heading, description and links. A paragraph that holds only links becomes buttons: the first is primary, the others are secondary.",
+        "component": "text",
         "valueType": "string",
+        "name": "content_title",
+        "label": "Title",
+        "value": "",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes"
+            },
+            "with-tabs"
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "content_titleType",
+        "label": "Title heading level",
+        "description": "Use Heading 1 for the hero that opens the page",
+        "value": "h1",
+        "options": [
+          {
+            "name": "Heading 1",
+            "value": "h1"
+          },
+          {
+            "name": "Heading 2",
+            "value": "h2"
+          },
+          {
+            "name": "Heading 3",
+            "value": "h3"
+          }
+        ],
+        "condition": {
+          "!==": [
+            {
+              "var": "classes"
+            },
+            "with-tabs"
+          ]
+        }
+      },
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "content_description",
+        "label": "Description",
+        "value": "",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes"
+            },
+            "with-tabs"
+          ]
+        }
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "content_link",
+        "label": "Primary button link",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes"
+            },
+            "with-tabs"
+          ]
+        }
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "content_linkText",
+        "label": "Primary button text",
+        "value": "",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes"
+            },
+            "with-tabs"
+          ]
+        }
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "content_secondaryLink",
+        "label": "Secondary button link",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes"
+            },
+            "with-tabs"
+          ]
+        }
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "content_secondaryLinkText",
+        "label": "Secondary button text",
+        "value": "",
         "condition": {
           "!==": [
             {
@@ -608,12 +710,66 @@
         "value": ""
       },
       {
+        "component": "text",
+        "valueType": "string",
+        "name": "content_title",
+        "label": "Tab Title",
+        "value": ""
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "content_titleType",
+        "label": "Title heading level",
+        "description": "Use Heading 1 for the hero that opens the page",
+        "value": "h1",
+        "options": [
+          {
+            "name": "Heading 1",
+            "value": "h1"
+          },
+          {
+            "name": "Heading 2",
+            "value": "h2"
+          },
+          {
+            "name": "Heading 3",
+            "value": "h3"
+          }
+        ]
+      },
+      {
         "component": "richtext",
-        "name": "text",
-        "value": "",
-        "label": "Tab content",
-        "description": "Heading, description and links shown when this tab is selected",
-        "valueType": "string"
+        "valueType": "string",
+        "name": "content_description",
+        "label": "Tab Description",
+        "value": ""
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "content_link",
+        "label": "Primary button link"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "content_linkText",
+        "label": "Primary button text",
+        "value": ""
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "content_secondaryLink",
+        "label": "Secondary button link"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "content_secondaryLinkText",
+        "label": "Secondary button text",
+        "value": ""
       }
     ]
   },

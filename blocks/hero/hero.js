@@ -1,6 +1,33 @@
-import { moveInstrumentation } from '../../scripts/scripts.js';
+/*
+ * Hero block. Self-contained: it imports nothing from the project scripts.
+ *
+ * Authored rows (Universal Editor model "hero", one row per field, empty fields keep their row):
+ *   image (+ alt) | title (+ heading level) | description | link (+ text) | secondary link (+ text)
+ * With tabs: every "Hero Tab" item is a row with one cell per field:
+ *   label | image (+ alt) | title | description | link | secondary link
+ * Cells are recognised by their content, so older content (one rich text cell holding the
+ * heading, text and links) still works.
+ */
 
 let heroCount = 0;
+
+const HEADING = 'h1, h2, h3, h4, h5, h6';
+
+/**
+ * Moves the Universal Editor instrumentation (data-aue-*, data-richtext-*) between elements.
+ * @param {Element} from The element to take the attributes from
+ * @param {Element} to The element to move the attributes to
+ */
+function moveInstrumentation(from, to) {
+  if (!from || !to) return;
+  [...from.attributes]
+    .map(({ nodeName }) => nodeName)
+    .filter((name) => name.startsWith('data-aue-') || name.startsWith('data-richtext-'))
+    .forEach((name) => {
+      to.setAttribute(name, from.getAttribute(name));
+      from.removeAttribute(name);
+    });
+}
 
 /**
  * Creates an element with an optional class name.
@@ -14,19 +41,126 @@ function createElement(tag, className) {
   return el;
 }
 
+const hasText = (el) => !!el?.textContent.trim();
+
 /**
- * Whether a cell holds only an image (no text).
- * @param {Element} cell The cell
+ * Whether every bit of text in an element belongs to links (a link or button field).
+ * @param {Element} el The element
  * @returns {boolean}
  */
-function isImageCell(cell) {
-  return !!cell?.querySelector('picture') && !cell.textContent.trim();
+function isLinksOnly(el) {
+  const links = [...el.querySelectorAll('a[href]')];
+  if (!links.length || links.some((a) => a.querySelector('picture, img'))) return false;
+  const linkText = links.map((a) => a.textContent).join('').replace(/\s/g, '');
+  return el.textContent.replace(/\s/g, '') === linkText;
 }
 
 /**
- * Wraps a picture in the media container used as background or side image.
+ * Tells what an authored cell holds.
+ * @param {Element} cell The cell
+ * @returns {'empty'|'image'|'title'|'links'|'description'}
+ */
+function cellKind(cell) {
+  const picture = cell.querySelector('picture');
+  if (!hasText(cell)) return picture ? 'image' : 'empty';
+  if (isLinksOnly(cell)) return 'links';
+  const elements = [...cell.children];
+  // a text field renders plain text; a title field with a heading level renders one heading
+  if (!elements.length) return 'title';
+  if (elements.length === 1 && elements[0].matches(HEADING)) return 'title';
+  return 'description';
+}
+
+/**
+ * Builds the title element from a title cell.
+ * @param {Element} cell The title cell
+ * @returns {Element}
+ */
+function createTitle(cell) {
+  let title = cell.querySelector(HEADING);
+  if (!title) {
+    title = createElement('h2');
+    title.append(...cell.childNodes);
+  }
+  title.classList.add('hero-title');
+  moveInstrumentation(cell, title);
+  return title;
+}
+
+/**
+ * Takes the links out of a links cell (or paragraph) as CTA elements.
+ * @param {Element} el The element holding the links
+ * @returns {Element[]} The links
+ */
+function extractLinks(el) {
+  return [...el.querySelectorAll('a[href]')].map((a) => {
+    a.classList.remove('button', 'primary', 'secondary', 'accent');
+    a.classList.add('hero-cta');
+    if (!a.title) a.title = a.textContent.trim();
+    return a;
+  });
+}
+
+/**
+ * Builds the hero content (title, description, CTAs) from the authored cells.
+ * @param {Element[]} cells The content cells, in authored order
+ * @returns {Element} The content container
+ */
+function buildContent(cells) {
+  const content = createElement('div', 'hero-content');
+  let title;
+  let description;
+  const links = [];
+
+  cells.forEach((cell) => {
+    const kind = cellKind(cell);
+    if (kind === 'title' && !title) {
+      title = createTitle(cell);
+    } else if (kind === 'links') {
+      const cellLinks = extractLinks(cell);
+      if (cellLinks.length === 1) moveInstrumentation(cell, cellLinks[0]);
+      links.push(...cellLinks);
+    } else if (kind === 'description' || kind === 'title') {
+      if (!description) {
+        description = createElement('div', 'hero-description');
+        moveInstrumentation(cell, description);
+      }
+      description.append(...cell.childNodes);
+    }
+  });
+
+  // older content: the heading and the buttons are part of the rich text
+  if (description && !title) {
+    const heading = description.querySelector(`:scope > :is(${HEADING})`);
+    if (heading) {
+      heading.classList.add('hero-title');
+      title = heading;
+    }
+  }
+  if (description && !links.length) {
+    [...description.querySelectorAll(':scope > p')].filter(isLinksOnly).forEach((p) => {
+      links.push(...extractLinks(p));
+      p.remove();
+    });
+  }
+
+  if (title) content.append(title);
+  if (description) content.append(description);
+  if (links.length) {
+    const ctas = createElement('div', 'hero-ctas');
+    links.forEach((a, i) => {
+      a.classList.add(i === 0 ? 'hero-cta-primary' : 'hero-cta-secondary');
+      ctas.append(a);
+    });
+    content.append(ctas);
+  }
+  return content;
+}
+
+/**
+ * Wraps a picture in the media container (background or image column).
  * @param {Element} picture The picture element
- * @returns {Element} The media container
+ * @returns {Element}
  */
 function createMedia(picture) {
   const media = createElement('div', 'hero-media');
@@ -35,68 +169,28 @@ function createMedia(picture) {
 }
 
 /**
- * Marks the first heading as the hero title and paragraphs that only hold links as CTAs.
- * The first CTA is primary, every other CTA is secondary.
- * @param {Element} content The content container
- */
-function decorateContent(content) {
-  content.querySelector('h1, h2, h3, h4, h5, h6')?.classList.add('hero-title');
-
-  let ctaIndex = 0;
-  content.querySelectorAll('p').forEach((p) => {
-    const links = [...p.querySelectorAll('a[href]')];
-    if (!links.length || links.some((a) => a.querySelector('img'))) return;
-    const linkText = links.map((a) => a.textContent).join('').replace(/\s/g, '');
-    if (p.textContent.replace(/\s/g, '') !== linkText) return;
-
-    p.className = 'hero-ctas';
-    links.forEach((a) => {
-      a.classList.remove('button', 'primary', 'secondary', 'accent');
-      a.classList.add('hero-cta', ctaIndex === 0 ? 'hero-cta-primary' : 'hero-cta-secondary');
-      ctaIndex += 1;
-    });
-  });
-}
-
-/**
- * Builds the content container, reusing the authored cell to keep its UE instrumentation.
- * @param {Element} [cell] The authored rich text cell
- * @returns {Element}
- */
-function createContent(cell) {
-  const content = cell || createElement('div');
-  content.className = 'hero-content';
-  decorateContent(content);
-  return content;
-}
-
-/**
- * Reads a tab item row. Cells are label, image and content, in that order;
- * empty cells may be missing, so the image is found by its content.
- * @param {Element} row The tab item row
- * @returns {{row: Element, labelCell: Element, picture: Element, contentCell: Element}}
+ * Reads a Hero Tab item row: the first plain text cell is the tab label,
+ * the image cell is the tab background, the other cells are the tab content.
+ * @param {Element} row The item row
  */
 function parseTab(row) {
   const cells = [...row.children];
-  const imageCell = cells.find(isImageCell);
-  const others = cells.filter((cell) => cell !== imageCell);
-  const labelCell = others.length > 1 ? others[0] : null;
-  const contentCell = others.length ? others[others.length - 1] : null;
+  const imageCell = cells.find((cell) => cellKind(cell) === 'image');
+  let labelCell = null;
+  if (cells.length > 2 && cells[0] !== imageCell && !cells[0].children.length) {
+    [labelCell] = cells;
+  }
   return {
     row,
+    label: labelCell?.textContent.trim(),
     labelCell,
     picture: imageCell?.querySelector('picture'),
-    contentCell,
+    contentCells: cells.filter((cell) => cell !== imageCell && cell !== labelCell),
   };
 }
 
 /**
  * Builds the tabbed hero: a stage with background(s) and tab panels, followed by a tab list.
- * @param {Element} block The block element
- * @param {Element} stage The stage container
- * @param {Element} inner The inner (content width) container
- * @param {Element[]} tabRows The authored tab item rows
- * @param {Element} [sharedPicture] The block level background image
  */
 function buildTabs(block, stage, inner, tabRows, sharedPicture) {
   heroCount += 1;
@@ -111,7 +205,6 @@ function buildTabs(block, stage, inner, tabRows, sharedPicture) {
   const panels = createElement('div', 'hero-panels');
   const tablist = createElement('div', 'hero-tablist');
   tablist.setAttribute('role', 'tablist');
-
   const buttons = [];
   const panelEls = [];
 
@@ -120,7 +213,6 @@ function buildTabs(block, stage, inner, tabRows, sharedPicture) {
       const selected = i === index;
       button.setAttribute('aria-selected', selected);
       button.tabIndex = selected ? 0 : -1;
-      button.classList.toggle('active', selected);
       panelEls[i].hidden = !selected;
     });
     if (focus) buttons[index].focus();
@@ -133,12 +225,11 @@ function buildTabs(block, stage, inner, tabRows, sharedPicture) {
     panel.setAttribute('role', 'tabpanel');
 
     if (perTabBackground) {
-      // a tab without its own image falls back to the block image (or the first tab image)
+      // a tab without its own image falls back to the hero image (or the first tab image)
       const picture = tab.picture || fallbackPicture?.cloneNode(true);
       if (picture) panel.append(createMedia(picture));
     }
-
-    const content = createContent(tab.contentCell);
+    const content = buildContent(tab.contentCells);
     panel.append(content);
     panels.append(panel);
     panelEls.push(panel);
@@ -148,11 +239,10 @@ function buildTabs(block, stage, inner, tabRows, sharedPicture) {
     button.id = `${idPrefix}-tab-${index + 1}`;
     button.setAttribute('role', 'tab');
     button.setAttribute('aria-controls', panel.id);
-    const label = tab.labelCell?.textContent.trim()
+    button.textContent = tab.label
       || content.querySelector('.hero-title')?.textContent.trim()
       || `Tab ${index + 1}`;
-    button.textContent = label;
-    if (tab.labelCell) moveInstrumentation(tab.labelCell, button);
+    moveInstrumentation(tab.labelCell, button);
     panel.setAttribute('aria-labelledby', button.id);
     button.addEventListener('click', () => activate(index));
     tablist.append(button);
@@ -162,12 +252,14 @@ function buildTabs(block, stage, inner, tabRows, sharedPicture) {
   tablist.addEventListener('keydown', (e) => {
     const current = buttons.indexOf(document.activeElement);
     if (current < 0) return;
-    let next;
-    if (e.key === 'ArrowRight') next = (current + 1) % buttons.length;
-    else if (e.key === 'ArrowLeft') next = (current - 1 + buttons.length) % buttons.length;
-    else if (e.key === 'Home') next = 0;
-    else if (e.key === 'End') next = buttons.length - 1;
-    else return;
+    const last = buttons.length - 1;
+    const next = {
+      ArrowRight: current === last ? 0 : current + 1,
+      ArrowLeft: current === 0 ? last : current - 1,
+      Home: 0,
+      End: last,
+    }[e.key];
+    if (next === undefined) return;
     e.preventDefault();
     activate(next, true);
   });
@@ -177,14 +269,26 @@ function buildTabs(block, stage, inner, tabRows, sharedPicture) {
     if (!e.detail?.selected) return;
     const target = block.querySelector(`[data-aue-resource="${e.detail.resource}"]`) || e.target;
     const panel = target?.closest?.('.hero-panel');
-    const button = target?.closest?.('.hero-tab');
-    const index = panel ? panelEls.indexOf(panel) : buttons.indexOf(button);
+    const index = panel ? panelEls.indexOf(panel) : buttons.indexOf(target?.closest?.('.hero-tab'));
     if (index >= 0) activate(index);
   });
 
   inner.append(panels);
   block.replaceChildren(stage, tablist);
   activate(0);
+}
+
+/**
+ * Lets a full width hero span the viewport without causing a horizontal scrollbar.
+ * @param {Element} block The block element
+ */
+function setScrollbarWidth(block) {
+  const update = () => {
+    const width = window.innerWidth - document.documentElement.clientWidth;
+    block.style.setProperty('--hero-scrollbar-width', `${Math.max(width, 0)}px`);
+  };
+  update();
+  window.addEventListener('resize', update);
 }
 
 /**
@@ -196,24 +300,25 @@ export default function decorate(block) {
   const isNoImage = block.classList.contains('no-image');
 
   let picture;
-  let contentCell;
+  const contentCells = [];
   const tabRows = [];
 
   [...block.children].forEach((row) => {
     const cells = [...row.children];
-    if (cells.length > 1) {
+    if (cells.length > 1 || row.dataset.aueModel === 'hero-tab') {
       tabRows.push(row);
       return;
     }
     const [cell] = cells;
     if (!cell) return;
-    if (isImageCell(cell)) {
+    if (cellKind(cell) === 'image') {
       picture = picture || cell.querySelector('picture');
       return;
     }
-    // the content is the last single cell row (the image row comes first, even when empty)
-    contentCell = cell;
+    contentCells.push(cell);
   });
+
+  if (block.classList.contains('full-width')) setScrollbarWidth(block);
 
   const stage = createElement('div', 'hero-stage');
   const inner = createElement('div', 'hero-inner');
@@ -226,6 +331,6 @@ export default function decorate(block) {
 
   if (picture && !isNoImage) stage.prepend(createMedia(picture));
   else block.classList.add('hero-no-media');
-  inner.append(createContent(contentCell));
+  inner.append(buildContent(contentCells));
   block.replaceChildren(stage);
 }

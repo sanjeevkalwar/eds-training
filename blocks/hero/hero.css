@@ -12,7 +12,7 @@
  * Text color themes: title-plum, title-red, title-deep-plum, title-black,
  *                    text-black, text-plum, text-charcoal (no class: the variant's own colors)
  * Breakpoints: mobile up to 767px, tablet 768px to 1023px, desktop from 1024px
- * All variables used here are defined in this file; 1rem = 10px (root font size 62.5%).
+ * All variables used here are defined in this file; 10px = 10px (root font size 62.5%).
  */
 
 .hero {
@@ -59,40 +59,40 @@
   /* typography */
   --hero-title-font-family: "Superior Title", georgia, "Times New Roman", serif;
   --hero-title-font-weight: 700;
-  --hero-title-font-size: 3.2rem;
-  --hero-title-line-height: 4rem;
+  --hero-title-font-size: 32px;
+  --hero-title-line-height: 40px;
   --hero-body-font-family: apercu, roboto, roboto-fallback, arial, sans-serif;
   --hero-body-font-weight: 400;
-  --hero-body-font-size: 1.6rem;
-  --hero-body-line-height: 2.4rem;
-  --hero-cta-font-size: 1.6rem;
-  --hero-cta-line-height: 2.6rem;
+  --hero-body-font-size: 16px;
+  --hero-body-line-height: 24px;
+  --hero-cta-font-size: 16px;
+  --hero-cta-line-height: 26px;
   --hero-cta-font-weight: 600;
   --hero-cta-text-transform: uppercase;
-  --hero-tab-font-size: 1.6rem;
-  --hero-tab-line-height: 2.2rem;
+  --hero-tab-font-size: 16px;
+  --hero-tab-line-height: 22px;
   --hero-tab-font-weight: 600;
 
   /* spacing scale */
-  --hero-space-3xs: 0.5rem;
-  --hero-space-2xs: 1rem;
-  --hero-space-xs: 1.5rem;
-  --hero-space-s: 2rem;
-  --hero-space-m: 2.5rem;
-  --hero-space-l: 3rem;
-  --hero-space-xl: 4rem;
-  --hero-space-2xl: 4.8rem;
-  --hero-space-3xl: 6.5rem;
-  --hero-space-4xl: 7.2rem;
-  --hero-space-5xl: 8rem;
+  --hero-space-3xs: 5px;
+  --hero-space-2xs: 10px;
+  --hero-space-xs: 15px;
+  --hero-space-s: 20px;
+  --hero-space-m: 25px;
+  --hero-space-l: 30px;
+  --hero-space-xl: 40px;
+  --hero-space-2xl: 48px;
+  --hero-space-3xl: 65px;
+  --hero-space-4xl: 72px;
+  --hero-space-5xl: 80px;
 
-  /* page layout the hero aligns with: 144rem max width, inline padding and margin below it */
-  --hero-section-max-width: 144rem;
+  /* page layout the hero aligns with: 1440px max width, inline padding and margin below it */
+  --hero-section-max-width: 1440px;
   --hero-section-padding-inline: 20px;
   --hero-section-margin-inline: 4px;
 
   /* sizes */
-  --hero-min-height: 53.6rem;
+  --hero-min-height: 536px;
   --hero-inner-padding-inline: 0;
   --hero-content-width: auto;
   --hero-content-max-width: none;
@@ -103,21 +103,26 @@
   --hero-paragraph-spacing: var(--hero-space-xs);
   --hero-cta-margin-top: var(--hero-space-l);
   --hero-cta-gap: var(--hero-space-xs);
-  --hero-cta-padding: 0.8rem 2.5rem;
+  --hero-cta-padding: 8px 25px;
   --hero-cta-radius: 0;
   --hero-cta-border-width: 2px;
-  --hero-accent-line-width: 0.4rem;
+  --hero-accent-line-width: 4px;
   --hero-accent-line-gap: var(--hero-space-2xs);
-  --hero-arrow-size: 1.6rem;
-  --hero-tabs-min-height: 38rem;
-  --hero-tab-gap: 0.4rem;
+  --hero-arrow-size: 16px;
+  --hero-tabs-min-height: 380px;
+  --hero-tab-gap: 4px;
   --hero-tab-padding: var(--hero-space-2xs) var(--hero-space-3xs);
-  --hero-tab-indicator-width: 0.3rem;
+  --hero-tab-indicator-width: 3px;
   --hero-no-image-text-width: 100%;
-  --hero-split-min-height: 27.5rem;
+  --hero-split-min-height: 275px;
   --hero-split-image-width: 40%;
+  --hero-scrollbar-width: 0px; /* stylelint-disable-line length-zero-no-unit -- set by hero.js */
 
+  /* contained (default): never wider than the max content width */
   position: relative;
+  box-sizing: border-box;
+  max-width: var(--hero-section-max-width);
+  margin-inline: auto;
   color: var(--hero-text-color);
   font-family: var(--hero-body-font-family);
   font-size: var(--hero-body-font-size);
@@ -125,15 +130,14 @@
   line-height: var(--hero-body-line-height);
 }
 
-/* full screen width: the block leaves the section width, its content stays aligned with it */
-main > .section > .hero-wrapper:has(> .hero.full-width) {
-  max-width: none;
-  margin-inline: 0;
-  padding-inline: 0;
-}
-
+/* full screen width: the block spans the viewport from any centered container,
+   its content stays aligned with the max content width */
 .hero.full-width {
   --hero-inner-padding-inline: calc(var(--hero-section-margin-inline) + var(--hero-section-padding-inline));
+
+  width: calc(100vw - var(--hero-scrollbar-width));
+  max-width: none;
+  margin-inline: calc(50% - 50vw + var(--hero-scrollbar-width) / 2);
 }
 
 /* layout */
@@ -198,6 +202,25 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
   font-size: var(--hero-title-font-size);
   font-weight: var(--hero-title-font-weight);
   line-height: var(--hero-title-line-height);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* description: the rich text inherits the hero text styles, whatever the site styles are */
+.hero .hero-description :is(p, ul, ol, li) {
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.hero .hero-description > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.hero .hero-description > * + * {
+  margin-top: var(--hero-paragraph-spacing);
 }
 
 .hero .hero-content > .hero-title + * {
@@ -236,6 +259,9 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
   text-align: center;
   text-decoration: none;
   text-transform: var(--hero-cta-text-transform);
+  letter-spacing: normal;
+  white-space: normal;
+  box-shadow: none;
   transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 
@@ -249,7 +275,7 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
 
 .hero a.hero-cta:focus-visible {
   outline: 1px solid var(--hero-color-black);
-  outline-offset: 0.4rem;
+  outline-offset: 4px;
 }
 
 .hero a.hero-cta-secondary:any-link {
@@ -272,25 +298,25 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
 
 /* default (background image): spotlight card */
 .hero:not(.no-image, .split, .with-tabs) {
-  --hero-body-font-size: 2rem;
-  --hero-body-line-height: 2.6rem;
-  --hero-title-margin-bottom: 2.9rem;
-  --hero-cta-margin-top: 3.5rem;
+  --hero-body-font-size: 20px;
+  --hero-body-line-height: 26px;
+  --hero-title-margin-bottom: 29px;
+  --hero-cta-margin-top: 35px;
 }
 
 /* no image */
 .hero.no-image {
   --hero-title-color: var(--hero-color-deep-plum);
-  --hero-title-font-size: 4rem;
-  --hero-title-line-height: 4.8rem;
+  --hero-title-font-size: 40px;
+  --hero-title-line-height: 48px;
   --hero-content-margin: 0;
   --hero-content-padding: var(--hero-space-4xl) var(--hero-space-m);
   --hero-cta-margin-top: var(--hero-space-l);
-  --hero-cta-padding: 1.5rem 3.2rem 1.4rem;
-  --hero-cta-radius: 2.7rem;
+  --hero-cta-padding: 15px 32px 14px;
+  --hero-cta-radius: 27px;
   --hero-cta-border-width: 1px;
   --hero-cta-font-weight: 700;
-  --hero-cta-line-height: 2.4rem;
+  --hero-cta-line-height: 24px;
   --hero-cta-text-transform: none;
   --hero-cta-primary-bg-color: var(--hero-color-white);
   --hero-cta-primary-text-color: var(--hero-color-black);
@@ -328,8 +354,8 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
 /* with tabs */
 .hero.with-tabs {
   --hero-title-color: var(--hero-color-red);
-  --hero-title-font-size: 2.8rem;
-  --hero-title-line-height: 3.6rem;
+  --hero-title-font-size: 28px;
+  --hero-title-line-height: 36px;
   --hero-title-margin-bottom: var(--hero-space-2xs);
   --hero-content-margin: 0;
   --hero-content-padding: var(--hero-space-s) var(--hero-inner-padding-inline);
@@ -364,19 +390,19 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
   position: relative;
   border: 0;
   border-radius: 0;
-  padding: 0.3rem 0 0 2.2rem;
+  padding: 3px 0 0 22px;
   background-color: transparent;
   color: var(--hero-text-color);
   font-size: var(--hero-body-font-size);
   line-height: var(--hero-body-line-height);
-  text-decoration: underline 0.1rem;
+  text-decoration: underline 1px;
 }
 
 .hero.with-tabs a.hero-cta:hover,
 .hero.with-tabs a.hero-cta:focus-visible {
   background-color: transparent;
   color: var(--hero-text-color);
-  text-decoration: underline 0.2rem;
+  text-decoration: underline 2px;
 }
 
 .hero.with-tabs a.hero-cta::before {
@@ -417,6 +443,10 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
   font-weight: var(--hero-tab-font-weight);
   line-height: var(--hero-tab-line-height);
   text-align: center;
+  text-transform: none;
+  letter-spacing: normal;
+  white-space: normal;
+  box-shadow: none;
   cursor: pointer;
 }
 
@@ -426,7 +456,7 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
 
 .hero .hero-tab:focus-visible {
   outline: 2px solid var(--hero-color-black);
-  outline-offset: -0.4rem;
+  outline-offset: -4px;
 }
 
 /* mobile: the active tab is marked at the top and the bottom */
@@ -443,8 +473,8 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
 .hero.split {
   --hero-title-color: var(--hero-color-red);
   --hero-text-color: var(--hero-color-plum);
-  --hero-title-font-size: 3.6rem;
-  --hero-title-line-height: 4.6rem;
+  --hero-title-font-size: 36px;
+  --hero-title-line-height: 46px;
   --hero-title-margin-bottom: var(--hero-space-2xs);
   --hero-content-margin: 0;
   --hero-content-padding: var(--hero-space-m) var(--hero-space-s);
@@ -513,31 +543,31 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
 /* tablet */
 @media (width >= 768px) {
   .hero {
-    --hero-title-font-size: 4rem;
-    --hero-title-line-height: 5rem;
-    --hero-body-font-size: 1.9rem;
-    --hero-body-line-height: 2.6rem;
+    --hero-title-font-size: 40px;
+    --hero-title-line-height: 50px;
+    --hero-body-font-size: 19px;
+    --hero-body-line-height: 26px;
     --hero-content-margin: var(--hero-space-s) var(--hero-space-3xl);
   }
 
   .hero.no-image {
-    --hero-title-font-size: 5.6rem;
-    --hero-title-line-height: 6.4rem;
-    --hero-body-font-size: 1.6rem;
-    --hero-body-line-height: 2.4rem;
+    --hero-title-font-size: 56px;
+    --hero-title-line-height: 64px;
+    --hero-body-font-size: 16px;
+    --hero-body-line-height: 24px;
     --hero-no-image-text-width: 75%;
   }
 
   .hero.with-tabs {
-    --hero-title-font-size: 3.6rem;
-    --hero-title-line-height: 4.6rem;
+    --hero-title-font-size: 36px;
+    --hero-title-line-height: 46px;
     --hero-content-width: fit-content;
-    --hero-content-max-width: 65rem;
+    --hero-content-max-width: 650px;
     --hero-content-margin: var(--hero-space-s) 0;
     --hero-content-padding: var(--hero-space-s);
     --hero-content-border: 1px solid var(--hero-color-border);
-    --hero-tab-font-size: 1.9rem;
-    --hero-tab-line-height: 2.6rem;
+    --hero-tab-font-size: 19px;
+    --hero-tab-line-height: 26px;
   }
 
   .hero.with-tabs:not(.full-width) {
@@ -570,8 +600,8 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
   }
 
   .hero.split {
-    --hero-title-font-size: 4.6rem;
-    --hero-title-line-height: 5.6rem;
+    --hero-title-font-size: 46px;
+    --hero-title-line-height: 56px;
     --hero-content-padding: var(--hero-space-m) var(--hero-space-xl);
   }
 
@@ -609,16 +639,16 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
   }
 
   .hero.no-image {
-    --hero-title-font-size: 7.2rem;
-    --hero-title-line-height: 8rem;
+    --hero-title-font-size: 72px;
+    --hero-title-line-height: 80px;
     --hero-content-padding: var(--hero-space-5xl) var(--hero-space-2xl);
     --hero-no-image-text-width: 45%;
   }
 
   .hero.with-tabs {
-    --hero-title-font-size: 4.6rem;
-    --hero-title-line-height: 5.6rem;
-    --hero-content-max-width: 80rem;
+    --hero-title-font-size: 46px;
+    --hero-title-line-height: 56px;
+    --hero-content-max-width: 800px;
     --hero-content-padding: var(--hero-space-l);
   }
 }
@@ -633,7 +663,7 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
   /* keep the tab content card off the image edge; the full width background grows with the screen */
   .hero.with-tabs.full-width {
     --hero-inner-padding-inline: var(--hero-space-s);
-    --hero-tabs-min-height: max(38rem, 26.1vw);
+    --hero-tabs-min-height: max(380px, 26.1vw);
   }
 
   .hero.with-tabs.full-width .hero-inner {
