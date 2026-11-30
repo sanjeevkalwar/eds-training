@@ -67,5 +67,11 @@
     "components": [
       "feature"
     ]
+  },
+  {
+    "id": "hero",
+    "components": [
+      "hero-tab"
+    ]
   }
 ]

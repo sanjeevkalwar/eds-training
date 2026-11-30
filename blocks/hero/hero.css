@@ -1,37 +1,539 @@
-.hero-container .hero-wrapper {
-  max-width: unset;
-  padding: 0;
-}
+/*
+ * Hero
+ * Variants (block options):
+ *   (none)      background image with a content card on top
+ *   no-image    centered content on a solid background
+ *   with-tabs   background image, content card and a tab bar; content changes per tab
+ *               shared-background: one background image for all tabs
+ *               per-tab-background: every tab has its own background image
+ *   split       50/50 content and image; image-right (default) or image-left
+ * Width: contained (default, max content width) or full-width (whole screen width)
+ * Breakpoints: mobile up to 767px, tablet 768px to 1023px, desktop from 1024px
+ */
 
 .hero {
+  /* colors */
+  --hero-accent-color: #eb0028;
+  --hero-accent-hover-color: #5c2642;
+  --hero-title-color: #5c2642;
+  --hero-text-color: var(--text-color);
+  --hero-surface-color: #fff;
+  --hero-border-color: #dadada;
+  --hero-no-image-bg-color: #ebebeb;
+  --hero-no-image-title-color: #3b052e;
+  --hero-split-bg-color: #f1ece9;
+  --hero-split-text-color: #5c2642;
+  --hero-tab-bg-color: var(--hero-accent-color);
+  --hero-tab-text-color: #fff;
+  --hero-tab-active-bg-color: #fff;
+  --hero-tab-active-text-color: #474546;
+
+  /* CTA colors: the first link is primary, every other link is secondary */
+  --hero-cta-primary-bg-color: var(--hero-accent-color);
+  --hero-cta-primary-text-color: #fff;
+  --hero-cta-primary-border-color: transparent;
+  --hero-cta-primary-hover-bg-color: var(--hero-accent-hover-color);
+  --hero-cta-primary-hover-text-color: #fff;
+  --hero-cta-secondary-bg-color: #fff;
+  --hero-cta-secondary-text-color: #000;
+  --hero-cta-secondary-border-color: #000;
+  --hero-cta-secondary-hover-bg-color: var(--hero-accent-color);
+  --hero-cta-secondary-hover-text-color: #fff;
+
+  /* typography */
+  --hero-title-font-family: var(--heading-font-family);
+  --hero-title-font-weight: 700;
+  --hero-title-font-size: 3.2rem;
+  --hero-title-line-height: 4rem;
+  --hero-body-font-family: var(--body-font-family);
+  --hero-body-font-weight: 400;
+  --hero-body-font-size: 1.6rem;
+  --hero-body-line-height: 2.4rem;
+  --hero-cta-font-size: 1.6rem;
+  --hero-cta-line-height: 2.4rem;
+  --hero-cta-font-weight: 700;
+  --hero-tab-font-size: 1.6rem;
+  --hero-tab-line-height: 2.2rem;
+  --hero-tab-font-weight: 600;
+
+  /* sizes and spacing */
+  --hero-min-height: 40rem;
+  --hero-inner-padding-inline: 0;
+  --hero-content-width: auto;
+  --hero-content-max-width: none;
+  --hero-content-margin: var(--space-s);
+  --hero-content-padding: var(--space-m);
+  --hero-content-border: 0;
+  --hero-title-margin-bottom: var(--space-xs);
+  --hero-paragraph-spacing: var(--space-xs);
+  --hero-cta-margin-top: var(--space-m);
+  --hero-cta-gap: var(--space-xs);
+  --hero-cta-padding: 1.5rem 3.2rem 1.4rem;
+  --hero-cta-radius: 2.7rem;
+  --hero-accent-line-width: 0.4rem;
+  --hero-accent-line-gap: var(--space-2xs);
+  --hero-tab-gap: 0.4rem;
+  --hero-tab-padding: var(--space-2xs) 0.5rem;
+  --hero-tab-indicator-width: 0.3rem;
+
   position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
+  color: var(--hero-text-color);
+  font-family: var(--hero-body-font-family);
+  font-size: var(--hero-body-font-size);
+  font-weight: var(--hero-body-font-weight);
+  line-height: var(--hero-body-line-height);
 }
 
-.hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
+/* full screen width: the block leaves the section width, its content stays aligned with it */
+main > .section > .hero-wrapper:has(> .hero.full-width) {
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: 0;
 }
 
-.hero picture {
+.hero.full-width {
+  --hero-inner-padding-inline: calc(var(--section-margin-inline) + var(--section-padding-inline));
+}
+
+/* layout */
+.hero .hero-stage {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: var(--hero-min-height);
+}
+
+.hero .hero-media {
   position: absolute;
-  z-index: -1;
   inset: 0;
-  object-fit: cover;
-  box-sizing: border-box;
+  z-index: -1;
+  overflow: hidden;
 }
 
-.hero img {
-  object-fit: cover;
+.hero .hero-media picture,
+.hero .hero-media img {
+  display: block;
   width: 100%;
   height: 100%;
+  object-fit: cover;
 }
 
-@media (width >= 900px) {
+.hero .hero-inner {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--section-max-width);
+  margin-inline: auto;
+  padding-inline: var(--hero-inner-padding-inline);
+}
+
+.hero .hero-content {
+  box-sizing: border-box;
+  width: var(--hero-content-width);
+  max-width: var(--hero-content-max-width);
+  margin: var(--hero-content-margin);
+  border: var(--hero-content-border);
+  padding: var(--hero-content-padding);
+  background-color: var(--hero-surface-color);
+}
+
+/* content */
+.hero .hero-content > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.hero .hero-content > * + * {
+  margin-top: var(--hero-paragraph-spacing);
+}
+
+.hero .hero-content > .hero-title {
+  margin: 0 0 var(--hero-title-margin-bottom);
+  color: var(--hero-title-color);
+  font-family: var(--hero-title-font-family);
+  font-size: var(--hero-title-font-size);
+  font-weight: var(--hero-title-font-weight);
+  line-height: var(--hero-title-line-height);
+}
+
+.hero .hero-content > .hero-title + * {
+  margin-top: 0;
+}
+
+.hero .hero-content > .hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hero-cta-gap);
+  margin-top: var(--hero-cta-margin-top);
+}
+
+/* CTAs */
+.hero a.hero-cta:any-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  border: 1px solid var(--hero-cta-primary-border-color);
+  border-radius: var(--hero-cta-radius);
+  padding: var(--hero-cta-padding);
+  background-color: var(--hero-cta-primary-bg-color);
+  color: var(--hero-cta-primary-text-color);
+  font-family: var(--hero-body-font-family);
+  font-size: var(--hero-cta-font-size);
+  font-weight: var(--hero-cta-font-weight);
+  line-height: var(--hero-cta-line-height);
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.hero a.hero-cta:hover,
+.hero a.hero-cta:focus-visible {
+  background-color: var(--hero-cta-primary-hover-bg-color);
+  color: var(--hero-cta-primary-hover-text-color);
+  text-decoration: none;
+}
+
+.hero a.hero-cta:focus-visible {
+  outline: 1px solid currentcolor;
+  outline-offset: 0.4rem;
+}
+
+.hero a.hero-cta-secondary:any-link {
+  border-color: var(--hero-cta-secondary-border-color);
+  background-color: var(--hero-cta-secondary-bg-color);
+  color: var(--hero-cta-secondary-text-color);
+}
+
+.hero a.hero-cta-secondary:hover,
+.hero a.hero-cta-secondary:focus-visible {
+  border-color: transparent;
+  background-color: var(--hero-cta-secondary-hover-bg-color);
+  color: var(--hero-cta-secondary-hover-text-color);
+}
+
+/* default: background image without an image falls back to a solid background */
+.hero.hero-no-media:where(:not(.no-image, .split, .with-tabs)) .hero-stage {
+  background-color: var(--hero-no-image-bg-color);
+}
+
+/* no image */
+.hero.no-image {
+  --hero-min-height: auto;
+  --hero-title-color: var(--hero-no-image-title-color);
+  --hero-title-font-size: 4rem;
+  --hero-title-line-height: 4.8rem;
+  --hero-content-margin: 0;
+  --hero-content-padding: 7.2rem var(--space-m);
+  --hero-no-image-text-width: 100%;
+  --hero-cta-margin-top: var(--space-l);
+  --hero-cta-primary-bg-color: #fff;
+  --hero-cta-primary-text-color: #000;
+  --hero-cta-primary-border-color: #000;
+  --hero-cta-primary-hover-bg-color: var(--hero-accent-color);
+
+  background-color: var(--hero-no-image-bg-color);
+  text-align: center;
+}
+
+.hero.no-image .hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: transparent;
+}
+
+.hero.no-image .hero-content > * {
+  width: var(--hero-no-image-text-width);
+}
+
+.hero.no-image .hero-content > .hero-title {
+  width: 100%;
+}
+
+.hero.no-image .hero-content > .hero-ctas {
+  justify-content: center;
+}
+
+/* with tabs */
+.hero.with-tabs {
+  --hero-title-color: var(--hero-accent-color);
+  --hero-title-font-size: 2.8rem;
+  --hero-title-line-height: 3.6rem;
+  --hero-title-margin-bottom: var(--space-2xs);
+  --hero-content-margin: 0;
+  --hero-content-padding: var(--space-s) var(--hero-inner-padding-inline);
+  --hero-cta-margin-top: var(--space-s);
+}
+
+.hero.with-tabs .hero-stage {
+  display: block;
+  min-height: auto;
+}
+
+.hero.with-tabs .hero-inner {
+  padding-inline: 0;
+}
+
+/* mobile: the background image sits on top of the content */
+.hero.with-tabs .hero-media {
+  position: relative;
+  z-index: auto;
+  aspect-ratio: 2 / 1;
+}
+
+.hero.with-tabs .hero-title::after {
+  content: '';
+  display: block;
+  margin-top: var(--hero-accent-line-gap);
+  border-bottom: var(--hero-accent-line-width) solid var(--hero-accent-color);
+}
+
+.hero.with-tabs a.hero-cta:any-link {
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  padding: 0.3rem 0 0 2.2rem;
+  background-color: transparent;
+  color: var(--hero-text-color);
+  font-weight: 600;
+  text-decoration: underline 0.1rem;
+  text-transform: uppercase;
+}
+
+.hero.with-tabs a.hero-cta:hover,
+.hero.with-tabs a.hero-cta:focus-visible {
+  background-color: transparent;
+  color: var(--hero-text-color);
+  text-decoration: underline 0.2rem;
+}
+
+.hero.with-tabs a.hero-cta::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 1.6rem;
+  height: 1.6rem;
+  translate: 0 -50%;
+  background-color: var(--hero-accent-color);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3Cpath d='M4.5 8h6.5M8.5 5.25 11.25 8 8.5 10.75' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.hero .hero-tablist {
+  display: flex;
+  gap: var(--hero-tab-gap);
+  background-color: var(--hero-surface-color);
+}
+
+.hero .hero-tab {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: 0;
+  padding: var(--hero-tab-padding);
+  background-color: var(--hero-tab-bg-color);
+  color: var(--hero-tab-text-color);
+  font-family: var(--hero-body-font-family);
+  font-size: var(--hero-tab-font-size);
+  font-weight: var(--hero-tab-font-weight);
+  line-height: var(--hero-tab-line-height);
+  text-align: center;
+  cursor: pointer;
+}
+
+.hero .hero-tab:hover {
+  border-color: var(--hero-tab-text-color);
+}
+
+.hero .hero-tab:focus-visible {
+  outline: 2px solid var(--hero-title-color);
+  outline-offset: -0.4rem;
+}
+
+/* mobile: the active tab is marked at the top and the bottom */
+.hero .hero-tab[aria-selected='true'],
+.hero .hero-tab[aria-selected='true']:hover {
+  border-color: transparent;
+  border-top: var(--hero-tab-indicator-width) solid var(--hero-accent-color);
+  border-bottom: var(--hero-tab-indicator-width) solid var(--hero-accent-color);
+  background-color: var(--hero-tab-active-bg-color);
+  color: var(--hero-tab-active-text-color);
+}
+
+/* split */
+.hero.split {
+  --hero-min-height: 27.5rem;
+  --hero-title-font-size: 3.6rem;
+  --hero-title-line-height: 4.6rem;
+  --hero-title-color: var(--hero-split-text-color);
+  --hero-text-color: var(--hero-split-text-color);
+  --hero-content-margin: 0;
+  --hero-content-padding: var(--space-m) var(--space-s);
+}
+
+.hero.split .hero-stage {
+  display: grid;
+  grid-template: "content" / 1fr;
+  align-items: stretch;
+}
+
+.hero.split .hero-inner {
+  display: flex;
+  grid-area: content;
+  max-width: none;
+  padding-inline: 0;
+}
+
+.hero.split .hero-content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  background-color: var(--hero-split-bg-color);
+}
+
+/* the side image only shows from desktop up, as on the source site */
+.hero.split .hero-media {
+  display: none;
+}
+
+/* tablet */
+@media (width >= 768px) {
   .hero {
-    padding: 40px 32px;
+    --hero-min-height: 53.6rem;
+    --hero-title-font-size: 4rem;
+    --hero-title-line-height: 5rem;
+    --hero-body-font-size: 2rem;
+    --hero-body-line-height: 2.6rem;
+    --hero-content-padding: var(--space-l);
+  }
+
+  .hero.no-image {
+    --hero-title-font-size: 5.6rem;
+    --hero-title-line-height: 6.4rem;
+    --hero-body-font-size: 1.6rem;
+    --hero-body-line-height: 2.4rem;
+    --hero-content-padding: 7.2rem var(--space-m);
+    --hero-no-image-text-width: 75%;
+  }
+
+  .hero.with-tabs {
+    --hero-title-font-size: 3.6rem;
+    --hero-title-line-height: 4.6rem;
+    --hero-body-font-size: 1.9rem;
+    --hero-content-width: 100%;
+    --hero-content-max-width: 65rem;
+    --hero-content-margin: var(--space-s) 0;
+    --hero-content-padding: var(--space-s);
+    --hero-content-border: 1px solid var(--hero-border-color);
+    --hero-tab-font-size: 1.9rem;
+    --hero-tab-line-height: 2.6rem;
+    --hero-tabs-min-height: 38rem;
+  }
+
+  .hero.with-tabs:not(.full-width) {
+    --hero-inner-padding-inline: var(--space-s);
+  }
+
+  .hero.with-tabs .hero-stage {
+    display: flex;
+    align-items: center;
+    min-height: var(--hero-tabs-min-height);
+  }
+
+  .hero.with-tabs .hero-inner {
+    padding-inline: var(--hero-inner-padding-inline);
+  }
+
+  .hero.with-tabs .hero-media {
+    position: absolute;
+    z-index: -1;
+    aspect-ratio: auto;
+  }
+
+  .hero.with-tabs.hero-no-media .hero-stage {
+    background-color: var(--hero-no-image-bg-color);
+  }
+
+  .hero .hero-tab[aria-selected='true'],
+  .hero .hero-tab[aria-selected='true']:hover {
+    border-top: 1px solid transparent;
+  }
+
+  .hero.split {
+    --hero-min-height: 27.5rem;
+    --hero-title-font-size: 4.6rem;
+    --hero-title-line-height: 5.6rem;
+    --hero-content-padding: 2.5rem var(--space-xl);
+  }
+}
+
+/* desktop */
+@media (width >= 1024px) {
+  .hero {
+    --hero-content-width: 41%;
+    --hero-content-margin: var(--space-s) 6.5rem;
+  }
+
+  .hero.no-image {
+    --hero-title-font-size: 7.2rem;
+    --hero-title-line-height: 8rem;
+    --hero-content-width: auto;
+    --hero-content-padding: var(--space-4xl) var(--space-2xl);
+    --hero-no-image-text-width: 45%;
+  }
+
+  .hero.with-tabs {
+    --hero-title-font-size: 4.6rem;
+    --hero-title-line-height: 5.6rem;
+    --hero-content-max-width: 80rem;
+    --hero-content-padding: var(--space-l);
+  }
+
+  .hero.split {
+    --hero-content-width: auto;
+  }
+
+  .hero.split .hero-stage {
+    grid-template: "content media" / 1fr 1fr;
+  }
+
+  .hero.split.image-left .hero-stage {
+    grid-template-areas: "media content";
+  }
+
+  .hero.split.hero-no-media .hero-stage {
+    grid-template: "content" / 1fr;
+  }
+
+  .hero.split .hero-media {
+    position: relative;
+    z-index: auto;
+    display: block;
+    grid-area: media;
+  }
+
+  /* the image fills its half without setting the hero height */
+  .hero.split .hero-media picture {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+/* from the section max width up, full width content aligns with the sections */
+@media (width >= 1440px) {
+  .hero.full-width {
+    --hero-inner-padding-inline: 0;
+  }
+
+  /* keep the tab content card off the image edge */
+  .hero.with-tabs.full-width {
+    --hero-inner-padding-inline: var(--space-s);
   }
 }

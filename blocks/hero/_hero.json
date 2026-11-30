@@ -7,7 +7,29 @@
         "xwalk": {
           "page": {
             "resourceType": "core/franklin/components/block/v1/block",
-            "template": { "name": "Hero", "model": "hero" }
+            "template": {
+              "name": "Hero",
+              "model": "hero",
+              "filter": "hero",
+              "classes_width": "contained",
+              "classes_tabbackground": "shared-background",
+              "classes_imageposition": "image-right"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Hero Tab",
+      "id": "hero-tab",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Hero Tab",
+              "model": "hero-tab"
+            }
           }
         }
       }
@@ -17,11 +39,192 @@
     {
       "id": "hero",
       "fields": [
-        { "component": "reference", "valueType": "string", "name": "image", "label": "Image", "multi": false },
-        { "component": "text", "valueType": "string", "name": "imageAlt", "label": "Alt Text", "value": "" },
-        { "component": "richtext", "valueType": "string", "name": "text", "label": "Text", "value": "" }
+        {
+          "component": "select",
+          "name": "classes",
+          "label": "Variant",
+          "description": "Default shows a content card on a background image. With tabs uses Hero Tab items for its content.",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Default (background image)",
+              "value": ""
+            },
+            {
+              "name": "No image",
+              "value": "no-image"
+            },
+            {
+              "name": "With tabs",
+              "value": "with-tabs"
+            },
+            {
+              "name": "Hero split (50/50 image and content)",
+              "value": "split"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "classes_tabbackground",
+          "label": "Tab background",
+          "description": "Use one background image for all tabs, or a separate background image on each Hero Tab",
+          "valueType": "string",
+          "value": "shared-background",
+          "options": [
+            {
+              "name": "Same background for all tabs",
+              "value": "shared-background"
+            },
+            {
+              "name": "Separate background per tab",
+              "value": "per-tab-background"
+            }
+          ],
+          "condition": {
+            "===": [
+              {
+                "var": "classes"
+              },
+              "with-tabs"
+            ]
+          }
+        },
+        {
+          "component": "select",
+          "name": "classes_imageposition",
+          "label": "Image position",
+          "valueType": "string",
+          "value": "image-right",
+          "options": [
+            {
+              "name": "Image on the right",
+              "value": "image-right"
+            },
+            {
+              "name": "Image on the left",
+              "value": "image-left"
+            }
+          ],
+          "condition": {
+            "===": [
+              {
+                "var": "classes"
+              },
+              "split"
+            ]
+          }
+        },
+        {
+          "component": "select",
+          "name": "classes_width",
+          "label": "Width",
+          "valueType": "string",
+          "value": "contained",
+          "options": [
+            {
+              "name": "Max content width",
+              "value": "contained"
+            },
+            {
+              "name": "Full screen width",
+              "value": "full-width"
+            }
+          ]
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "image",
+          "label": "Image",
+          "description": "Background image, the shared tab background (With tabs) or the side image (Hero split)",
+          "multi": false,
+          "condition": {
+            "!==": [
+              {
+                "var": "classes"
+              },
+              "no-image"
+            ]
+          }
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "imageAlt",
+          "label": "Image alt text",
+          "description": "Leave empty for a decorative background image",
+          "value": "",
+          "condition": {
+            "!==": [
+              {
+                "var": "classes"
+              },
+              "no-image"
+            ]
+          }
+        },
+        {
+          "component": "richtext",
+          "name": "text",
+          "value": "",
+          "label": "Content",
+          "description": "Heading, description and links. A paragraph that holds only links becomes buttons: the first is primary, the others are secondary.",
+          "valueType": "string",
+          "condition": {
+            "!==": [
+              {
+                "var": "classes"
+              },
+              "with-tabs"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "hero-tab",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "label",
+          "label": "Tab label",
+          "value": ""
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "image",
+          "label": "Tab background image",
+          "description": "Used when the hero Tab background is Separate background per tab",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "imageAlt",
+          "label": "Image alt text",
+          "value": ""
+        },
+        {
+          "component": "richtext",
+          "name": "text",
+          "value": "",
+          "label": "Tab content",
+          "description": "Heading, description and links shown when this tab is selected",
+          "valueType": "string"
+        }
       ]
     }
   ],
-  "filters": []
+  "filters": [
+    {
+      "id": "hero",
+      "components": [
+        "hero-tab"
+      ]
+    }
+  ]
 }
