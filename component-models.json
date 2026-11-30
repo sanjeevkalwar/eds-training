@@ -461,6 +461,60 @@
       },
       {
         "component": "select",
+        "name": "classes_contentbg",
+        "label": "Content background",
+        "description": "Background behind the text. Variant default: Grey for No image, Sand for Hero split",
+        "valueType": "string",
+        "value": "",
+        "options": [
+          {
+            "name": "Variant default",
+            "value": ""
+          },
+          {
+            "name": "Grey",
+            "value": "bg-grey"
+          },
+          {
+            "name": "Sand",
+            "value": "bg-sand"
+          },
+          {
+            "name": "Blush",
+            "value": "bg-blush"
+          },
+          {
+            "name": "White",
+            "value": "bg-white"
+          },
+          {
+            "name": "Plum (white text)",
+            "value": "bg-plum"
+          }
+        ],
+        "condition": {
+          "or": [
+            {
+              "===": [
+                {
+                  "var": "classes"
+                },
+                "no-image"
+              ]
+            },
+            {
+              "===": [
+                {
+                  "var": "classes"
+                },
+                "split"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "component": "select",
         "name": "classes_titlecolor",
         "label": "Title color theme",
         "description": "Variant default: Plum for Default, Red for With tabs and Hero split, Deep plum for No image",

@@ -9,6 +9,7 @@
  *   split       content panel next to an image column (not a background)
  *               image-right (default) or image-left, image-40 (default) or image-50
  * Width: contained (default, max content width) or full-width (whole screen width)
+ * Content background themes (no-image and split): bg-grey, bg-sand, bg-blush, bg-white, bg-plum
  * Text color themes: title-plum, title-red, title-deep-plum, title-black,
  *                    text-black, text-plum, text-charcoal (no class: the variant's own colors)
  * Breakpoints: mobile up to 767px, tablet 768px to 1023px, desktop from 1024px
@@ -25,6 +26,7 @@
   --hero-color-white: #fff;
   --hero-color-grey: #ebebeb;
   --hero-color-sand: #f1ece9;
+  --hero-color-blush: #f8f5f4;
   --hero-color-border: #dadada;
   --hero-color-focus-border: #d8cfc7;
 
@@ -509,6 +511,36 @@
 /* mobile: the image column is hidden, as on the source site */
 .hero.split .hero-media {
   display: none;
+}
+
+/* content background themes (block options, no-image and split); no class keeps the variant's own
+   background. They come before the text color themes, so a chosen text color still wins. */
+.hero.bg-grey {
+  --hero-no-image-bg-color: var(--hero-color-grey);
+  --hero-split-bg-color: var(--hero-color-grey);
+}
+
+.hero.bg-sand {
+  --hero-no-image-bg-color: var(--hero-color-sand);
+  --hero-split-bg-color: var(--hero-color-sand);
+}
+
+.hero.bg-blush {
+  --hero-no-image-bg-color: var(--hero-color-blush);
+  --hero-split-bg-color: var(--hero-color-blush);
+}
+
+.hero.bg-white {
+  --hero-no-image-bg-color: var(--hero-color-white);
+  --hero-split-bg-color: var(--hero-color-white);
+}
+
+/* dark background: title and text turn white */
+.hero.bg-plum {
+  --hero-no-image-bg-color: var(--hero-color-plum);
+  --hero-split-bg-color: var(--hero-color-plum);
+  --hero-title-color: var(--hero-color-white);
+  --hero-text-color: var(--hero-color-white);
 }
 
 /* text color themes (block options); no class keeps the variant's own colors */
