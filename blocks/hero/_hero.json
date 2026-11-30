@@ -277,58 +277,6 @@
         },
         {
           "component": "select",
-          "name": "classes_button1",
-          "label": "Primary button style",
-          "description": "Variant default: Primary then Secondary; Secondary then Tertiary for No image; Tertiary for With tabs (also used for the buttons in every tab)",
-          "valueType": "string",
-          "value": "",
-          "options": [
-            {
-              "name": "Variant default",
-              "value": ""
-            },
-            {
-              "name": "Primary (filled red button)",
-              "value": "button1-primary"
-            },
-            {
-              "name": "Secondary (outlined button)",
-              "value": "button1-secondary"
-            },
-            {
-              "name": "Tertiary (arrow link)",
-              "value": "button1-tertiary"
-            }
-          ]
-        },
-        {
-          "component": "select",
-          "name": "classes_button2",
-          "label": "Secondary button style",
-          "description": "Variant default: Primary then Secondary; Secondary then Tertiary for No image; Tertiary for With tabs (also used for the buttons in every tab)",
-          "valueType": "string",
-          "value": "",
-          "options": [
-            {
-              "name": "Variant default",
-              "value": ""
-            },
-            {
-              "name": "Primary (filled red button)",
-              "value": "button2-primary"
-            },
-            {
-              "name": "Secondary (outlined button)",
-              "value": "button2-secondary"
-            },
-            {
-              "name": "Tertiary (arrow link)",
-              "value": "button2-tertiary"
-            }
-          ]
-        },
-        {
-          "component": "select",
           "name": "classes_width",
           "label": "Width",
           "valueType": "string",
@@ -467,6 +415,32 @@
           }
         },
         {
+          "component": "select",
+          "name": "classes_button1",
+          "label": "Primary button type",
+          "description": "Variant default: Primary then Secondary; Secondary then Tertiary for No image; Tertiary for With tabs. With tabs: applies to the buttons in every tab.",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Variant default",
+              "value": ""
+            },
+            {
+              "name": "Primary (filled red button)",
+              "value": "button1-primary"
+            },
+            {
+              "name": "Secondary (outlined button)",
+              "value": "button1-secondary"
+            },
+            {
+              "name": "Tertiary (arrow link)",
+              "value": "button1-tertiary"
+            }
+          ]
+        },
+        {
           "component": "aem-content",
           "valueType": "string",
           "name": "text_secondaryLink",
@@ -494,6 +468,32 @@
               "with-tabs"
             ]
           }
+        },
+        {
+          "component": "select",
+          "name": "classes_button2",
+          "label": "Secondary button type",
+          "description": "Variant default: Primary then Secondary; Secondary then Tertiary for No image; Tertiary for With tabs. With tabs: applies to the buttons in every tab.",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Variant default",
+              "value": ""
+            },
+            {
+              "name": "Primary (filled red button)",
+              "value": "button2-primary"
+            },
+            {
+              "name": "Secondary (outlined button)",
+              "value": "button2-secondary"
+            },
+            {
+              "name": "Tertiary (arrow link)",
+              "value": "button2-tertiary"
+            }
+          ]
         }
       ]
     },
