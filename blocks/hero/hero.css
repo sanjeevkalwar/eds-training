@@ -1,97 +1,121 @@
 /*
  * Hero
  * Variants (block options):
- *   (none)      background image with a content card on top
+ *   (none)      background image with a white content card on the left
  *   no-image    centered content on a solid background
- *   with-tabs   background image, content card and a tab bar; content changes per tab
+ *   with-tabs   background image, content card on the left and a tab bar; content changes per tab
  *               shared-background: one background image for all tabs
  *               per-tab-background: every tab has its own background image
- *   split       50/50 content and image; image-right (default) or image-left
+ *   split       content panel next to an image column (not a background)
+ *               image-right (default) or image-left, image-40 (default) or image-50
  * Width: contained (default, max content width) or full-width (whole screen width)
+ * Text color themes: title-plum, title-red, title-deep-plum, title-black,
+ *                    text-black, text-plum, text-charcoal (no class: the variant's own colors)
  * Breakpoints: mobile up to 767px, tablet 768px to 1023px, desktop from 1024px
+ * All variables used here are defined in this file; 1rem = 10px (root font size 62.5%).
  */
 
 .hero {
-  /* colors */
-  --hero-accent-color: #eb0028;
-  --hero-accent-hover-color: #5c2642;
-  --hero-title-color: #5c2642;
-  --hero-text-color: #000;
-  --hero-surface-color: #fff;
-  --hero-border-color: #dadada;
-  --hero-no-image-bg-color: #ebebeb;
-  --hero-no-image-title-color: #3b052e;
-  --hero-split-bg-color: #f1ece9;
-  --hero-split-text-color: #5c2642;
-  --hero-tab-bg-color: var(--hero-accent-color);
-  --hero-tab-text-color: #fff;
-  --hero-tab-active-bg-color: #fff;
-  --hero-tab-active-text-color: #474546;
+  /* palette */
+  --hero-color-red: #eb0028;
+  --hero-color-plum: #5c2642;
+  --hero-color-deep-plum: #3b052e;
+  --hero-color-black: #000;
+  --hero-color-charcoal: #474546;
+  --hero-color-white: #fff;
+  --hero-color-grey: #ebebeb;
+  --hero-color-sand: #f1ece9;
+  --hero-color-border: #dadada;
+  --hero-color-focus-border: #d8cfc7;
 
-  /* CTA colors: the first link is primary, every other link is secondary */
-  --hero-cta-primary-bg-color: var(--hero-accent-color);
-  --hero-cta-primary-text-color: #fff;
+  /* roles: variants and text color themes override these */
+  --hero-title-color: var(--hero-color-plum);
+  --hero-text-color: var(--hero-color-black);
+  --hero-accent-color: var(--hero-color-red);
+  --hero-card-bg-color: var(--hero-color-white);
+  --hero-fallback-bg-color: var(--hero-color-grey);
+  --hero-no-image-bg-color: var(--hero-color-grey);
+  --hero-split-bg-color: var(--hero-color-sand);
+  --hero-tab-bg-color: var(--hero-color-red);
+  --hero-tab-text-color: var(--hero-color-white);
+  --hero-tab-active-bg-color: var(--hero-color-white);
+  --hero-tab-active-text-color: var(--hero-color-charcoal);
+  --hero-tablist-bg-color: var(--hero-color-white);
+
+  /* CTAs: the first link is primary, every other link is secondary */
+  --hero-cta-primary-bg-color: var(--hero-color-red);
+  --hero-cta-primary-text-color: var(--hero-color-white);
   --hero-cta-primary-border-color: transparent;
-  --hero-cta-primary-hover-bg-color: var(--hero-accent-hover-color);
-  --hero-cta-primary-hover-text-color: #fff;
-  --hero-cta-secondary-bg-color: #fff;
-  --hero-cta-secondary-text-color: #000;
-  --hero-cta-secondary-border-color: #000;
-  --hero-cta-secondary-hover-bg-color: var(--hero-accent-color);
-  --hero-cta-secondary-hover-text-color: #fff;
+  --hero-cta-primary-hover-bg-color: var(--hero-color-plum);
+  --hero-cta-primary-hover-text-color: var(--hero-color-white);
+  --hero-cta-primary-hover-border-color: var(--hero-color-focus-border);
+  --hero-cta-secondary-bg-color: var(--hero-color-white);
+  --hero-cta-secondary-text-color: var(--hero-color-black);
+  --hero-cta-secondary-border-color: var(--hero-color-black);
+  --hero-cta-secondary-hover-bg-color: var(--hero-color-red);
+  --hero-cta-secondary-hover-text-color: var(--hero-color-white);
+  --hero-cta-secondary-hover-border-color: var(--hero-color-red);
 
   /* typography */
-  --hero-title-font-family: roboto, roboto-fallback, sans-serif;
+  --hero-title-font-family: "Superior Title", georgia, "Times New Roman", serif;
   --hero-title-font-weight: 700;
   --hero-title-font-size: 3.2rem;
   --hero-title-line-height: 4rem;
-  --hero-body-font-family: roboto, roboto-fallback, sans-serif;
+  --hero-body-font-family: apercu, roboto, roboto-fallback, arial, sans-serif;
   --hero-body-font-weight: 400;
   --hero-body-font-size: 1.6rem;
   --hero-body-line-height: 2.4rem;
   --hero-cta-font-size: 1.6rem;
-  --hero-cta-line-height: 2.4rem;
-  --hero-cta-font-weight: 700;
+  --hero-cta-line-height: 2.6rem;
+  --hero-cta-font-weight: 600;
+  --hero-cta-text-transform: uppercase;
   --hero-tab-font-size: 1.6rem;
   --hero-tab-line-height: 2.2rem;
   --hero-tab-font-weight: 600;
 
-  /* spacing scale (1rem = 10px) */
+  /* spacing scale */
+  --hero-space-3xs: 0.5rem;
   --hero-space-2xs: 1rem;
-  --hero-space-xs: 1.6rem;
+  --hero-space-xs: 1.5rem;
   --hero-space-s: 2rem;
-  --hero-space-m: 2.4rem;
+  --hero-space-m: 2.5rem;
   --hero-space-l: 3rem;
   --hero-space-xl: 4rem;
   --hero-space-2xl: 4.8rem;
-  --hero-space-4xl: 8rem;
+  --hero-space-3xl: 6.5rem;
+  --hero-space-4xl: 7.2rem;
+  --hero-space-5xl: 8rem;
 
   /* page layout the hero aligns with: 144rem max width, inline padding and margin below it */
   --hero-section-max-width: 144rem;
   --hero-section-padding-inline: 20px;
   --hero-section-margin-inline: 4px;
 
-  /* sizes and spacing */
-  --hero-min-height: 40rem;
-  --hero-tabs-min-height: 38rem;
-  --hero-no-image-text-width: 100%;
+  /* sizes */
+  --hero-min-height: 53.6rem;
   --hero-inner-padding-inline: 0;
   --hero-content-width: auto;
   --hero-content-max-width: none;
   --hero-content-margin: var(--hero-space-s);
-  --hero-content-padding: var(--hero-space-m);
+  --hero-content-padding: var(--hero-space-l);
   --hero-content-border: 0;
   --hero-title-margin-bottom: var(--hero-space-xs);
   --hero-paragraph-spacing: var(--hero-space-xs);
-  --hero-cta-margin-top: var(--hero-space-m);
+  --hero-cta-margin-top: var(--hero-space-l);
   --hero-cta-gap: var(--hero-space-xs);
-  --hero-cta-padding: 1.5rem 3.2rem 1.4rem;
-  --hero-cta-radius: 2.7rem;
+  --hero-cta-padding: 0.8rem 2.5rem;
+  --hero-cta-radius: 0;
+  --hero-cta-border-width: 2px;
   --hero-accent-line-width: 0.4rem;
   --hero-accent-line-gap: var(--hero-space-2xs);
+  --hero-arrow-size: 1.6rem;
+  --hero-tabs-min-height: 38rem;
   --hero-tab-gap: 0.4rem;
-  --hero-tab-padding: var(--hero-space-2xs) 0.5rem;
+  --hero-tab-padding: var(--hero-space-2xs) var(--hero-space-3xs);
   --hero-tab-indicator-width: 0.3rem;
+  --hero-no-image-text-width: 100%;
+  --hero-split-min-height: 27.5rem;
+  --hero-split-image-width: 40%;
 
   position: relative;
   color: var(--hero-text-color);
@@ -144,6 +168,7 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
   padding-inline: var(--hero-inner-padding-inline);
 }
 
+/* text content always sits on the left */
 .hero .hero-content {
   box-sizing: border-box;
   width: var(--hero-content-width);
@@ -151,7 +176,9 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
   margin: var(--hero-content-margin);
   border: var(--hero-content-border);
   padding: var(--hero-content-padding);
-  background-color: var(--hero-surface-color);
+  background-color: var(--hero-card-bg-color);
+  color: var(--hero-text-color);
+  text-align: left;
 }
 
 /* content */
@@ -177,6 +204,11 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
   margin-top: 0;
 }
 
+.hero .hero-content a:any-link:not(.hero-cta) {
+  color: inherit;
+  text-decoration: underline;
+}
+
 .hero .hero-content > .hero-ctas {
   display: flex;
   flex-wrap: wrap;
@@ -192,7 +224,7 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
   align-items: center;
   justify-content: center;
   max-width: 100%;
-  border: 1px solid var(--hero-cta-primary-border-color);
+  border: var(--hero-cta-border-width) solid var(--hero-cta-primary-border-color);
   border-radius: var(--hero-cta-radius);
   padding: var(--hero-cta-padding);
   background-color: var(--hero-cta-primary-bg-color);
@@ -201,19 +233,22 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
   font-size: var(--hero-cta-font-size);
   font-weight: var(--hero-cta-font-weight);
   line-height: var(--hero-cta-line-height);
+  text-align: center;
   text-decoration: none;
+  text-transform: var(--hero-cta-text-transform);
   transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 
 .hero a.hero-cta:hover,
 .hero a.hero-cta:focus-visible {
+  border-color: var(--hero-cta-primary-hover-border-color);
   background-color: var(--hero-cta-primary-hover-bg-color);
   color: var(--hero-cta-primary-hover-text-color);
   text-decoration: none;
 }
 
 .hero a.hero-cta:focus-visible {
-  outline: 1px solid currentcolor;
+  outline: 1px solid var(--hero-color-black);
   outline-offset: 0.4rem;
 }
 
@@ -225,32 +260,49 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
 
 .hero a.hero-cta-secondary:hover,
 .hero a.hero-cta-secondary:focus-visible {
-  border-color: transparent;
+  border-color: var(--hero-cta-secondary-hover-border-color);
   background-color: var(--hero-cta-secondary-hover-bg-color);
   color: var(--hero-cta-secondary-hover-text-color);
 }
 
-/* default: background image without an image falls back to a solid background */
+/* default: without an image the stage falls back to a solid background */
 .hero.hero-no-media:where(:not(.no-image, .split, .with-tabs)) .hero-stage {
-  background-color: var(--hero-no-image-bg-color);
+  background-color: var(--hero-fallback-bg-color);
+}
+
+/* default (background image): spotlight card */
+.hero:not(.no-image, .split, .with-tabs) {
+  --hero-body-font-size: 2rem;
+  --hero-body-line-height: 2.6rem;
+  --hero-title-margin-bottom: 2.9rem;
+  --hero-cta-margin-top: 3.5rem;
 }
 
 /* no image */
 .hero.no-image {
-  --hero-min-height: auto;
-  --hero-title-color: var(--hero-no-image-title-color);
+  --hero-title-color: var(--hero-color-deep-plum);
   --hero-title-font-size: 4rem;
   --hero-title-line-height: 4.8rem;
   --hero-content-margin: 0;
-  --hero-content-padding: 7.2rem var(--hero-space-m);
+  --hero-content-padding: var(--hero-space-4xl) var(--hero-space-m);
   --hero-cta-margin-top: var(--hero-space-l);
-  --hero-cta-primary-bg-color: #fff;
-  --hero-cta-primary-text-color: #000;
-  --hero-cta-primary-border-color: #000;
-  --hero-cta-primary-hover-bg-color: var(--hero-accent-color);
+  --hero-cta-padding: 1.5rem 3.2rem 1.4rem;
+  --hero-cta-radius: 2.7rem;
+  --hero-cta-border-width: 1px;
+  --hero-cta-font-weight: 700;
+  --hero-cta-line-height: 2.4rem;
+  --hero-cta-text-transform: none;
+  --hero-cta-primary-bg-color: var(--hero-color-white);
+  --hero-cta-primary-text-color: var(--hero-color-black);
+  --hero-cta-primary-border-color: var(--hero-color-black);
+  --hero-cta-primary-hover-bg-color: var(--hero-color-red);
+  --hero-cta-primary-hover-border-color: transparent;
 
   background-color: var(--hero-no-image-bg-color);
-  text-align: center;
+}
+
+.hero.no-image .hero-stage {
+  min-height: auto;
 }
 
 .hero.no-image .hero-content {
@@ -258,6 +310,7 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
   flex-direction: column;
   align-items: center;
   background-color: transparent;
+  text-align: center;
 }
 
 .hero.no-image .hero-content > * {
@@ -274,7 +327,7 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
 
 /* with tabs */
 .hero.with-tabs {
-  --hero-title-color: var(--hero-accent-color);
+  --hero-title-color: var(--hero-color-red);
   --hero-title-font-size: 2.8rem;
   --hero-title-line-height: 3.6rem;
   --hero-title-margin-bottom: var(--hero-space-2xs);
@@ -306,6 +359,7 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
   border-bottom: var(--hero-accent-line-width) solid var(--hero-accent-color);
 }
 
+/* tab CTAs are arrow links */
 .hero.with-tabs a.hero-cta:any-link {
   position: relative;
   border: 0;
@@ -313,9 +367,9 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
   padding: 0.3rem 0 0 2.2rem;
   background-color: transparent;
   color: var(--hero-text-color);
-  font-weight: 600;
+  font-size: var(--hero-body-font-size);
+  line-height: var(--hero-body-line-height);
   text-decoration: underline 0.1rem;
-  text-transform: uppercase;
 }
 
 .hero.with-tabs a.hero-cta:hover,
@@ -330,17 +384,20 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
   position: absolute;
   top: 50%;
   left: 0;
-  width: 1.6rem;
-  height: 1.6rem;
+  width: var(--hero-arrow-size);
+  height: var(--hero-arrow-size);
   translate: 0 -50%;
   background-color: var(--hero-accent-color);
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3Cpath d='M4.5 8h6.5M8.5 5.25 11.25 8 8.5 10.75' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
+/* the tab bar stays within the section max width, also on a full width hero */
 .hero .hero-tablist {
   display: flex;
   gap: var(--hero-tab-gap);
-  background-color: var(--hero-surface-color);
+  max-width: var(--hero-section-max-width);
+  margin-inline: auto;
+  background-color: var(--hero-tablist-bg-color);
 }
 
 .hero .hero-tab {
@@ -368,7 +425,7 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
 }
 
 .hero .hero-tab:focus-visible {
-  outline: 2px solid var(--hero-title-color);
+  outline: 2px solid var(--hero-color-black);
   outline-offset: -0.4rem;
 }
 
@@ -382,21 +439,26 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
   color: var(--hero-tab-active-text-color);
 }
 
-/* split */
+/* split: content panel and an image column */
 .hero.split {
-  --hero-min-height: 27.5rem;
+  --hero-title-color: var(--hero-color-red);
+  --hero-text-color: var(--hero-color-plum);
   --hero-title-font-size: 3.6rem;
   --hero-title-line-height: 4.6rem;
-  --hero-title-color: var(--hero-split-text-color);
-  --hero-text-color: var(--hero-split-text-color);
+  --hero-title-margin-bottom: var(--hero-space-2xs);
   --hero-content-margin: 0;
   --hero-content-padding: var(--hero-space-m) var(--hero-space-s);
+}
+
+.hero.split.image-50 {
+  --hero-split-image-width: 50%;
 }
 
 .hero.split .hero-stage {
   display: grid;
   grid-template: "content" / 1fr;
   align-items: stretch;
+  min-height: var(--hero-split-min-height);
 }
 
 .hero.split .hero-inner {
@@ -414,20 +476,48 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
   background-color: var(--hero-split-bg-color);
 }
 
-/* the side image only shows from desktop up, as on the source site */
+/* mobile: the image column is hidden, as on the source site */
 .hero.split .hero-media {
   display: none;
+}
+
+/* text color themes (block options); no class keeps the variant's own colors */
+.hero.title-plum {
+  --hero-title-color: var(--hero-color-plum);
+}
+
+.hero.title-red {
+  --hero-title-color: var(--hero-color-red);
+}
+
+.hero.title-deep-plum {
+  --hero-title-color: var(--hero-color-deep-plum);
+}
+
+.hero.title-black {
+  --hero-title-color: var(--hero-color-black);
+}
+
+.hero.text-black {
+  --hero-text-color: var(--hero-color-black);
+}
+
+.hero.text-plum {
+  --hero-text-color: var(--hero-color-plum);
+}
+
+.hero.text-charcoal {
+  --hero-text-color: var(--hero-color-charcoal);
 }
 
 /* tablet */
 @media (width >= 768px) {
   .hero {
-    --hero-min-height: 53.6rem;
     --hero-title-font-size: 4rem;
     --hero-title-line-height: 5rem;
-    --hero-body-font-size: 2rem;
+    --hero-body-font-size: 1.9rem;
     --hero-body-line-height: 2.6rem;
-    --hero-content-padding: var(--hero-space-l);
+    --hero-content-margin: var(--hero-space-s) var(--hero-space-3xl);
   }
 
   .hero.no-image {
@@ -435,19 +525,17 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
     --hero-title-line-height: 6.4rem;
     --hero-body-font-size: 1.6rem;
     --hero-body-line-height: 2.4rem;
-    --hero-content-padding: 7.2rem var(--hero-space-m);
     --hero-no-image-text-width: 75%;
   }
 
   .hero.with-tabs {
     --hero-title-font-size: 3.6rem;
     --hero-title-line-height: 4.6rem;
-    --hero-body-font-size: 1.9rem;
-    --hero-content-width: 100%;
+    --hero-content-width: fit-content;
     --hero-content-max-width: 65rem;
     --hero-content-margin: var(--hero-space-s) 0;
     --hero-content-padding: var(--hero-space-s);
-    --hero-content-border: 1px solid var(--hero-border-color);
+    --hero-content-border: 1px solid var(--hero-color-border);
     --hero-tab-font-size: 1.9rem;
     --hero-tab-line-height: 2.6rem;
   }
@@ -472,8 +560,8 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
     aspect-ratio: auto;
   }
 
-  .hero.with-tabs.hero-no-media .hero-stage {
-    background-color: var(--hero-no-image-bg-color);
+  .hero.with-tabs:where(.hero-no-media) .hero-stage {
+    background-color: var(--hero-fallback-bg-color);
   }
 
   .hero .hero-tab[aria-selected='true'],
@@ -482,45 +570,18 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
   }
 
   .hero.split {
-    --hero-min-height: 27.5rem;
     --hero-title-font-size: 4.6rem;
     --hero-title-line-height: 5.6rem;
-    --hero-content-padding: 2.5rem var(--hero-space-xl);
-  }
-}
-
-/* desktop */
-@media (width >= 1024px) {
-  .hero {
-    --hero-content-width: 41%;
-    --hero-content-margin: var(--hero-space-s) 6.5rem;
+    --hero-content-padding: var(--hero-space-m) var(--hero-space-xl);
   }
 
-  .hero.no-image {
-    --hero-title-font-size: 7.2rem;
-    --hero-title-line-height: 8rem;
-    --hero-content-width: auto;
-    --hero-content-padding: var(--hero-space-4xl) var(--hero-space-2xl);
-    --hero-no-image-text-width: 45%;
-  }
-
-  .hero.with-tabs {
-    --hero-title-font-size: 4.6rem;
-    --hero-title-line-height: 5.6rem;
-    --hero-content-max-width: 80rem;
-    --hero-content-padding: var(--hero-space-l);
-  }
-
-  .hero.split {
-    --hero-content-width: auto;
-  }
-
+  /* the image takes its own column: 40% (default) or 50% of the hero, never a background */
   .hero.split .hero-stage {
-    grid-template: "content media" / 1fr 1fr;
+    grid-template: "content media" / 1fr var(--hero-split-image-width);
   }
 
   .hero.split.image-left .hero-stage {
-    grid-template-areas: "media content";
+    grid-template: "media content" / var(--hero-split-image-width) 1fr;
   }
 
   .hero.split.hero-no-media .hero-stage {
@@ -534,21 +595,48 @@ main > .section > .hero-wrapper:has(> .hero.full-width) {
     grid-area: media;
   }
 
-  /* the image fills its half without setting the hero height */
+  /* the image fills its column without setting the hero height */
   .hero.split .hero-media picture {
     position: absolute;
     inset: 0;
   }
 }
 
-/* from the section max width up, full width content aligns with the sections */
+/* desktop */
+@media (width >= 1024px) {
+  .hero:not(.no-image, .split, .with-tabs) {
+    --hero-content-width: 41%;
+  }
+
+  .hero.no-image {
+    --hero-title-font-size: 7.2rem;
+    --hero-title-line-height: 8rem;
+    --hero-content-padding: var(--hero-space-5xl) var(--hero-space-2xl);
+    --hero-no-image-text-width: 45%;
+  }
+
+  .hero.with-tabs {
+    --hero-title-font-size: 4.6rem;
+    --hero-title-line-height: 5.6rem;
+    --hero-content-max-width: 80rem;
+    --hero-content-padding: var(--hero-space-l);
+  }
+}
+
+/* from the section max width up */
 @media (width >= 1440px) {
+  /* full width content aligns with the sections */
   .hero.full-width {
     --hero-inner-padding-inline: 0;
   }
 
-  /* keep the tab content card off the image edge */
+  /* keep the tab content card off the image edge; the full width background grows with the screen */
   .hero.with-tabs.full-width {
     --hero-inner-padding-inline: var(--hero-space-s);
+    --hero-tabs-min-height: max(38rem, 26.1vw);
+  }
+
+  .hero.with-tabs.full-width .hero-inner {
+    max-width: calc(var(--hero-section-max-width) + 2 * var(--hero-space-s));
   }
 }

@@ -261,7 +261,8 @@
                   "filter": "hero",
                   "classes_width": "contained",
                   "classes_tabbackground": "shared-background",
-                  "classes_imageposition": "image-right"
+                  "classes_imageposition": "image-right",
+                  "classes_imagewidth": "image-40"
                 }
               }
             }
