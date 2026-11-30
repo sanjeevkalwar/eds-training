@@ -732,25 +732,33 @@
       },
       {
         "component": "select",
-        "name": "classes_cta1style",
-        "label": "CTA 1 style",
-        "description": "Primary: filled red button. Secondary: outlined button. Tertiary: arrow link. With tabs: applies to CTA 1 of every tab.",
         "valueType": "string",
-        "value": "cta1-primary",
+        "name": "ctas_cta1Type",
+        "label": "CTA 1 style",
+        "description": "Primary: filled red button. Secondary: outlined button. Tertiary: arrow link.",
+        "value": "primary",
         "options": [
           {
             "name": "Primary",
-            "value": "cta1-primary"
+            "value": "primary"
           },
           {
             "name": "Secondary",
-            "value": "cta1-secondary"
+            "value": "secondary"
           },
           {
             "name": "Tertiary",
-            "value": "cta1-tertiary"
+            "value": "tertiary"
           }
-        ]
+        ],
+        "condition": {
+          "!==": [
+            {
+              "var": "classes"
+            },
+            "with-tabs"
+          ]
+        }
       },
       {
         "component": "aem-content",
@@ -783,25 +791,33 @@
       },
       {
         "component": "select",
-        "name": "classes_cta2style",
-        "label": "CTA 2 style",
-        "description": "Primary: filled red button. Secondary: outlined button. Tertiary: arrow link. With tabs: applies to CTA 2 of every tab.",
         "valueType": "string",
-        "value": "cta2-secondary",
+        "name": "ctas_cta2Type",
+        "label": "CTA 2 style",
+        "description": "Primary: filled red button. Secondary: outlined button. Tertiary: arrow link.",
+        "value": "secondary",
         "options": [
           {
             "name": "Primary",
-            "value": "cta2-primary"
+            "value": "primary"
           },
           {
             "name": "Secondary",
-            "value": "cta2-secondary"
+            "value": "secondary"
           },
           {
             "name": "Tertiary",
-            "value": "cta2-tertiary"
+            "value": "tertiary"
           }
-        ]
+        ],
+        "condition": {
+          "!==": [
+            {
+              "var": "classes"
+            },
+            "with-tabs"
+          ]
+        }
       }
     ]
   },
@@ -881,6 +897,28 @@
         "value": ""
       },
       {
+        "component": "select",
+        "valueType": "string",
+        "name": "ctas_cta1Type",
+        "label": "CTA 1 style",
+        "description": "Primary: filled red button. Secondary: outlined button. Tertiary: arrow link.",
+        "value": "primary",
+        "options": [
+          {
+            "name": "Primary",
+            "value": "primary"
+          },
+          {
+            "name": "Secondary",
+            "value": "secondary"
+          },
+          {
+            "name": "Tertiary",
+            "value": "tertiary"
+          }
+        ]
+      },
+      {
         "component": "aem-content",
         "valueType": "string",
         "name": "ctas_cta2",
@@ -892,6 +930,28 @@
         "name": "ctas_cta2Text",
         "label": "CTA 2 text",
         "value": ""
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "ctas_cta2Type",
+        "label": "CTA 2 style",
+        "description": "Primary: filled red button. Secondary: outlined button. Tertiary: arrow link.",
+        "value": "secondary",
+        "options": [
+          {
+            "name": "Primary",
+            "value": "primary"
+          },
+          {
+            "name": "Secondary",
+            "value": "secondary"
+          },
+          {
+            "name": "Tertiary",
+            "value": "tertiary"
+          }
+        ]
       }
     ]
   },

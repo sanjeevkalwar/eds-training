@@ -4,14 +4,15 @@
  * Authored rows (Universal Editor model "hero"):
  *   row 1: image (+ alt)
  *   row 2: the "text" group in one cell: description (field "text"), title (+ heading level)
- *   row 3: the "ctas" group in one cell: CTA 1 link (+ text), CTA 2 link (+ text)
+ *   row 3: the "ctas" group in one cell: CTA 1 link (+ text, + style), CTA 2 link (+ text, + style)
  * With tabs: every "Hero Tab" item is a row with the cells label | image (+ alt) | text | ctas.
  * The description keeps the field name "text" so content authored before the separate fields
  * existed (heading, text and links in that one rich text field) still renders. Cells are read
  * by their content: the first heading is the title, links (with or without a paragraph around
  * them) are the CTAs, in order CTA 1, CTA 2.
- * CTA styles (primary, secondary, tertiary) come from the block options cta1-* and cta2-*
- * ("CTA 1 style", "CTA 2 style"), or else from the variant.
+ * CTA styles come with each link: the "CTA n style" field is a link type, which the authoring
+ * system renders as bold (primary), italic (secondary) or a plain link (tertiary). Links that
+ * are part of older rich text content get the variant default style.
  */
 
 let heroCount = 0;
@@ -93,49 +94,59 @@ function createTitle(cell) {
 }
 
 /**
- * Turns a link into a CTA element.
+ * Reads the authored style of a CTA link field: its link type is rendered as bold (primary)
+ * or italic (secondary) around the link, and the page scripts may have turned that into
+ * button classes; a plain link is tertiary.
  * @param {Element} a The link
+ * @param {Element} container The cell holding the link
+ * @returns {'primary'|'secondary'|'tertiary'}
+ */
+function getLinkStyle(a, container) {
+  const wrappedIn = (selector) => {
+    for (let el = a.parentElement; el && el !== container; el = el.parentElement) {
+      if (el.matches(selector)) return true;
+    }
+    return false;
+  };
+  if (wrappedIn('strong, b') || a.classList.contains('primary') || a.classList.contains('accent')) {
+    return 'primary';
+  }
+  if (wrappedIn('em, i') || a.classList.contains('secondary')) return 'secondary';
+  return 'tertiary';
+}
+
+/**
+ * Turns a link into a CTA element with the given style.
+ * @param {Element} a The link
+ * @param {string} style primary, secondary or tertiary
  * @returns {Element}
  */
-function toCta(a) {
+function toCta(a, style) {
   a.classList.remove('button', 'primary', 'secondary', 'accent');
-  a.classList.add('hero-cta');
+  a.classList.add('hero-cta', `hero-cta-${style}`);
   if (!a.title) a.title = a.textContent.trim();
   return a;
 }
 
 /**
- * Takes the links out of a links cell (or paragraph) as CTA elements.
- * @param {Element} el The element holding the links
- * @returns {Element[]} The links
- */
-function extractLinks(el) {
-  return [...el.querySelectorAll('a[href]')].map(toCta);
-}
-
-const CTA_STYLES = ['primary', 'secondary', 'tertiary'];
-
-/**
- * Returns the style of CTA 1 and CTA 2: the "CTA 1 style" and "CTA 2 style" options
- * (block classes cta1-* and cta2-*) or else the variant default.
+ * The default CTA styles of a variant, for links in older rich text content.
  * @param {Element} block The block element
- * @returns {string[]} The styles of CTA 1 and CTA 2
+ * @returns {string[]} The styles of the first and the following links
  */
-function getCtaStyles(block) {
-  let defaults = ['primary', 'secondary'];
-  if (block.classList.contains('with-tabs')) defaults = ['tertiary', 'tertiary'];
-  else if (block.classList.contains('no-image')) defaults = ['secondary', 'tertiary'];
-  return defaults.map((fallback, i) => CTA_STYLES
-    .find((style) => block.classList.contains(`cta${i + 1}-${style}`)) || fallback);
+function getDefaultCtaStyles(block) {
+  if (block.classList.contains('with-tabs')) return ['tertiary', 'tertiary'];
+  if (block.classList.contains('no-image')) return ['secondary', 'tertiary'];
+  return ['primary', 'secondary'];
 }
 
 /**
  * Builds the hero content (title, description, CTAs) from the authored cells.
  * @param {Element[]} cells The content cells, in authored order
- * @param {string[]} ctaStyles The styles of the first and the following buttons
+ * @param {string[]} defaultStyles The styles of the first and the following links in
+ *   older rich text content
  * @returns {Element} The content container
  */
-function buildContent(cells, ctaStyles) {
+function buildContent(cells, defaultStyles) {
   const content = createElement('div', 'hero-content');
   let title;
   let description;
@@ -146,7 +157,8 @@ function buildContent(cells, ctaStyles) {
     if (kind === 'title' && !title) {
       title = createTitle(cell);
     } else if (kind === 'links') {
-      const cellLinks = extractLinks(cell);
+      const cellLinks = [...cell.querySelectorAll('a[href]')]
+        .map((a) => toCta(a, getLinkStyle(a, cell)));
       if (cellLinks.length === 1) moveInstrumentation(cell, cellLinks[0]);
       links.push(...cellLinks);
     } else if (kind === 'description' || kind === 'title') {
@@ -167,15 +179,13 @@ function buildContent(cells, ctaStyles) {
     }
   }
   if (description && !links.length) {
-    // a link on its own (bare, or alone in a paragraph) is a CTA
+    // older content: a link on its own (bare, or alone in a paragraph) is a CTA
+    const defaultStyle = (i) => defaultStyles[Math.min(i, defaultStyles.length - 1)];
     [...description.children].filter((el) => el.matches('a[href]') || isLinksOnly(el))
       .forEach((el) => {
-        if (el.matches('a')) {
-          links.push(toCta(el));
-        } else {
-          links.push(...extractLinks(el));
-          el.remove();
-        }
+        const found = el.matches('a') ? [el] : [...el.querySelectorAll('a[href]')];
+        found.forEach((a) => links.push(toCta(a, defaultStyle(links.length))));
+        if (!el.matches('a')) el.remove();
       });
   }
 
@@ -183,10 +193,7 @@ function buildContent(cells, ctaStyles) {
   if (description) content.append(description);
   if (links.length) {
     const ctas = createElement('div', 'hero-ctas');
-    links.forEach((a, i) => {
-      a.classList.add(`hero-cta-${ctaStyles[Math.min(i, ctaStyles.length - 1)]}`);
-      ctas.append(a);
-    });
+    ctas.append(...links);
     content.append(ctas);
   }
   return content;
@@ -266,7 +273,7 @@ function buildTabs(block, stage, inner, tabRows, sharedPicture) {
       const picture = tab.picture || fallbackPicture?.cloneNode(true);
       if (picture) panel.append(createMedia(picture));
     }
-    const content = buildContent(tab.contentCells, getCtaStyles(block));
+    const content = buildContent(tab.contentCells, getDefaultCtaStyles(block));
     panel.append(content);
     panels.append(panel);
     panelEls.push(panel);
@@ -368,6 +375,6 @@ export default function decorate(block) {
 
   if (picture && !isNoImage) stage.prepend(createMedia(picture));
   else block.classList.add('hero-no-media');
-  inner.append(buildContent(contentCells, getCtaStyles(block)));
+  inner.append(buildContent(contentCells, getDefaultCtaStyles(block)));
   block.replaceChildren(stage);
 }

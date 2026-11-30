@@ -10,9 +10,9 @@
  *               image-right (default) or image-left, image-40 (default) or image-50
  * Width: contained (default, max content width) or full-width (whole screen width)
  * Content background themes (no-image and split): bg-grey, bg-sand, bg-blush, bg-white, bg-plum
- * CTA styles ("CTA 1 style", "CTA 2 style"): cta1-primary|secondary|tertiary, cta2-primary|secondary|tertiary
- *   (no class: variant default; Default and Hero split: primary + secondary,
- *    No image: secondary + tertiary, With tabs: tertiary)
+ * CTA styles: hero-cta-primary, hero-cta-secondary, hero-cta-tertiary, set on each link by
+ *   hero.js from the "CTA n style" field (older rich text links: Default and Hero split
+ *   primary + secondary, No image secondary + tertiary, With tabs tertiary)
  * Title underline: title-underline (any variant), title-no-underline (also removes the With tabs one)
  * Text color themes: title-plum, title-red, title-deep-plum, title-black,
  *                    text-black, text-plum, text-charcoal (no class: the variant's own colors)
