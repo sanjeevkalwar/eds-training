@@ -26,7 +26,8 @@
       "list-dynamic-artwork",
       "media-list",
       "split-banner",
-      "accordion"
+      "accordion",
+      "spacer"
     ]
   },
   {

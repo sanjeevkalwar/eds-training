@@ -553,6 +553,7 @@ main > .section[id] {
 
 /* "Highlight" section style: a light grey background */
 main > .section.highlight {
+  padding-block: var(--section-padding-block);
   background-color: var(--color-grey);
 }
 
@@ -561,6 +562,7 @@ main > .section.highlight {
    within the max content width. */
 main > .section[data-background] {
   box-sizing: border-box;
+  padding-block: var(--section-padding-block);
 }
 
 main > .section[data-background]:not(.full-width) {
