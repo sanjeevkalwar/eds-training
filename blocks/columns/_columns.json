@@ -118,7 +118,7 @@
           "value": "",
           "options": [
             {
-              "name": "Variant default (white)",
+              "name": "Variant default (transparent)",
               "value": ""
             },
             {
@@ -154,7 +154,7 @@
               "value": "bg-red-gradient"
             }
           ],
-          "description": "Media and text: the background of the content half. Icon columns: the background behind the columns."
+          "description": "Media and text: the background of the content half. Icon columns: the background behind the columns. Variant default: transparent, so the section background shows through."
         },
         {
           "component": "select",

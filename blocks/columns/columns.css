@@ -22,7 +22,7 @@
   --columns-gradient-red-plum-vertical: linear-gradient(180deg, var(--color-red), var(--color-dark-red), var(--color-plum));
 
   /* roles: variants and themes override these (colors from the global theme) */
-  --columns-content-bg: var(--color-white);
+  --columns-content-bg: transparent; /* default: the section background shows through */
   --columns-title-color: var(--color-deep-plum);
   --columns-text-color: var(--color-black);
   --columns-accent-color: var(--color-red);
@@ -269,7 +269,6 @@
   --columns-title-font-size: var(--heading-font-size-m); /* the global h4 size */
   --columns-title-line-height: var(--heading-line-height-m);
   --columns-ctas-margin-top: var(--space-3xs);
-  --columns-content-bg: transparent; /* the section background shows through */
 
   background: var(--columns-content-bg);
 }
@@ -308,9 +307,9 @@
   padding-block: 0;
 }
 
-/* icon columns on a dark section background (and without a background of their own):
+/* columns on a dark section background (and without a content background of their own):
    the title and text turn white unless a title or text color theme is chosen */
-:where(main > .section:is([data-background="plum"], [data-background="red-gradient"])) .columns.icon-columns:where(:not([class*="bg-"])) {
+:where(main > .section:is([data-background="plum"], [data-background="red-gradient"])) .columns:where(:not([class*="bg-"])) {
   --columns-title-color: var(--color-white);
   --columns-text-color: var(--color-white);
   --columns-cta-tertiary-color: var(--color-white);
