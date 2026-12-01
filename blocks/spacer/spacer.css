@@ -1,4 +1,5 @@
-/* vertical space between content, height chosen by the author (desktop and optional mobile) */
+/* vertical space between content, height chosen by the author (desktop and optional mobile).
+   Fallback only: scripts.js normally turns the Spacer into a plain div, styled in styles.css */
 main > .section > .spacer-wrapper {
   padding: 0;
 }
