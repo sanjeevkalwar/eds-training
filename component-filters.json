@@ -54,18 +54,15 @@
     ]
   },
   {
-    "id": "column",
-    "components": [
-      "text",
-      "image",
-      "button",
-      "title"
-    ]
-  },
-  {
     "id": "feature-card",
     "components": [
       "feature"
+    ]
+  },
+  {
+    "id": "hero",
+    "components": [
+      "hero-tab"
     ]
   }
 ]

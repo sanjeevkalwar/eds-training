@@ -6,8 +6,29 @@
       "plugins": {
         "xwalk": {
           "page": {
-            "resourceType": "core/franklin/components/columns/v1/columns",
-            "template": { "columns": "2", "rows": "1" }
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Columns",
+              "model": "columns",
+              "filter": "columns",
+              "classes_mediaposition": "media-right",
+              "classes_divider": "divider"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Column",
+      "id": "column",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Column",
+              "model": "column"
+            }
           }
         }
       }
@@ -17,13 +38,321 @@
     {
       "id": "columns",
       "fields": [
-        { "component": "text", "valueType": "number", "name": "columns", "label": "Columns" },
-        { "component": "text", "valueType": "number", "name": "rows", "label": "Rows" }
+        {
+          "component": "select",
+          "name": "classes",
+          "label": "Variant",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Media and text (50/50)",
+              "value": ""
+            },
+            {
+              "name": "Icon columns",
+              "value": "icon-columns"
+            }
+          ],
+          "description": "Media and text: every Column is a row with media on one half and content on the other. Icon columns: the Columns sit side by side, each with an icon, title, text and CTAs."
+        },
+        {
+          "component": "select",
+          "name": "classes_mediaposition",
+          "label": "Media position",
+          "valueType": "string",
+          "value": "media-right",
+          "options": [
+            {
+              "name": "Media on the right",
+              "value": "media-right"
+            },
+            {
+              "name": "Media on the left",
+              "value": "media-left"
+            },
+            {
+              "name": "Alternate (first row right, next left)",
+              "value": "media-alternate"
+            }
+          ],
+          "condition": {
+            "!==": [
+              {
+                "var": "classes"
+              },
+              "icon-columns"
+            ]
+          }
+        },
+        {
+          "component": "select",
+          "name": "classes_divider",
+          "label": "Divider",
+          "valueType": "string",
+          "value": "divider",
+          "options": [
+            {
+              "name": "Line between the columns",
+              "value": "divider"
+            },
+            {
+              "name": "No line",
+              "value": "no-divider"
+            }
+          ],
+          "condition": {
+            "===": [
+              {
+                "var": "classes"
+              },
+              "icon-columns"
+            ]
+          }
+        },
+        {
+          "component": "select",
+          "name": "classes_contentbg",
+          "label": "Content background",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Variant default (transparent)",
+              "value": ""
+            },
+            {
+              "name": "White",
+              "value": "bg-white"
+            },
+            {
+              "name": "Grey",
+              "value": "bg-grey"
+            },
+            {
+              "name": "Sand",
+              "value": "bg-sand"
+            },
+            {
+              "name": "Tan",
+              "value": "bg-tan"
+            },
+            {
+              "name": "Beige",
+              "value": "bg-beige"
+            },
+            {
+              "name": "Blush",
+              "value": "bg-blush"
+            },
+            {
+              "name": "Plum (white text)",
+              "value": "bg-plum"
+            },
+            {
+              "name": "Red gradient (white text)",
+              "value": "bg-red-gradient"
+            }
+          ],
+          "description": "Media and text: the background of the content half. Icon columns: the background behind the columns. Variant default: transparent, so the section background shows through."
+        },
+        {
+          "component": "select",
+          "name": "classes_titlecolor",
+          "label": "Title color theme",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Variant default (deep plum)",
+              "value": ""
+            },
+            {
+              "name": "Deep plum",
+              "value": "title-deep-plum"
+            },
+            {
+              "name": "Plum",
+              "value": "title-plum"
+            },
+            {
+              "name": "Red",
+              "value": "title-red"
+            },
+            {
+              "name": "Black",
+              "value": "title-black"
+            },
+            {
+              "name": "White",
+              "value": "title-white"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "name": "classes_textcolor",
+          "label": "Text color theme",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Variant default (black)",
+              "value": ""
+            },
+            {
+              "name": "Black",
+              "value": "text-black"
+            },
+            {
+              "name": "Plum",
+              "value": "text-plum"
+            },
+            {
+              "name": "Charcoal",
+              "value": "text-charcoal"
+            },
+            {
+              "name": "White",
+              "value": "text-white"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "column",
+      "fields": [
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "image",
+          "label": "Media",
+          "multi": false,
+          "description": "Media and text: the image on one half. Icon columns: the icon above the title."
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "imageAlt",
+          "label": "Media alt text",
+          "value": "",
+          "description": "Leave empty for a decorative image"
+        },
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "text",
+          "label": "Description",
+          "value": ""
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "text_title",
+          "label": "Title",
+          "value": ""
+        },
+        {
+          "component": "select",
+          "name": "text_titleType",
+          "label": "Title heading level",
+          "valueType": "string",
+          "value": "h2",
+          "options": [
+            {
+              "name": "Heading 2",
+              "value": "h2"
+            },
+            {
+              "name": "Heading 3",
+              "value": "h3"
+            },
+            {
+              "name": "Heading 4",
+              "value": "h4"
+            }
+          ]
+        },
+        {
+          "component": "aem-content",
+          "valueType": "string",
+          "name": "ctas_cta1",
+          "label": "CTA 1 link"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "ctas_cta1Text",
+          "label": "CTA 1 text",
+          "value": ""
+        },
+        {
+          "component": "select",
+          "name": "ctas_cta1Type",
+          "label": "CTA 1 style",
+          "valueType": "string",
+          "value": "secondary",
+          "options": [
+            {
+              "name": "Primary",
+              "value": "primary"
+            },
+            {
+              "name": "Secondary",
+              "value": "secondary"
+            },
+            {
+              "name": "Tertiary",
+              "value": "tertiary"
+            }
+          ],
+          "description": "Primary: filled red button. Secondary: white outlined button. Tertiary: arrow link."
+        },
+        {
+          "component": "aem-content",
+          "valueType": "string",
+          "name": "ctas_cta2",
+          "label": "CTA 2 link"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "ctas_cta2Text",
+          "label": "CTA 2 text",
+          "value": ""
+        },
+        {
+          "component": "select",
+          "name": "ctas_cta2Type",
+          "label": "CTA 2 style",
+          "valueType": "string",
+          "value": "secondary",
+          "options": [
+            {
+              "name": "Primary",
+              "value": "primary"
+            },
+            {
+              "name": "Secondary",
+              "value": "secondary"
+            },
+            {
+              "name": "Tertiary",
+              "value": "tertiary"
+            }
+          ],
+          "description": "Primary: filled red button. Secondary: white outlined button. Tertiary: arrow link."
+        }
       ]
     }
   ],
   "filters": [
-    { "id": "columns", "components": ["column"] },
-    { "id": "column", "components": ["text", "image", "button", "title"] }
+    {
+      "id": "columns",
+      "components": [
+        "column"
+      ]
+    }
   ]
 }

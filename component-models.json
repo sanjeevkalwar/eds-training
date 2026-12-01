@@ -126,7 +126,13 @@
         "component": "text",
         "name": "name",
         "label": "Section Name",
-        "description": "The label shown in the Content Tree"
+        "description": "The label shown for this section in the Content Tree"
+      },
+      {
+        "component": "text",
+        "name": "anchor",
+        "label": "Anchor ID",
+        "description": "Optional ID used for same-page links, e.g. 'ofertas' for a link to #ofertas"
       },
       {
         "component": "multiselect",
@@ -136,8 +142,63 @@
           {
             "name": "Highlight",
             "value": "highlight"
+          },
+          {
+            "name": "Narrow (960px desktop / 720px tablet)",
+            "value": "narrow"
+          },
+          {
+            "name": "Full width (background spans the screen)",
+            "value": "full-width"
           }
-        ]
+        ],
+        "description": "Full width: the section background spans the whole screen (otherwise it stays within the 1440px max section width). Blocks and text always stay within the max content width."
+      },
+      {
+        "component": "select",
+        "name": "background",
+        "label": "Section background",
+        "valueType": "string",
+        "value": "",
+        "options": [
+          {
+            "name": "None",
+            "value": ""
+          },
+          {
+            "name": "White",
+            "value": "white"
+          },
+          {
+            "name": "Grey",
+            "value": "grey"
+          },
+          {
+            "name": "Sand",
+            "value": "sand"
+          },
+          {
+            "name": "Tan",
+            "value": "tan"
+          },
+          {
+            "name": "Beige",
+            "value": "beige"
+          },
+          {
+            "name": "Blush",
+            "value": "blush"
+          },
+          {
+            "name": "Plum (white text)",
+            "value": "plum"
+          },
+          {
+            "name": "Red gradient (white text)",
+            "value": "red-gradient"
+          }
+        ],
+        "description": "Background color of the section, within the max section width or, with the Full width style, across the whole screen. Sections with a background get space above and below their content."
       }
     ]
   },
@@ -216,16 +277,310 @@
     "id": "columns",
     "fields": [
       {
-        "component": "text",
-        "valueType": "number",
-        "name": "columns",
-        "label": "Columns"
+        "component": "select",
+        "name": "classes",
+        "label": "Variant",
+        "valueType": "string",
+        "value": "",
+        "options": [
+          {
+            "name": "Media and text (50/50)",
+            "value": ""
+          },
+          {
+            "name": "Icon columns",
+            "value": "icon-columns"
+          }
+        ],
+        "description": "Media and text: every Column is a row with media on one half and content on the other. Icon columns: the Columns sit side by side, each with an icon, title, text and CTAs."
+      },
+      {
+        "component": "select",
+        "name": "classes_mediaposition",
+        "label": "Media position",
+        "valueType": "string",
+        "value": "media-right",
+        "options": [
+          {
+            "name": "Media on the right",
+            "value": "media-right"
+          },
+          {
+            "name": "Media on the left",
+            "value": "media-left"
+          },
+          {
+            "name": "Alternate (first row right, next left)",
+            "value": "media-alternate"
+          }
+        ],
+        "condition": {
+          "!==": [
+            {
+              "var": "classes"
+            },
+            "icon-columns"
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "name": "classes_divider",
+        "label": "Divider",
+        "valueType": "string",
+        "value": "divider",
+        "options": [
+          {
+            "name": "Line between the columns",
+            "value": "divider"
+          },
+          {
+            "name": "No line",
+            "value": "no-divider"
+          }
+        ],
+        "condition": {
+          "===": [
+            {
+              "var": "classes"
+            },
+            "icon-columns"
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "name": "classes_contentbg",
+        "label": "Content background",
+        "valueType": "string",
+        "value": "",
+        "options": [
+          {
+            "name": "Variant default (transparent)",
+            "value": ""
+          },
+          {
+            "name": "White",
+            "value": "bg-white"
+          },
+          {
+            "name": "Grey",
+            "value": "bg-grey"
+          },
+          {
+            "name": "Sand",
+            "value": "bg-sand"
+          },
+          {
+            "name": "Tan",
+            "value": "bg-tan"
+          },
+          {
+            "name": "Beige",
+            "value": "bg-beige"
+          },
+          {
+            "name": "Blush",
+            "value": "bg-blush"
+          },
+          {
+            "name": "Plum (white text)",
+            "value": "bg-plum"
+          },
+          {
+            "name": "Red gradient (white text)",
+            "value": "bg-red-gradient"
+          }
+        ],
+        "description": "Media and text: the background of the content half. Icon columns: the background behind the columns. Variant default: transparent, so the section background shows through."
+      },
+      {
+        "component": "select",
+        "name": "classes_titlecolor",
+        "label": "Title color theme",
+        "valueType": "string",
+        "value": "",
+        "options": [
+          {
+            "name": "Variant default (deep plum)",
+            "value": ""
+          },
+          {
+            "name": "Deep plum",
+            "value": "title-deep-plum"
+          },
+          {
+            "name": "Plum",
+            "value": "title-plum"
+          },
+          {
+            "name": "Red",
+            "value": "title-red"
+          },
+          {
+            "name": "Black",
+            "value": "title-black"
+          },
+          {
+            "name": "White",
+            "value": "title-white"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "classes_textcolor",
+        "label": "Text color theme",
+        "valueType": "string",
+        "value": "",
+        "options": [
+          {
+            "name": "Variant default (black)",
+            "value": ""
+          },
+          {
+            "name": "Black",
+            "value": "text-black"
+          },
+          {
+            "name": "Plum",
+            "value": "text-plum"
+          },
+          {
+            "name": "Charcoal",
+            "value": "text-charcoal"
+          },
+          {
+            "name": "White",
+            "value": "text-white"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column",
+    "fields": [
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "image",
+        "label": "Media",
+        "multi": false,
+        "description": "Media and text: the image on one half. Icon columns: the icon above the title."
       },
       {
         "component": "text",
-        "valueType": "number",
-        "name": "rows",
-        "label": "Rows"
+        "valueType": "string",
+        "name": "imageAlt",
+        "label": "Media alt text",
+        "value": "",
+        "description": "Leave empty for a decorative image"
+      },
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "text",
+        "label": "Description",
+        "value": ""
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "text_title",
+        "label": "Title",
+        "value": ""
+      },
+      {
+        "component": "select",
+        "name": "text_titleType",
+        "label": "Title heading level",
+        "valueType": "string",
+        "value": "h2",
+        "options": [
+          {
+            "name": "Heading 2",
+            "value": "h2"
+          },
+          {
+            "name": "Heading 3",
+            "value": "h3"
+          },
+          {
+            "name": "Heading 4",
+            "value": "h4"
+          }
+        ]
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "ctas_cta1",
+        "label": "CTA 1 link"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "ctas_cta1Text",
+        "label": "CTA 1 text",
+        "value": ""
+      },
+      {
+        "component": "select",
+        "name": "ctas_cta1Type",
+        "label": "CTA 1 style",
+        "valueType": "string",
+        "value": "secondary",
+        "options": [
+          {
+            "name": "Primary",
+            "value": "primary"
+          },
+          {
+            "name": "Secondary",
+            "value": "secondary"
+          },
+          {
+            "name": "Tertiary",
+            "value": "tertiary"
+          }
+        ],
+        "description": "Primary: filled red button. Secondary: white outlined button. Tertiary: arrow link."
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "ctas_cta2",
+        "label": "CTA 2 link"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "ctas_cta2Text",
+        "label": "CTA 2 text",
+        "value": ""
+      },
+      {
+        "component": "select",
+        "name": "ctas_cta2Type",
+        "label": "CTA 2 style",
+        "valueType": "string",
+        "value": "secondary",
+        "options": [
+          {
+            "name": "Primary",
+            "value": "primary"
+          },
+          {
+            "name": "Secondary",
+            "value": "secondary"
+          },
+          {
+            "name": "Tertiary",
+            "value": "tertiary"
+          }
+        ],
+        "description": "Primary: filled red button. Secondary: white outlined button. Tertiary: arrow link."
       }
     ]
   },
@@ -357,25 +712,691 @@
     "id": "hero",
     "fields": [
       {
+        "component": "select",
+        "name": "classes",
+        "label": "Variant",
+        "description": "Default: content card on a background image. With tabs: add a Hero Tab item per tab; the title, description and buttons are set on each tab.",
+        "valueType": "string",
+        "value": "",
+        "options": [
+          {
+            "name": "Default (background image)",
+            "value": ""
+          },
+          {
+            "name": "No image",
+            "value": "no-image"
+          },
+          {
+            "name": "With tabs",
+            "value": "with-tabs"
+          },
+          {
+            "name": "Hero split (content next to an image)",
+            "value": "split"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "classes_tabbackground",
+        "label": "Tab background",
+        "description": "Use one background image for all tabs, or a separate background image on each Hero Tab",
+        "valueType": "string",
+        "value": "shared-background",
+        "options": [
+          {
+            "name": "Same background for all tabs",
+            "value": "shared-background"
+          },
+          {
+            "name": "Separate background per tab",
+            "value": "per-tab-background"
+          }
+        ],
+        "condition": {
+          "===": [
+            {
+              "var": "classes"
+            },
+            "with-tabs"
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "name": "classes_imageposition",
+        "label": "Image position",
+        "valueType": "string",
+        "value": "image-right",
+        "options": [
+          {
+            "name": "Image on the right",
+            "value": "image-right"
+          },
+          {
+            "name": "Image on the left",
+            "value": "image-left"
+          }
+        ],
+        "condition": {
+          "===": [
+            {
+              "var": "classes"
+            },
+            "split"
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "name": "classes_imagewidth",
+        "label": "Image width",
+        "description": "Width of the image column; the content takes the rest",
+        "valueType": "string",
+        "value": "image-40",
+        "options": [
+          {
+            "name": "40% of the hero",
+            "value": "image-40"
+          },
+          {
+            "name": "Half of the hero (50%)",
+            "value": "image-50"
+          }
+        ],
+        "condition": {
+          "===": [
+            {
+              "var": "classes"
+            },
+            "split"
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "name": "classes_contentbg",
+        "label": "Content background",
+        "description": "Background behind the text. Variant default: Grey for No image, Sand for Hero split",
+        "valueType": "string",
+        "value": "",
+        "options": [
+          {
+            "name": "Variant default",
+            "value": ""
+          },
+          {
+            "name": "Grey",
+            "value": "bg-grey"
+          },
+          {
+            "name": "Sand",
+            "value": "bg-sand"
+          },
+          {
+            "name": "Blush",
+            "value": "bg-blush"
+          },
+          {
+            "name": "White",
+            "value": "bg-white"
+          },
+          {
+            "name": "Plum (white text)",
+            "value": "bg-plum"
+          }
+        ],
+        "condition": {
+          "or": [
+            {
+              "===": [
+                {
+                  "var": "classes"
+                },
+                "no-image"
+              ]
+            },
+            {
+              "===": [
+                {
+                  "var": "classes"
+                },
+                "split"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "name": "classes_titlecolor",
+        "label": "Title color theme",
+        "description": "Variant default: Plum for Default, Red for With tabs and Hero split, Deep plum for No image",
+        "valueType": "string",
+        "value": "",
+        "options": [
+          {
+            "name": "Variant default",
+            "value": ""
+          },
+          {
+            "name": "Plum",
+            "value": "title-plum"
+          },
+          {
+            "name": "Red",
+            "value": "title-red"
+          },
+          {
+            "name": "Deep plum",
+            "value": "title-deep-plum"
+          },
+          {
+            "name": "Black",
+            "value": "title-black"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "classes_titleunderline",
+        "label": "Title underline",
+        "description": "Red line below the title. Variant default: shown for With tabs only",
+        "valueType": "string",
+        "value": "",
+        "options": [
+          {
+            "name": "Variant default",
+            "value": ""
+          },
+          {
+            "name": "Underline",
+            "value": "title-underline"
+          },
+          {
+            "name": "No underline",
+            "value": "title-no-underline"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "classes_textcolor",
+        "label": "Text color theme",
+        "description": "Variant default: Black, or Plum for Hero split",
+        "valueType": "string",
+        "value": "",
+        "options": [
+          {
+            "name": "Variant default",
+            "value": ""
+          },
+          {
+            "name": "Black",
+            "value": "text-black"
+          },
+          {
+            "name": "Plum",
+            "value": "text-plum"
+          },
+          {
+            "name": "Charcoal",
+            "value": "text-charcoal"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "classes_width",
+        "label": "Width",
+        "valueType": "string",
+        "value": "contained",
+        "options": [
+          {
+            "name": "Max content width",
+            "value": "contained"
+          },
+          {
+            "name": "Full screen width",
+            "value": "full-width"
+          }
+        ]
+      },
+      {
         "component": "reference",
         "valueType": "string",
         "name": "image",
         "label": "Image",
-        "multi": false
+        "description": "Background image (Default), shared tab background (With tabs) or the image column next to the content (Hero split)",
+        "multi": false,
+        "condition": {
+          "!==": [
+            {
+              "var": "classes"
+            },
+            "no-image"
+          ]
+        }
       },
       {
         "component": "text",
         "valueType": "string",
         "name": "imageAlt",
-        "label": "Alt Text",
-        "value": ""
+        "label": "Image alt text",
+        "description": "Leave empty for a decorative background image",
+        "value": "",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes"
+            },
+            "no-image"
+          ]
+        }
       },
       {
         "component": "richtext",
         "valueType": "string",
         "name": "text",
-        "label": "Text",
+        "label": "Description",
+        "value": "",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes"
+            },
+            "with-tabs"
+          ]
+        },
+        "description": "Text below the title. Existing hero content (heading, text and links in one field) also works here."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "text_title",
+        "label": "Title",
+        "value": "",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes"
+            },
+            "with-tabs"
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "text_titleType",
+        "label": "Title heading level",
+        "description": "Use Heading 1 for the hero that opens the page",
+        "value": "h1",
+        "options": [
+          {
+            "name": "Heading 1",
+            "value": "h1"
+          },
+          {
+            "name": "Heading 2",
+            "value": "h2"
+          },
+          {
+            "name": "Heading 3",
+            "value": "h3"
+          }
+        ],
+        "condition": {
+          "!==": [
+            {
+              "var": "classes"
+            },
+            "with-tabs"
+          ]
+        }
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "ctas_cta1",
+        "label": "CTA 1 link",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes"
+            },
+            "with-tabs"
+          ]
+        }
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "ctas_cta1Text",
+        "label": "CTA 1 text",
+        "value": "",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes"
+            },
+            "with-tabs"
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "ctas_cta1Type",
+        "label": "CTA 1 style",
+        "description": "Primary: filled red button. Secondary: outlined button. Tertiary: arrow link.",
+        "value": "primary",
+        "options": [
+          {
+            "name": "Primary",
+            "value": "primary"
+          },
+          {
+            "name": "Secondary",
+            "value": "secondary"
+          },
+          {
+            "name": "Tertiary",
+            "value": "tertiary"
+          }
+        ],
+        "condition": {
+          "!==": [
+            {
+              "var": "classes"
+            },
+            "with-tabs"
+          ]
+        }
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "ctas_cta2",
+        "label": "CTA 2 link",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes"
+            },
+            "with-tabs"
+          ]
+        }
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "ctas_cta2Text",
+        "label": "CTA 2 text",
+        "value": "",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes"
+            },
+            "with-tabs"
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "ctas_cta2Type",
+        "label": "CTA 2 style",
+        "description": "Primary: filled red button. Secondary: outlined button. Tertiary: arrow link.",
+        "value": "secondary",
+        "options": [
+          {
+            "name": "Primary",
+            "value": "primary"
+          },
+          {
+            "name": "Secondary",
+            "value": "secondary"
+          },
+          {
+            "name": "Tertiary",
+            "value": "tertiary"
+          }
+        ],
+        "condition": {
+          "!==": [
+            {
+              "var": "classes"
+            },
+            "with-tabs"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "hero-tab",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "label",
+        "label": "Tab label",
         "value": ""
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "label_image",
+        "label": "Tab background image",
+        "description": "Used when the hero Tab background is Separate background per tab",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "label_imageAlt",
+        "label": "Image alt text",
+        "value": ""
+      },
+      {
+        "component": "select",
+        "name": "label_titleColor",
+        "label": "Tab title color theme",
+        "description": "Overrides the hero Title color theme for this tab. Variant default: Red",
+        "valueType": "string",
+        "value": "",
+        "options": [
+          {
+            "name": "Variant default",
+            "value": ""
+          },
+          {
+            "name": "Plum",
+            "value": "title-plum"
+          },
+          {
+            "name": "Red",
+            "value": "title-red"
+          },
+          {
+            "name": "Deep plum",
+            "value": "title-deep-plum"
+          },
+          {
+            "name": "Black",
+            "value": "title-black"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "label_textColor",
+        "label": "Tab text color theme",
+        "description": "Overrides the hero Text color theme for this tab. Variant default: Black",
+        "valueType": "string",
+        "value": "",
+        "options": [
+          {
+            "name": "Variant default",
+            "value": ""
+          },
+          {
+            "name": "Black",
+            "value": "text-black"
+          },
+          {
+            "name": "Plum",
+            "value": "text-plum"
+          },
+          {
+            "name": "Charcoal",
+            "value": "text-charcoal"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "name": "label_contentBg",
+        "label": "Tab content background",
+        "description": "Background of this tab's content card. Variant default: White",
+        "valueType": "string",
+        "value": "",
+        "options": [
+          {
+            "name": "Variant default (white)",
+            "value": ""
+          },
+          {
+            "name": "Grey",
+            "value": "bg-grey"
+          },
+          {
+            "name": "Sand",
+            "value": "bg-sand"
+          },
+          {
+            "name": "Blush",
+            "value": "bg-blush"
+          },
+          {
+            "name": "White",
+            "value": "bg-white"
+          },
+          {
+            "name": "Plum (white text)",
+            "value": "bg-plum"
+          }
+        ]
+      },
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "text",
+        "label": "Tab Description",
+        "value": "",
+        "description": "Text below the title. Existing hero content (heading, text and links in one field) also works here."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "text_title",
+        "label": "Tab Title",
+        "value": ""
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "text_titleType",
+        "label": "Title heading level",
+        "description": "Use Heading 1 for the hero that opens the page",
+        "value": "h1",
+        "options": [
+          {
+            "name": "Heading 1",
+            "value": "h1"
+          },
+          {
+            "name": "Heading 2",
+            "value": "h2"
+          },
+          {
+            "name": "Heading 3",
+            "value": "h3"
+          }
+        ]
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "ctas_cta1",
+        "label": "CTA 1 link"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "ctas_cta1Text",
+        "label": "CTA 1 text",
+        "value": ""
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "ctas_cta1Type",
+        "label": "CTA 1 style",
+        "description": "Primary: filled red button. Secondary: outlined button. Tertiary: arrow link.",
+        "value": "primary",
+        "options": [
+          {
+            "name": "Primary",
+            "value": "primary"
+          },
+          {
+            "name": "Secondary",
+            "value": "secondary"
+          },
+          {
+            "name": "Tertiary",
+            "value": "tertiary"
+          }
+        ]
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "ctas_cta2",
+        "label": "CTA 2 link"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "ctas_cta2Text",
+        "label": "CTA 2 text",
+        "value": ""
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "ctas_cta2Type",
+        "label": "CTA 2 style",
+        "description": "Primary: filled red button. Secondary: outlined button. Tertiary: arrow link.",
+        "value": "secondary",
+        "options": [
+          {
+            "name": "Primary",
+            "value": "primary"
+          },
+          {
+            "name": "Secondary",
+            "value": "secondary"
+          },
+          {
+            "name": "Tertiary",
+            "value": "tertiary"
+          }
+        ]
       }
     ]
   },
