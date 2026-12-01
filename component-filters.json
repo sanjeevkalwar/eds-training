@@ -54,15 +54,6 @@
     ]
   },
   {
-    "id": "column",
-    "components": [
-      "text",
-      "image",
-      "button",
-      "title"
-    ]
-  },
-  {
     "id": "feature-card",
     "components": [
       "feature"

@@ -18,88 +18,72 @@
  * Text color themes: title-plum, title-red, title-deep-plum, title-black,
  *                    text-black, text-plum, text-charcoal (no class: the variant's own colors)
  * Breakpoints: mobile up to 767px, tablet 768px to 1023px, desktop from 1024px
- * All variables used here are defined in this file; 10px = 10px (root font size 62.5%).
+ * Theme values (colors, fonts, spacing steps, page widths and the primary and secondary
+ * buttons) come from the global stylesheet; hero-only values are defined on .hero below.
+ * No extra breakpoint at the max section width: clamp() switches the page gutter off there.
  */
 
 .hero {
-  /* palette */
-  --hero-color-red: #eb0028;
-  --hero-color-plum: #5c2642;
-  --hero-color-deep-plum: #3b052e;
-  --hero-color-black: #000;
-  --hero-color-charcoal: #474546;
-  --hero-color-white: #fff;
-  --hero-color-grey: #ebebeb;
-  --hero-color-sand: #f1ece9;
-  --hero-color-blush: #f8f5f4;
-  --hero-color-border: #dadada;
-  --hero-color-focus-border: #d8cfc7;
+  /* roles: variants and text color themes override these (colors from the global theme) */
+  --hero-title-color: var(--color-plum);
+  --hero-text-color: var(--color-black);
+  --hero-accent-color: var(--color-red);
+  --hero-card-bg-color: var(--color-white);
+  --hero-fallback-bg-color: var(--color-grey);
+  --hero-no-image-bg-color: var(--color-grey);
+  --hero-split-bg-color: var(--color-sand);
+  --hero-tab-bg-color: var(--color-red);
+  --hero-tab-text-color: var(--color-white);
+  --hero-tab-active-bg-color: var(--color-white);
+  --hero-tab-active-text-color: var(--color-charcoal);
+  --hero-tablist-bg-color: var(--color-white);
 
-  /* roles: variants and text color themes override these */
-  --hero-title-color: var(--hero-color-plum);
-  --hero-text-color: var(--hero-color-black);
-  --hero-accent-color: var(--hero-color-red);
-  --hero-card-bg-color: var(--hero-color-white);
-  --hero-fallback-bg-color: var(--hero-color-grey);
-  --hero-no-image-bg-color: var(--hero-color-grey);
-  --hero-split-bg-color: var(--hero-color-sand);
-  --hero-tab-bg-color: var(--hero-color-red);
-  --hero-tab-text-color: var(--hero-color-white);
-  --hero-tab-active-bg-color: var(--hero-color-white);
-  --hero-tab-active-text-color: var(--hero-color-charcoal);
-  --hero-tablist-bg-color: var(--hero-color-white);
-
-  /* CTA styles: primary (filled), secondary (outlined), tertiary (arrow link);
-     the button style options pick one per button, otherwise the variant default applies */
-  --hero-cta-primary-bg-color: var(--hero-color-red);
-  --hero-cta-primary-text-color: var(--hero-color-white);
-  --hero-cta-primary-border-color: transparent;
-  --hero-cta-primary-hover-bg-color: var(--hero-color-plum);
-  --hero-cta-primary-hover-text-color: var(--hero-color-white);
-  --hero-cta-primary-hover-border-color: var(--hero-color-focus-border);
-  --hero-cta-secondary-bg-color: var(--hero-color-white);
-  --hero-cta-secondary-text-color: var(--hero-color-black);
-  --hero-cta-secondary-border-color: var(--hero-color-black);
-  --hero-cta-secondary-hover-bg-color: var(--hero-color-red);
-  --hero-cta-secondary-hover-text-color: var(--hero-color-white);
-  --hero-cta-secondary-hover-border-color: var(--hero-color-red);
+  /* CTA styles: primary (filled) and secondary (outlined) are the global pill buttons,
+     tertiary (arrow link) is hero only */
+  --hero-cta-primary-bg-color: var(--button-primary-bg);
+  --hero-cta-primary-text-color: var(--button-primary-color);
+  --hero-cta-primary-border-color: var(--button-primary-border);
+  --hero-cta-primary-hover-bg-color: var(--button-primary-hover-bg);
+  --hero-cta-primary-hover-text-color: var(--button-primary-color);
+  --hero-cta-primary-hover-border-color: var(--button-primary-hover-border);
+  --hero-cta-secondary-bg-color: var(--button-secondary-bg);
+  --hero-cta-secondary-text-color: var(--button-secondary-color);
+  --hero-cta-secondary-border-color: var(--button-secondary-border);
+  --hero-cta-secondary-hover-bg-color: var(--button-secondary-hover-bg);
+  --hero-cta-secondary-hover-text-color: var(--button-secondary-hover-color);
+  --hero-cta-secondary-hover-border-color: var(--button-secondary-hover-border);
   --hero-cta-tertiary-text-color: var(--hero-text-color);
   --hero-cta-tertiary-arrow-color: var(--hero-accent-color);
 
   /* typography */
-  --hero-title-font-family: "Superior Title", georgia, "Times New Roman", serif;
+  --hero-title-font-family: var(--heading-font-family);
   --hero-title-font-weight: 700;
   --hero-title-font-size: 32px;
   --hero-title-line-height: 40px;
-  --hero-body-font-family: apercu, roboto, roboto-fallback, arial, sans-serif;
+  --hero-body-font-family: var(--body-font-family);
   --hero-body-font-weight: 400;
   --hero-body-font-size: 16px;
   --hero-body-line-height: 24px;
-  --hero-cta-font-size: 16px;
-  --hero-cta-line-height: 26px;
-  --hero-cta-font-weight: 600;
-  --hero-cta-text-transform: uppercase;
+  --hero-cta-font-size: var(--button-font-size);
+  --hero-cta-line-height: var(--button-line-height);
+  --hero-cta-font-weight: var(--button-font-weight);
+  --hero-cta-text-transform: none;
   --hero-tab-font-size: 16px;
   --hero-tab-line-height: 22px;
   --hero-tab-font-weight: 600;
 
-  /* spacing scale */
+  /* spacing: the global steps where they match the source, hero-only values otherwise */
   --hero-space-3xs: 5px;
-  --hero-space-2xs: 10px;
+  --hero-space-2xs: var(--space-2xs);
   --hero-space-xs: 15px;
-  --hero-space-s: 20px;
+  --hero-space-s: var(--space-s);
   --hero-space-m: 25px;
   --hero-space-l: 30px;
   --hero-space-xl: 40px;
-  --hero-space-2xl: 48px;
+  --hero-space-2xl: var(--space-xl);
   --hero-space-3xl: 65px;
   --hero-space-4xl: 72px;
-  --hero-space-5xl: 80px;
-
-  /* page layout the hero aligns with: 1440px max width, inline padding and margin below it */
-  --hero-section-max-width: 1440px;
-  --hero-section-padding-inline: 20px;
-  --hero-section-margin-inline: 4px;
+  --hero-space-5xl: var(--space-3xl);
 
   /* sizes */
   --hero-min-height: 536px;
@@ -113,9 +97,9 @@
   --hero-paragraph-spacing: var(--hero-space-xs);
   --hero-cta-margin-top: var(--hero-space-l);
   --hero-cta-gap: var(--hero-space-xs);
-  --hero-cta-padding: 8px 25px;
-  --hero-cta-radius: 0;
-  --hero-cta-border-width: 2px;
+  --hero-cta-padding: var(--button-padding);
+  --hero-cta-radius: var(--button-radius);
+  --hero-cta-border-width: var(--button-border-width);
   --hero-accent-line-width: 4px;
   --hero-accent-line-gap: var(--hero-space-2xs);
   --hero-title-underline-color: var(--hero-accent-color);
@@ -133,7 +117,7 @@
   /* contained (default): never wider than the max content width */
   position: relative;
   box-sizing: border-box;
-  max-width: var(--hero-section-max-width);
+  max-width: var(--section-max-width);
   margin-inline: auto;
   color: var(--hero-text-color);
   font-family: var(--hero-body-font-family);
@@ -145,8 +129,11 @@
 /* full screen width: the block spans the viewport from any centered container,
    its content stays aligned with the max content width */
 .hero.full-width {
-  --hero-inner-padding-inline: calc(var(--hero-section-margin-inline) + var(--hero-section-padding-inline));
-  --hero-tablist-edge: var(--hero-inner-padding-inline);
+  /* the page gutter (margin + padding) below the max section width, 0 from it (100% is the
+     hero width), so the content lines up with the sections without an extra breakpoint */
+  --hero-page-gutter: clamp(0px, (var(--section-max-width) - 100%) * 1000, calc(var(--section-margin-inline) + var(--section-padding-inline)));
+  --hero-inner-padding-inline: var(--hero-page-gutter);
+  --hero-tablist-edge: var(--hero-page-gutter);
 
   width: calc(100vw - var(--hero-scrollbar-width));
   max-width: none;
@@ -180,7 +167,7 @@
 .hero .hero-inner {
   box-sizing: border-box;
   width: 100%;
-  max-width: var(--hero-section-max-width);
+  max-width: var(--section-max-width);
   margin-inline: auto;
   padding-inline: var(--hero-inner-padding-inline);
 }
@@ -287,7 +274,7 @@
 }
 
 .hero a.hero-cta:focus-visible {
-  outline: 1px solid var(--hero-color-black);
+  outline: 1px solid var(--color-black);
   outline-offset: 4px;
 }
 
@@ -319,19 +306,12 @@
 
 /* no image */
 .hero.no-image {
-  --hero-title-color: var(--hero-color-deep-plum);
+  --hero-title-color: var(--color-deep-plum);
   --hero-title-font-size: 40px;
   --hero-title-line-height: 48px;
   --hero-content-margin: 0;
   --hero-content-padding: var(--hero-space-4xl) var(--hero-space-m);
   --hero-cta-margin-top: var(--hero-space-l);
-  --hero-cta-padding: 15px 32px 14px;
-  --hero-cta-radius: 27px;
-  --hero-cta-border-width: 1px;
-  --hero-cta-font-weight: 700;
-  --hero-cta-line-height: 24px;
-  --hero-cta-text-transform: none;
-  --hero-cta-secondary-hover-border-color: transparent;
 
   background-color: var(--hero-no-image-bg-color);
 }
@@ -368,7 +348,7 @@
 
 /* with tabs */
 .hero.with-tabs {
-  --hero-title-color: var(--hero-color-red);
+  --hero-title-color: var(--color-red);
   --hero-title-font-size: 28px;
   --hero-title-line-height: 36px;
   --hero-title-margin-bottom: var(--hero-space-2xs);
@@ -442,7 +422,7 @@
   box-sizing: border-box;
   display: flex;
   gap: var(--hero-tab-gap);
-  max-width: var(--hero-section-max-width);
+  max-width: var(--section-max-width);
   margin-inline: auto;
   background-color: var(--hero-tablist-bg-color);
 }
@@ -451,7 +431,7 @@
    the tabs stay within the section max width, aligned with the page content */
 .hero.full-width .hero-tablist {
   max-width: none;
-  padding-inline: max(var(--hero-tablist-edge), calc((100% - var(--hero-section-max-width)) / 2));
+  padding-inline: max(var(--hero-tablist-edge), calc((100% - var(--section-max-width)) / 2));
   background-color: var(--hero-tab-bg-color);
 }
 
@@ -484,7 +464,7 @@
 }
 
 .hero .hero-tab:focus-visible {
-  outline: 2px solid var(--hero-color-black);
+  outline: 2px solid var(--color-black);
   outline-offset: -4px;
 }
 
@@ -500,8 +480,8 @@
 
 /* split: content panel and an image column */
 .hero.split {
-  --hero-title-color: var(--hero-color-red);
-  --hero-text-color: var(--hero-color-plum);
+  --hero-title-color: var(--color-red);
+  --hero-text-color: var(--color-plum);
   --hero-title-font-size: 36px;
   --hero-title-line-height: 46px;
   --hero-title-margin-bottom: var(--hero-space-2xs);
@@ -545,76 +525,76 @@
    the text color themes, so a chosen text color still wins. */
 .hero.bg-grey,
 .hero .hero-panel.bg-grey {
-  --hero-no-image-bg-color: var(--hero-color-grey);
-  --hero-card-bg-color: var(--hero-color-grey);
-  --hero-split-bg-color: var(--hero-color-grey);
+  --hero-no-image-bg-color: var(--color-grey);
+  --hero-card-bg-color: var(--color-grey);
+  --hero-split-bg-color: var(--color-grey);
 }
 
 .hero.bg-sand,
 .hero .hero-panel.bg-sand {
-  --hero-no-image-bg-color: var(--hero-color-sand);
-  --hero-card-bg-color: var(--hero-color-sand);
-  --hero-split-bg-color: var(--hero-color-sand);
+  --hero-no-image-bg-color: var(--color-sand);
+  --hero-card-bg-color: var(--color-sand);
+  --hero-split-bg-color: var(--color-sand);
 }
 
 .hero.bg-blush,
 .hero .hero-panel.bg-blush {
-  --hero-no-image-bg-color: var(--hero-color-blush);
-  --hero-card-bg-color: var(--hero-color-blush);
-  --hero-split-bg-color: var(--hero-color-blush);
+  --hero-no-image-bg-color: var(--color-blush);
+  --hero-card-bg-color: var(--color-blush);
+  --hero-split-bg-color: var(--color-blush);
 }
 
 .hero.bg-white,
 .hero .hero-panel.bg-white {
-  --hero-no-image-bg-color: var(--hero-color-white);
-  --hero-card-bg-color: var(--hero-color-white);
-  --hero-split-bg-color: var(--hero-color-white);
+  --hero-no-image-bg-color: var(--color-white);
+  --hero-card-bg-color: var(--color-white);
+  --hero-split-bg-color: var(--color-white);
 }
 
 /* dark background: title and text turn white */
 .hero.bg-plum,
 .hero .hero-panel.bg-plum {
-  --hero-no-image-bg-color: var(--hero-color-plum);
-  --hero-card-bg-color: var(--hero-color-plum);
-  --hero-split-bg-color: var(--hero-color-plum);
-  --hero-title-color: var(--hero-color-white);
-  --hero-text-color: var(--hero-color-white);
+  --hero-no-image-bg-color: var(--color-plum);
+  --hero-card-bg-color: var(--color-plum);
+  --hero-split-bg-color: var(--color-plum);
+  --hero-title-color: var(--color-white);
+  --hero-text-color: var(--color-white);
 }
 
 /* text color themes: block options and Hero Tab options; no class keeps the variant's own colors */
 .hero.title-plum,
 .hero .hero-panel.title-plum {
-  --hero-title-color: var(--hero-color-plum);
+  --hero-title-color: var(--color-plum);
 }
 
 .hero.title-red,
 .hero .hero-panel.title-red {
-  --hero-title-color: var(--hero-color-red);
+  --hero-title-color: var(--color-red);
 }
 
 .hero.title-deep-plum,
 .hero .hero-panel.title-deep-plum {
-  --hero-title-color: var(--hero-color-deep-plum);
+  --hero-title-color: var(--color-deep-plum);
 }
 
 .hero.title-black,
 .hero .hero-panel.title-black {
-  --hero-title-color: var(--hero-color-black);
+  --hero-title-color: var(--color-black);
 }
 
 .hero.text-black,
 .hero .hero-panel.text-black {
-  --hero-text-color: var(--hero-color-black);
+  --hero-text-color: var(--color-black);
 }
 
 .hero.text-plum,
 .hero .hero-panel.text-plum {
-  --hero-text-color: var(--hero-color-plum);
+  --hero-text-color: var(--color-plum);
 }
 
 .hero.text-charcoal,
 .hero .hero-panel.text-charcoal {
-  --hero-text-color: var(--hero-color-charcoal);
+  --hero-text-color: var(--color-charcoal);
 }
 
 /* a tab with its own text color: colors derived from the text color follow it */
@@ -647,7 +627,7 @@
     --hero-content-max-width: 650px;
     --hero-content-margin: var(--hero-space-s) 0;
     --hero-content-padding: var(--hero-space-s);
-    --hero-content-border: 1px solid var(--hero-color-border);
+    --hero-content-border: 1px solid var(--color-border);
     --hero-tab-font-size: 19px;
     --hero-tab-line-height: 26px;
   }
@@ -664,6 +644,18 @@
 
   .hero.with-tabs .hero-inner {
     padding-inline: var(--hero-inner-padding-inline);
+  }
+
+  /* full width tabs: the card keeps 20px off the image edge from the max section width up,
+     the content grid is the max section width plus that space, and the background grows
+     with the screen (26.1% of its width, at least 380px) */
+  .hero.with-tabs.full-width {
+    --hero-inner-padding-inline: max(var(--hero-space-s), var(--hero-page-gutter));
+    --hero-tabs-min-height: max(380px, 26.1vw);
+  }
+
+  .hero.with-tabs.full-width .hero-inner {
+    max-width: calc(var(--section-max-width) + 2 * var(--hero-space-s));
   }
 
   .hero.with-tabs .hero-media {
@@ -732,24 +724,5 @@
     --hero-title-line-height: 56px;
     --hero-content-max-width: 800px;
     --hero-content-padding: var(--hero-space-l);
-  }
-}
-
-/* from the section max width up */
-@media (width >= 1440px) {
-  /* full width content aligns with the sections */
-  .hero.full-width {
-    --hero-inner-padding-inline: 0;
-    --hero-tablist-edge: 0px; /* stylelint-disable-line length-zero-no-unit -- used in max() */
-  }
-
-  /* keep the tab content card off the image edge; the full width background grows with the screen */
-  .hero.with-tabs.full-width {
-    --hero-inner-padding-inline: var(--hero-space-s);
-    --hero-tabs-min-height: max(380px, 26.1vw);
-  }
-
-  .hero.with-tabs.full-width .hero-inner {
-    max-width: calc(var(--hero-section-max-width) + 2 * var(--hero-space-s));
   }
 }

@@ -1,33 +1,477 @@
-.columns > div {
+/*
+ * Columns
+ * Variants (block options):
+ *   (none)        Media and text (50/50): every Column is a row with media on one half and
+ *                 content on the other; media-right (default), media-left, media-alternate
+ *   icon-columns  Columns side by side: icon, title, text and CTAs; divider (default) or no-divider
+ * Content background themes: bg-white, bg-grey, bg-sand, bg-tan, bg-beige, bg-blush,
+ *   bg-plum and bg-red-gradient (both with white text)
+ * Title color themes: title-deep-plum, title-plum, title-red, title-black, title-white
+ * Text color themes: text-black, text-plum, text-charcoal, text-white
+ * CTA styles: columns-cta-primary, columns-cta-secondary, columns-cta-tertiary (set per link)
+ * The block always stays within the max content width; the section decides how far its
+ * background reaches (section style "Full width" and "Section background").
+ * Breakpoints: mobile up to 767px, tablet 768px to 1023px, desktop from 1024px.
+ * Theme values (colors, gradients, fonts, spacing steps, the max section width and the primary
+ * and secondary buttons) come from the global stylesheet; columns-only values are defined on
+ * .columns below.
+ */
+
+.columns {
+  /* the vertical divider: the brand gradient top to bottom */
+  --columns-gradient-red-plum-vertical: linear-gradient(180deg, var(--color-red), var(--color-dark-red), var(--color-plum));
+
+  /* roles: variants and themes override these (colors from the global theme) */
+  --columns-content-bg: var(--color-white);
+  --columns-title-color: var(--color-deep-plum);
+  --columns-text-color: var(--color-black);
+  --columns-accent-color: var(--color-red);
+  --columns-divider: var(--columns-gradient-red-plum-vertical);
+  --columns-divider-horizontal: var(--gradient-red-plum);
+
+  /* CTA styles: primary and secondary are the global pill buttons, tertiary is columns only */
+  --columns-cta-primary-bg: var(--button-primary-bg);
+  --columns-cta-primary-color: var(--button-primary-color);
+  --columns-cta-primary-border: var(--button-primary-border);
+  --columns-cta-primary-hover-bg: var(--button-primary-hover-bg);
+  --columns-cta-primary-hover-border: var(--button-primary-hover-border);
+  --columns-cta-secondary-bg: var(--button-secondary-bg);
+  --columns-cta-secondary-color: var(--button-secondary-color);
+  --columns-cta-secondary-border: var(--button-secondary-border);
+  --columns-cta-secondary-hover-bg: var(--button-secondary-hover-bg);
+  --columns-cta-secondary-hover-color: var(--button-secondary-hover-color);
+  --columns-cta-secondary-hover-border: var(--button-secondary-hover-border);
+  --columns-cta-tertiary-color: var(--columns-text-color);
+  --columns-cta-tertiary-arrow: var(--columns-accent-color);
+
+  /* typography */
+  --columns-title-font-family: var(--heading-font-family);
+  --columns-title-font-weight: 700;
+  --columns-title-font-size: var(--heading-font-size-xl); /* the global h2 size */
+  --columns-title-line-height: var(--heading-line-height-xl);
+  --columns-body-font-family: var(--body-font-family);
+  --columns-body-font-size: var(--body-font-size-m);
+  --columns-body-line-height: var(--body-line-height-m);
+  --columns-cta-font-size: var(--button-font-size);
+  --columns-cta-line-height: var(--button-line-height);
+  --columns-cta-font-weight: var(--button-font-weight);
+
+  /* spacing and sizes: the global steps where they match the source, columns-only values otherwise */
+  --columns-max-width: var(--section-max-width);
+  --columns-row-min-height: 600px;
+  --columns-media-aspect-ratio: 6 / 5;
+  --columns-content-width: 100%;
+  --columns-content-min-width: 0;
+  --columns-content-margin: var(--space-xl) var(--space-m);
+  --columns-title-margin-bottom: var(--space-xs);
+  --columns-paragraph-spacing: var(--space-xs);
+  --columns-ctas-margin-top: var(--space-xs);
+  --columns-cta-gap: var(--space-xs) var(--space-l);
+  --columns-cta-padding: var(--button-padding);
+  --columns-cta-radius: var(--button-radius);
+  --columns-cta-border-width: var(--button-border-width);
+  --columns-cta-margin-block: var(--space-xs);
+  --columns-arrow-size: 16px;
+  --columns-icon-height: 49px;
+  --columns-icon-margin-bottom: 40px;
+  --columns-icon-item-width: 432px;
+  --columns-icon-gap: 104px;
+  --columns-icon-padding-block: var(--space-2xl);
+  --columns-icon-padding-inline: var(--space-m);
+  --columns-divider-width: 2px;
+  --columns-count: 2; /* set by columns.js to the number of columns */
+
+  box-sizing: border-box;
+  max-width: var(--columns-max-width);
+  margin-inline: auto;
+  color: var(--columns-text-color);
+  font-family: var(--columns-body-font-family);
+  font-size: var(--columns-body-font-size);
+  line-height: var(--columns-body-line-height);
+}
+
+/* content */
+.columns .columns-content {
+  box-sizing: border-box;
+  width: var(--columns-content-width);
+  min-width: var(--columns-content-min-width);
+  color: var(--columns-text-color);
+  text-align: left;
+}
+
+.columns .columns-content > .columns-title {
+  margin: 0 0 var(--columns-title-margin-bottom);
+  color: var(--columns-title-color);
+  font-family: var(--columns-title-font-family);
+  font-size: var(--columns-title-font-size);
+  font-weight: var(--columns-title-font-weight);
+  line-height: var(--columns-title-line-height);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.columns .columns-description :is(p, ul, ol, li) {
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.columns .columns-description > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.columns .columns-description > * + * {
+  margin-top: var(--columns-paragraph-spacing);
+}
+
+.columns .columns-description a:any-link {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.columns .columns-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--columns-cta-gap);
+  margin-top: var(--columns-ctas-margin-top);
+  padding-block: var(--columns-cta-margin-block);
+}
+
+/* CTAs */
+.columns a.columns-cta:any-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  margin: 0;
+  border: var(--columns-cta-border-width) solid var(--columns-cta-primary-border);
+  border-radius: var(--columns-cta-radius);
+  padding: var(--columns-cta-padding);
+  background-color: var(--columns-cta-primary-bg);
+  color: var(--columns-cta-primary-color);
+  font-family: var(--columns-body-font-family);
+  font-size: var(--columns-cta-font-size);
+  font-weight: var(--columns-cta-font-weight);
+  line-height: var(--columns-cta-line-height);
+  letter-spacing: normal;
+  text-align: center;
+  text-decoration: none;
+  text-transform: none;
+  white-space: normal;
+  box-shadow: none;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.columns a.columns-cta:hover,
+.columns a.columns-cta:focus-visible {
+  border-color: var(--columns-cta-primary-hover-border);
+  background-color: var(--columns-cta-primary-hover-bg);
+  color: var(--columns-cta-primary-color);
+  text-decoration: none;
+}
+
+.columns a.columns-cta:focus-visible {
+  outline: 1px solid var(--focus-color);
+  outline-offset: 4px;
+}
+
+.columns a.columns-cta-secondary:any-link {
+  border-color: var(--columns-cta-secondary-border);
+  background-color: var(--columns-cta-secondary-bg);
+  color: var(--columns-cta-secondary-color);
+}
+
+.columns a.columns-cta-secondary:hover,
+.columns a.columns-cta-secondary:focus-visible {
+  border-color: var(--columns-cta-secondary-hover-border);
+  background-color: var(--columns-cta-secondary-hover-bg);
+  color: var(--columns-cta-secondary-hover-color);
+}
+
+/* tertiary: uppercase underlined link with a red arrow */
+.columns a.columns-cta-tertiary:any-link {
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  padding: 3px 0 0 22px;
+  background-color: transparent;
+  color: var(--columns-cta-tertiary-color);
+  font-weight: 600;
+  text-decoration: underline 1px;
+  text-transform: uppercase;
+}
+
+.columns a.columns-cta-tertiary:hover,
+.columns a.columns-cta-tertiary:focus-visible {
+  border: 0;
+  background-color: transparent;
+  color: var(--columns-cta-tertiary-color);
+  text-decoration: underline 2px;
+}
+
+.columns a.columns-cta-tertiary::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: var(--columns-arrow-size);
+  height: var(--columns-arrow-size);
+  translate: 0 -50%;
+  background-color: var(--columns-cta-tertiary-arrow);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3Cpath d='M4.5 8h6.5M8.5 5.25 11.25 8 8.5 10.75' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* media and text (50/50): mobile, the media sits above the content */
+.columns:not(.icon-columns) .columns-item {
   display: flex;
   flex-direction: column;
 }
 
-.columns img {
+.columns:not(.icon-columns) .columns-media {
+  position: relative;
+  aspect-ratio: var(--columns-media-aspect-ratio);
+  overflow: hidden;
+}
+
+.columns:not(.icon-columns) .columns-media :is(picture, img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.columns:not(.icon-columns) .columns-media img {
+  object-fit: cover;
+}
+
+.columns:not(.icon-columns) .columns-panel {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  background: var(--columns-content-bg);
+}
+
+.columns:not(.icon-columns) .columns-content {
+  margin: var(--columns-content-margin);
+}
+
+/* mobile: buttons take the full width, as on the source site */
+.columns:not(.icon-columns) a.columns-cta:not(.columns-cta-tertiary) {
   width: 100%;
 }
 
-.columns > div > div {
-  order: 1;
+/* icon columns: mobile, the columns are stacked with a line between them */
+.columns.icon-columns {
+  --columns-title-font-size: var(--heading-font-size-m); /* the global h4 size */
+  --columns-title-line-height: var(--heading-line-height-m);
+  --columns-ctas-margin-top: var(--space-3xs);
+  --columns-content-bg: transparent; /* the section background shows through */
+
+  background: var(--columns-content-bg);
 }
 
-.columns > div > .columns-img-col {
-  order: 0;
+.columns.icon-columns .columns-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--columns-icon-gap);
+  padding: var(--columns-icon-padding-block) var(--columns-icon-padding-inline);
 }
 
-.columns > div > .columns-img-col img {
+.columns.icon-columns .columns-item {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--columns-icon-item-width);
+}
+
+.columns.icon-columns:not(.no-divider) .columns-item:not(:last-child) {
+  border-bottom: var(--columns-divider-width) solid;
+  border-image: var(--columns-divider-horizontal) 1;
+  padding-bottom: var(--columns-icon-padding-block);
+}
+
+.columns.icon-columns .columns-media {
+  margin-bottom: var(--columns-icon-margin-bottom);
+}
+
+.columns.icon-columns .columns-media :is(picture, img) {
   display: block;
+  width: auto;
+  height: var(--columns-icon-height);
 }
 
-@media (width >= 900px) {
-  .columns > div {
-    align-items: center;
-    flex-direction: unset;
-    gap: 24px;
+.columns.icon-columns .columns-ctas {
+  padding-block: 0;
+}
+
+/* icon columns on a dark section background (and without a background of their own):
+   the title and text turn white unless a title or text color theme is chosen */
+:where(main > .section:is([data-background="plum"], [data-background="red-gradient"])) .columns.icon-columns:where(:not([class*="bg-"])) {
+  --columns-title-color: var(--color-white);
+  --columns-text-color: var(--color-white);
+  --columns-cta-tertiary-color: var(--color-white);
+}
+
+/* content background themes; the dark ones turn the title and text white */
+.columns.bg-white {
+  --columns-content-bg: var(--color-white);
+}
+
+.columns.bg-grey {
+  --columns-content-bg: var(--color-grey);
+}
+
+.columns.bg-sand {
+  --columns-content-bg: var(--color-sand);
+}
+
+.columns.bg-tan {
+  --columns-content-bg: var(--color-tan);
+}
+
+.columns.bg-beige {
+  --columns-content-bg: var(--color-beige);
+}
+
+.columns.bg-blush {
+  --columns-content-bg: var(--color-blush);
+}
+
+.columns.bg-plum {
+  --columns-content-bg: var(--color-plum);
+  --columns-title-color: var(--color-white);
+  --columns-text-color: var(--color-white);
+  --columns-cta-tertiary-color: var(--color-white);
+}
+
+.columns.bg-red-gradient {
+  --columns-content-bg: var(--gradient-red-plum);
+  --columns-title-color: var(--color-white);
+  --columns-text-color: var(--color-white);
+  --columns-cta-tertiary-color: var(--color-white);
+  --columns-cta-tertiary-arrow: var(--color-white);
+}
+
+/* title and text color themes: after the backgrounds, so a chosen color wins */
+.columns.title-deep-plum {
+  --columns-title-color: var(--color-deep-plum);
+}
+
+.columns.title-plum {
+  --columns-title-color: var(--color-plum);
+}
+
+.columns.title-red {
+  --columns-title-color: var(--color-red);
+}
+
+.columns.title-black {
+  --columns-title-color: var(--color-black);
+}
+
+.columns.title-white {
+  --columns-title-color: var(--color-white);
+}
+
+.columns.text-black {
+  --columns-text-color: var(--color-black);
+  --columns-cta-tertiary-color: var(--color-black);
+}
+
+.columns.text-plum {
+  --columns-text-color: var(--color-plum);
+  --columns-cta-tertiary-color: var(--color-plum);
+}
+
+.columns.text-charcoal {
+  --columns-text-color: var(--color-charcoal);
+  --columns-cta-tertiary-color: var(--color-charcoal);
+}
+
+.columns.text-white {
+  --columns-text-color: var(--color-white);
+  --columns-cta-tertiary-color: var(--color-white);
+}
+
+/* tablet */
+@media (width >= 768px) {
+  .columns {
+    --columns-content-width: 66%;
+    --columns-content-min-width: 320px;
+    --columns-content-margin: var(--space-xl) 0;
   }
 
-  .columns > div > div {
-    flex: 1;
-    order: unset;
+  .columns.icon-columns {
+    --columns-content-width: 100%;
+    --columns-content-min-width: 0;
+  }
+
+  /* the media and the content each take half of the row */
+  .columns:not(.icon-columns) .columns-item {
+    flex-direction: row;
+    min-height: var(--columns-row-min-height);
+  }
+
+  .columns:not(.icon-columns) .columns-item > * {
+    flex: 0 0 50%;
+  }
+
+  .columns:not(.icon-columns) .columns-no-media > .columns-panel {
+    flex-basis: 100%;
+  }
+
+  .columns:not(.icon-columns) .columns-media {
+    aspect-ratio: auto;
+  }
+
+  .columns:not(.icon-columns) .columns-media :is(picture, img) {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* media on the right (default) or left; alternate: odd rows right, even rows left */
+  .columns:not(.icon-columns, .media-left) .columns-media {
+    order: 1;
+  }
+
+  .columns.media-alternate .columns-item:nth-child(even) .columns-media {
+    order: 0;
+  }
+
+  .columns:not(.icon-columns) a.columns-cta:not(.columns-cta-tertiary) {
+    width: auto;
+  }
+}
+
+/* desktop: icon columns side by side, the line between them is vertical */
+@media (width >= 1024px) {
+  .columns.icon-columns .columns-list {
+    display: grid;
+    grid-template-columns: repeat(var(--columns-count), minmax(0, 1fr));
+    align-items: start;
+    gap: 0;
+    padding-inline: 0;
+  }
+
+  .columns.icon-columns .columns-item {
+    max-width: none;
+    height: 100%;
+    padding: 0 var(--columns-icon-padding-inline);
+  }
+
+  .columns.icon-columns .columns-item > * {
+    max-width: var(--columns-icon-item-width);
+    margin-inline: auto;
+  }
+
+  .columns.icon-columns:not(.no-divider) .columns-item:not(:last-child) {
+    border-bottom: 0;
+    border-right: var(--columns-divider-width) solid;
+    border-image: var(--columns-divider) 1;
+    padding-bottom: 0;
   }
 }
