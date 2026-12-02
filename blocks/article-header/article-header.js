@@ -1,40 +1,36 @@
 
 export default function decorate(block) {
-  // Create social sharing container
   const share = document.createElement('div');
   share.className = 'article-header-share';
 
-  // Share label
   const label = document.createElement('span');
   label.className = 'share-label';
   label.textContent = 'SHARE';
 
   share.append(label);
 
-  // Current article URL
   const pageUrl = window.location.href;
   const pageTitle = document.title;
 
-  // Social platforms
   const socialLinks = [
     {
       name: 'Facebook',
-      icon: 'f',
+      icon: 'fa-brands fa-facebook-f',
       url: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`,
     },
     {
       name: 'X',
-      icon: '𝕏',
+      icon: 'fa-brands fa-x-twitter',
       url: `https://twitter.com/intent/tweet?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(pageTitle)}`,
     },
     {
       name: 'LinkedIn',
-      icon: 'in',
+      icon: 'fa-brands fa-linkedin-in',
       url: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl)}`,
     },
     {
       name: 'Email',
-      icon: '✉',
+      icon: 'fa-solid fa-envelope',
       url: `mailto:?subject=${encodeURIComponent(pageTitle)}&body=${encodeURIComponent(pageUrl)}`,
     },
   ];
@@ -42,22 +38,23 @@ export default function decorate(block) {
   socialLinks.forEach((item) => {
     const link = document.createElement('a');
 
-    link.className = `share-icon share-${item.name.toLowerCase()}`;
+    link.className = `share-icon ${item.name.toLowerCase()}`;
     link.href = item.url;
     link.setAttribute('aria-label', `Share via ${item.name}`);
     link.title = `Share via ${item.name}`;
 
-    if (item.name === 'Email') {
-      link.textContent = item.icon;
-    } else {
-      link.textContent = item.icon;
+    if (item.name !== 'Email') {
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
     }
 
+    const icon = document.createElement('i');
+    icon.className = item.icon;
+    icon.setAttribute('aria-hidden', 'true');
+
+    link.append(icon);
     share.append(link);
   });
 
-  // Add social sharing section
   block.append(share);
 }

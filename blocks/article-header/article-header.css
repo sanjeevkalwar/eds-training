@@ -22,6 +22,7 @@
 
 
 /* Social sharing section */
+
 .article-header-share {
   display: flex;
   align-items: center;
@@ -30,7 +31,6 @@
   padding-top: 12px;
 }
 
-/* Share label */
 .share-label {
   font-family: Arial, sans-serif;
   font-size: 10px;
@@ -38,7 +38,6 @@
   margin-right: 2px;
 }
 
-/* Social icons */
 .share-icon {
   display: inline-flex;
   align-items: center;
@@ -46,24 +45,30 @@
   width: 19px;
   height: 19px;
   border-radius: 50%;
-  background: #480c38;
-  color: white;
-  font-family: Arial, sans-serif;
-  font-size: 12px;
-  font-weight: bold;
+  background-color: #480c38;
+  color: #fff;
+  font-size: 11px;
   text-decoration: none;
-  transition: background 0.2s ease;
+  transition: background-color 0.2s ease;
 }
 
-.share-icon:hover {
-  background: #ed0033;
-  color: white;
+.share-icon.facebook:hover {
+  background-color: rgb(59, 89, 152);
+  color: #fff;
+}
+.share-icon.x:hover {
+  background-color: rgb(29, 155, 240);
+  color: #fff;
+}
+.share-icon.linkedin:hover {
+  background-color: rgb(0, 119, 181);
+  color: #fff;
+}
+.share-icon.email:hover {
+  background-color: grey;
+  color: #fff;
 }
 
-.share-linkedin {
-  font-size: 10px;
-}
-
-.share-email {
-  font-size: 12px;
+.share-icon i {
+  line-height: 1;
 }
