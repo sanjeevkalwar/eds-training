@@ -1,0 +1,21 @@
+.article-header {
+    margin: 0 0 32px;
+}
+
+.article-header h1 {
+    font-size: 4.6rem;
+    line-height: 5.6rem;
+    font-family: 'Superior Title', sans-serif;
+    color: #eb0028;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.article-header p {
+    font-size: 1.9rem;
+    line-height: 2.6rem;
+    font-weight: 400;
+    margin-bottom: 12px;
+    color: #666;
+    text-transform: uppercase;
+}
