@@ -19,3 +19,51 @@
     color: #666;
     text-transform: uppercase;
 }
+
+
+/* Social sharing section */
+.article-header-share {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid #888;
+  padding-top: 12px;
+}
+
+/* Share label */
+.share-label {
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  color: #555;
+  margin-right: 2px;
+}
+
+/* Social icons */
+.share-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #480c38;
+  color: white;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.share-icon:hover {
+  background: #ed0033;
+  color: white;
+}
+
+.share-linkedin {
+  font-size: 10px;
+}
+
+.share-email {
+  font-size: 12px;
+}

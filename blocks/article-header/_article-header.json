@@ -31,7 +31,7 @@
           "value": "<h1>Enter article heading</h1>"
         },
         {
-          "component": "richtext",
+          "component": "text",
           "name": "publicationDate",
           "label": "Publication Date",
           "valueType": "string",
