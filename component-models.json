@@ -161,6 +161,37 @@
     ]
   },
   {
+    "id": "article-survey-cta",
+    "fields": [
+      {
+        "component": "richtext",
+        "name": "content_header",
+        "label": "Header",
+        "valueType": "string",
+        "value": "<h5>Did you find this article helpful?</h5>"
+      },
+      {
+        "component": "richtext",
+        "name": "content_text",
+        "label": "Description Text",
+        "valueType": "string",
+        "value": "<p>We're dedicated to providing timely and relevant content and your insights will help us create more meaningful articles. Take a quick survey to let us know your thoughts!</p>"
+      },
+      {
+        "component": "aem-content",
+        "name": "content_cta",
+        "label": "Button Link",
+        "valueType": "string"
+      },
+      {
+        "component": "text",
+        "name": "content_ctaText",
+        "label": "Button Text",
+        "valueType": "string"
+      }
+    ]
+  },
+  {
     "id": "card",
     "fields": [
       {
