@@ -93,7 +93,7 @@
                   "name": "article-header",
                   "model": "article-header",
                   "heading_h1": "<h1>Enter article heading</h1>",
-                  "heading_h2": "<h2>Enter article subheading</h2>"
+                  "publicationDate": "<p>Enter Publication Date</p>"
                 }
               }
             }

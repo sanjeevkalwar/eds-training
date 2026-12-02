@@ -153,10 +153,10 @@
       },
       {
         "component": "richtext",
-        "name": "heading_h2",
-        "label": "H2 - Article Subheading",
+        "name": "publicationDate",
+        "label": "Publication Date",
         "valueType": "string",
-        "value": "<h2>Enter article subheading</h2>"
+        "value": "<p>Published on</p>"
       }
     ]
   },
