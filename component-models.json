@@ -142,6 +142,25 @@
     ]
   },
   {
+    "id": "article-header",
+    "fields": [
+      {
+        "component": "richtext",
+        "name": "heading_h1",
+        "label": "H1 - Article Heading",
+        "valueType": "string",
+        "value": "<h1>Enter article heading</h1>"
+      },
+      {
+        "component": "richtext",
+        "name": "heading_h2",
+        "label": "H2 - Article Subheading",
+        "valueType": "string",
+        "value": "<h2>Enter article subheading</h2>"
+      }
+    ]
+  },
+  {
     "id": "card",
     "fields": [
       {
