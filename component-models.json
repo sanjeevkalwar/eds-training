@@ -283,6 +283,19 @@
     ]
   },
   {
+    "id": "header-navigation-config",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "apiEndpoint",
+        "label": "Navigation API Endpoint",
+        "description": "Enter the API URL that returns the navigation menu JSON.",
+        "required": true
+      }
+    ]
+  },
+  {
     "id": "hero",
     "fields": [
       {
