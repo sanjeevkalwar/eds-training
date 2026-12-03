@@ -206,6 +206,40 @@
           }
         },
         {
+          "title": "Disclosure Links",
+          "id": "disclosure-links",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "model": "disclosure-links",
+                  "link_title_1": "Document 1",
+                  "link_url_1": "",
+                  "link_title_2": "",
+                  "link_url_2": "",
+                  "link_title_3": "",
+                  "link_url_3": "",
+                  "link_title_4": "",
+                  "link_url_4": "",
+                  "link_title_5": "",
+                  "link_url_5": "",
+                  "link_title_6": "",
+                  "link_url_6": "",
+                  "link_title_7": "",
+                  "link_url_7": "",
+                  "link_title_8": "",
+                  "link_url_8": "",
+                  "link_title_9": "",
+                  "link_url_9": "",
+                  "link_title_10": "",
+                  "link_url_10": ""
+                }
+              }
+            }
+          }
+        },
+        {
           "title": "Disclosure Section",
           "id": "disclosure-section",
           "plugins": {

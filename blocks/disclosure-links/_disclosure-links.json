@@ -1,0 +1,157 @@
+
+{
+  "definitions": [
+    {
+      "title": "Disclosure Links",
+      "id": "disclosure-links",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "model": "disclosure-links",
+              "link_title_1": "Document 1",
+              "link_url_1": "",
+              "link_title_2": "",
+              "link_url_2": "",
+              "link_title_3": "",
+              "link_url_3": "",
+              "link_title_4": "",
+              "link_url_4": "",
+              "link_title_5": "",
+              "link_url_5": "",
+              "link_title_6": "",
+              "link_url_6": "",
+              "link_title_7": "",
+              "link_url_7": "",
+              "link_title_8": "",
+              "link_url_8": "",
+              "link_title_9": "",
+              "link_url_9": "",
+              "link_title_10": "",
+              "link_url_10": ""
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "disclosure-links",
+      "fields": [
+        {
+          "component": "text",
+          "name": "link_title_1",
+          "label": "Link 1 - Title",
+          "valueType": "string"
+        },
+        {
+          "component": "aem-content",
+          "name": "link_url_1",
+          "label": "Link 1 - URL"
+        },
+        {
+          "component": "text",
+          "name": "link_title_2",
+          "label": "Link 2 - Title",
+          "valueType": "string"
+        },
+        {
+          "component": "aem-content",
+          "name": "link_url_2",
+          "label": "Link 2 - URL"
+        },
+        {
+          "component": "text",
+          "name": "link_title_3",
+          "label": "Link 3 - Title",
+          "valueType": "string"
+        },
+        {
+          "component": "aem-content",
+          "name": "link_url_3",
+          "label": "Link 3 - URL"
+        },
+        {
+          "component": "text",
+          "name": "link_title_4",
+          "label": "Link 4 - Title",
+          "valueType": "string"
+        },
+        {
+          "component": "aem-content",
+          "name": "link_url_4",
+          "label": "Link 4 - URL"
+        },
+        {
+          "component": "text",
+          "name": "link_title_5",
+          "label": "Link 5 - Title",
+          "valueType": "string"
+        },
+        {
+          "component": "aem-content",
+          "name": "link_url_5",
+          "label": "Link 5 - URL"
+        },
+        {
+          "component": "text",
+          "name": "link_title_6",
+          "label": "Link 6 - Title",
+          "valueType": "string"
+        },
+        {
+          "component": "aem-content",
+          "name": "link_url_6",
+          "label": "Link 6 - URL"
+        },
+        {
+          "component": "text",
+          "name": "link_title_7",
+          "label": "Link 7 - Title",
+          "valueType": "string"
+        },
+        {
+          "component": "aem-content",
+          "name": "link_url_7",
+          "label": "Link 7 - URL"
+        },
+        {
+          "component": "text",
+          "name": "link_title_8",
+          "label": "Link 8 - Title",
+          "valueType": "string"
+        },
+        {
+          "component": "aem-content",
+          "name": "link_url_8",
+          "label": "Link 8 - URL"
+        },
+        {
+          "component": "text",
+          "name": "link_title_9",
+          "label": "Link 9 - Title",
+          "valueType": "string"
+        },
+        {
+          "component": "aem-content",
+          "name": "link_url_9",
+          "label": "Link 9 - URL"
+        },
+        {
+          "component": "text",
+          "name": "link_title_10",
+          "label": "Link 10 - Title",
+          "valueType": "string"
+        },
+        {
+          "component": "aem-content",
+          "name": "link_url_10",
+          "label": "Link 10 - URL"
+        }
+      ]
+    }
+  ],
+  "filters": []
+}

@@ -585,6 +585,121 @@
     ]
   },
   {
+    "id": "disclosure-links",
+    "fields": [
+      {
+        "component": "text",
+        "name": "link_title_1",
+        "label": "Link 1 - Title",
+        "valueType": "string"
+      },
+      {
+        "component": "aem-content",
+        "name": "link_url_1",
+        "label": "Link 1 - URL"
+      },
+      {
+        "component": "text",
+        "name": "link_title_2",
+        "label": "Link 2 - Title",
+        "valueType": "string"
+      },
+      {
+        "component": "aem-content",
+        "name": "link_url_2",
+        "label": "Link 2 - URL"
+      },
+      {
+        "component": "text",
+        "name": "link_title_3",
+        "label": "Link 3 - Title",
+        "valueType": "string"
+      },
+      {
+        "component": "aem-content",
+        "name": "link_url_3",
+        "label": "Link 3 - URL"
+      },
+      {
+        "component": "text",
+        "name": "link_title_4",
+        "label": "Link 4 - Title",
+        "valueType": "string"
+      },
+      {
+        "component": "aem-content",
+        "name": "link_url_4",
+        "label": "Link 4 - URL"
+      },
+      {
+        "component": "text",
+        "name": "link_title_5",
+        "label": "Link 5 - Title",
+        "valueType": "string"
+      },
+      {
+        "component": "aem-content",
+        "name": "link_url_5",
+        "label": "Link 5 - URL"
+      },
+      {
+        "component": "text",
+        "name": "link_title_6",
+        "label": "Link 6 - Title",
+        "valueType": "string"
+      },
+      {
+        "component": "aem-content",
+        "name": "link_url_6",
+        "label": "Link 6 - URL"
+      },
+      {
+        "component": "text",
+        "name": "link_title_7",
+        "label": "Link 7 - Title",
+        "valueType": "string"
+      },
+      {
+        "component": "aem-content",
+        "name": "link_url_7",
+        "label": "Link 7 - URL"
+      },
+      {
+        "component": "text",
+        "name": "link_title_8",
+        "label": "Link 8 - Title",
+        "valueType": "string"
+      },
+      {
+        "component": "aem-content",
+        "name": "link_url_8",
+        "label": "Link 8 - URL"
+      },
+      {
+        "component": "text",
+        "name": "link_title_9",
+        "label": "Link 9 - Title",
+        "valueType": "string"
+      },
+      {
+        "component": "aem-content",
+        "name": "link_url_9",
+        "label": "Link 9 - URL"
+      },
+      {
+        "component": "text",
+        "name": "link_title_10",
+        "label": "Link 10 - Title",
+        "valueType": "string"
+      },
+      {
+        "component": "aem-content",
+        "name": "link_url_10",
+        "label": "Link 10 - URL"
+      }
+    ]
+  },
+  {
     "id": "disclosure-section",
     "fields": [
       {
