@@ -100,61 +100,148 @@ export default async function decorate(block) {
   block.textContent = '';
   const nav = document.createElement('nav');
   nav.id = 'nav';
+  nav.setAttribute('aria-label', 'Main navigation');
   while (fragment.firstElementChild) nav.append(fragment.firstElementChild);
 
-  const classes = ['brand', 'sections', 'tools'];
-  classes.forEach((c, i) => {
-    const section = nav.children[i];
-    if (section) section.classList.add(`nav-${c}`);
-  });
+  // const classes = ['brand', 'sections', 'tools'];
+  // classes.forEach((c, i) => {
+  //   const section = nav.children[i];
+  //   if (section) section.classList.add(`nav-${c}`);
+  // });
 
-  const navBrand = nav.querySelector('.nav-brand');
-  const brandLink = navBrand.querySelector('.button');
-  if (brandLink) {
-    brandLink.className = '';
-    brandLink.closest('.button-container').className = '';
-  }
+  // const navBrand = nav.querySelector('.nav-brand');
+  // const brandLink = navBrand.querySelector('.button');
+  // if (brandLink) {
+  //   brandLink.className = '';
+  //   brandLink.closest('.button-container').className = '';
+  // }
 
-  const navSections = nav.querySelector('.nav-sections');
-  if (navSections) {
-    navSections.querySelectorAll(':scope .default-content-wrapper > ul > li').forEach((navSection) => {
-      const subList = navSection.querySelector(':scope > ul');
-      if (!subList) return;
-      navSection.classList.add('nav-drop');
-      // wrap the dropdown label in a button so it is announced as expandable
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.setAttribute('aria-expanded', false);
-      [...navSection.childNodes].forEach((node) => {
-        if (node !== subList) button.append(node);
-      });
-      navSection.prepend(button);
-      button.addEventListener('click', () => {
-        const expanded = button.getAttribute('aria-expanded') === 'true';
-        if (isDesktop.matches) {
-          button.focus();
-          toggleAllNavSections(navSections);
-        }
-        button.setAttribute('aria-expanded', !expanded);
-      });
-    });
-  }
+  // const navSections = nav.querySelector('.nav-sections');
+  // if (navSections) {
+  //   navSections.querySelectorAll(':scope .default-content-wrapper > ul > li').forEach((navSection) => {
+  //     const subList = navSection.querySelector(':scope > ul');
+  //     if (!subList) return;
+  //     navSection.classList.add('nav-drop');
+  //     // wrap the dropdown label in a button so it is announced as expandable
+  //     const button = document.createElement('button');
+  //     button.type = 'button';
+  //     button.setAttribute('aria-expanded', false);
+  //     [...navSection.childNodes].forEach((node) => {
+  //       if (node !== subList) button.append(node);
+  //     });
+  //     navSection.prepend(button);
+  //     button.addEventListener('click', () => {
+  //       const expanded = button.getAttribute('aria-expanded') === 'true';
+  //       if (isDesktop.matches) {
+  //         button.focus();
+  //         toggleAllNavSections(navSections);
+  //       }
+  //       button.setAttribute('aria-expanded', !expanded);
+  //     });
+  //   });
+  // }
 
-  // hamburger for mobile
-  const hamburger = document.createElement('div');
-  hamburger.classList.add('nav-hamburger');
-  hamburger.innerHTML = `<button type="button" aria-controls="nav" aria-label="Open navigation">
-      <span class="nav-hamburger-icon"></span>
-    </button>`;
-  hamburger.addEventListener('click', () => toggleMenu(nav, navSections));
-  nav.prepend(hamburger);
-  nav.setAttribute('aria-expanded', 'false');
-  // prevent mobile nav behavior on window resize
-  toggleMenu(nav, navSections, isDesktop.matches);
-  isDesktop.addEventListener('change', () => toggleMenu(nav, navSections, isDesktop.matches));
+  // // hamburger for mobile
+  // const hamburger = document.createElement('div');
+  // hamburger.classList.add('nav-hamburger');
+  // hamburger.innerHTML = `<button type="button" aria-controls="nav" aria-label="Open navigation">
+  //     <span class="nav-hamburger-icon"></span>
+  //   </button>`;
+  // hamburger.addEventListener('click', () => toggleMenu(nav, navSections));
+  // nav.prepend(hamburger);
+  // nav.setAttribute('aria-expanded', 'false');
+  // // prevent mobile nav behavior on window resize
+  // toggleMenu(nav, navSections, isDesktop.matches);
+  // isDesktop.addEventListener('change', () => toggleMenu(nav, navSections, isDesktop.matches));
 
   const navWrapper = document.createElement('div');
   navWrapper.className = 'nav-wrapper';
   navWrapper.append(nav);
   block.append(navWrapper);
+
+  try {
+    // console.log(container)
+    const data = await fetchNavigation(nav);
+
+    // const nav = document.createElement('nav');
+    
+
+    nav.append(createMenuItems(data.menu));
+
+    block.replaceChildren(nav);
+  } catch (error) {
+    console.error('Navigation loading failed:', error);
+  }
+}
+
+
+
+async function getNavigationEndpoint(fragment) {
+  const configBlock = fragment.querySelector(
+    '.header-navigation-config'
+  );
+
+  const endpoint =
+    configBlock?.dataset.apiEndpoint ||
+    configBlock?.textContent.trim();
+
+  if (!endpoint) {
+    throw new Error(
+      'Navigation API endpoint is not configured'
+    );
+  }
+
+  // Only allow HTTPS API endpoints
+  const apiUrl = new URL(endpoint);
+
+  if (apiUrl.protocol !== 'https:') {
+    throw new Error('Invalid navigation API URL');
+  }
+
+  // Remove configuration block from the rendered header
+  configBlock?.remove();
+
+  return apiUrl.toString();
+}
+
+
+async function fetchNavigation(fragment) {
+  const endpoint = await getNavigationEndpoint(fragment);
+
+  const response = await fetch(endpoint, {
+    headers: {
+      Accept: 'application/json'
+    }
+  });
+
+  if (!response.ok) {
+    throw new Error('Navigation API request failed');
+  }
+
+  return response.json();
+}
+
+
+
+function createMenuItems(items) {
+  const ul = document.createElement('ul');
+
+  items.forEach((item) => {
+    const li = document.createElement('li');
+    const link = document.createElement('a');
+
+    link.href = item.url;
+    link.textContent = item.title;
+
+    li.append(link);
+
+    if (item.children?.length) {
+      li.classList.add('has-children');
+      li.append(createMenuItems(item.children));
+    }
+
+    ul.append(li);
+  });
+
+  return ul;
 }

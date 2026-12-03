@@ -142,6 +142,45 @@
     ]
   },
   {
+    "id": "article-cta-card",
+    "fields": [
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "icon",
+        "label": "Bulb Icon",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "iconAlt",
+        "label": "Icon Alt Text"
+      },
+      {
+        "component": "richtext",
+        "name": "content_text",
+        "label": "Header Text",
+        "valueType": "string",
+        "required": true
+      },
+      {
+        "component": "aem-content",
+        "name": "content_cta",
+        "label": "Button Link",
+        "valueType": "string",
+        "required": true
+      },
+      {
+        "component": "text",
+        "name": "content_ctaText",
+        "label": "Button Text",
+        "valueType": "string",
+        "required": true
+      }
+    ]
+  },
+  {
     "id": "article-header",
     "fields": [
       {
