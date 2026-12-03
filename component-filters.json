@@ -27,7 +27,8 @@
       "media-list",
       "split-banner",
       "accordion",
-      "state-tabs"
+      "state-tabs",
+      "disclosure-section"
     ]
   },
   {

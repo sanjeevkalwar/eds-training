@@ -585,6 +585,25 @@
     ]
   },
   {
+    "id": "disclosure-section",
+    "fields": [
+      {
+        "component": "text",
+        "name": "section_heading",
+        "label": "Section Heading",
+        "value": "Product Prospectus",
+        "valueType": "string",
+        "required": true
+      },
+      {
+        "component": "richtext",
+        "name": "section_description",
+        "label": "Section Description",
+        "valueType": "string"
+      }
+    ]
+  },
+  {
     "id": "dynamic-dog-image",
     "fields": [
       {

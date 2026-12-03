@@ -57,11 +57,6 @@
 
 /* Tab content */
 
-.state-tabs-panels {
-  width: 100%;
-  padding: 30px 0;
-}
-
 .state-tab-panel {
   width: 100%;
   line-height: 1.6;
@@ -69,6 +64,10 @@
 
 .state-tab-panel[hidden] {
   display: none;
+}
+
+.state-tabs-panels {
+  padding: 30px 0;
 }
 
 /* Responsive */
