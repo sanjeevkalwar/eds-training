@@ -1583,5 +1583,38 @@
         ]
       }
     ]
+  },
+  {
+    "id": "state-tabs",
+    "fields": [
+      {
+        "component": "text",
+        "name": "tab1_label",
+        "label": "First Tab Label",
+        "value": "All other states",
+        "valueType": "string",
+        "required": true
+      },
+      {
+        "component": "richtext",
+        "name": "tab1_content",
+        "label": "First Tab Content",
+        "valueType": "string"
+      },
+      {
+        "component": "text",
+        "name": "tab2_label",
+        "label": "Second Tab Label",
+        "value": "New York only",
+        "valueType": "string",
+        "required": true
+      },
+      {
+        "component": "richtext",
+        "name": "tab2_content",
+        "label": "Second Tab Content",
+        "valueType": "string"
+      }
+    ]
   }
 ]

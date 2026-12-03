@@ -1,0 +1,59 @@
+{
+  "definitions": [
+    {
+      "title": "State Tabs",
+      "id": "state-tabs",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "State Tabs",
+              "model": "state-tabs",
+              "tab1_label": "All other states",
+              "tab1_content": "<p>Add disclosure information for all other states here.</p>",
+              "tab2_label": "New York only",
+              "tab2_content": "<p>Add disclosure information for New York here.</p>"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "state-tabs",
+      "fields": [
+        {
+          "component": "text",
+          "name": "tab1_label",
+          "label": "First Tab Label",
+          "value": "All other states",
+          "valueType": "string",
+          "required": true
+        },
+        {
+          "component": "richtext",
+          "name": "tab1_content",
+          "label": "First Tab Content",
+          "valueType": "string"
+        },
+        {
+          "component": "text",
+          "name": "tab2_label",
+          "label": "Second Tab Label",
+          "value": "New York only",
+          "valueType": "string",
+          "required": true
+        },
+        {
+          "component": "richtext",
+          "name": "tab2_content",
+          "label": "Second Tab Content",
+          "valueType": "string"
+        }
+      ]
+    }
+  ],
+  "filters": []
+}
