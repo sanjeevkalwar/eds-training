@@ -1,5 +1,17 @@
 
 export default function decorate(block) {
+  const rows = [...block.children];
+
+  const displayVariant = rows[2]?.textContent.trim().toLowerCase() || 'full';
+
+  if (displayVariant === 'title-only') {
+    // Remove date and authoring-only fields
+    rows[1]?.remove();
+    rows[2]?.remove();
+    // Do not generate social sharing
+    return;
+  }
+
   const share = document.createElement('div');
   share.className = 'article-header-share';
 
