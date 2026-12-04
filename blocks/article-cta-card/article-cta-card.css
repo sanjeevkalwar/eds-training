@@ -1,105 +1,69 @@
-
 .article-cta-card {
-  width: 100%;
+    width: 100%;
 }
 
 /* Main layout */
 .article-cta-card-wrapper {
-  display: grid;
-  grid-template-columns: 72px minmax(0, 1fr);
-  align-items: center;
-  gap: 0;
-  width: 100%;
-  margin: 0;
+    display: flex;
+    gap: 1rem;
+    width: 100%;
+    margin: 0;
 }
 
 /* Icon container */
 .article-cta-card-icon {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  padding-top: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 30px;
 }
 
 /* Bulb image */
 .article-cta-card-image {
-  display: block;
-  width: 54px;
-  height: 54px;
-  object-fit: contain;
+    display: block;
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
 }
 
 /* Content background */
 .article-cta-card-content {
-  background-color: #f1edeb;
-  padding: 36px 54px 40px;
-  min-height: 213px;
-  box-sizing: border-box;
+    flex: 1;
+    background-color: #f1ece9;
+    padding: 30px 45px;
+    /* min-height: 213px; */
+    box-sizing: border-box;
 }
 
-/* Header paragraph */
-.article-cta-card-text {
-  font-size: 22px;
-  line-height: 1.5;
-  font-weight: 400;
-  color: #111;
-  margin: 0 0 48px;
-}
+
 
 /* CTA button */
 .article-cta-card-button {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  min-width: 448px;
-  min-height: 55px;
-  padding: 14px 32px;
-  box-sizing: border-box;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 448px;
+    min-height: 55px;
+    padding: 8px 25px;
+    box-sizing: border-box;
 
-  background-color: #ed0033;
-  color: #fff;
+    background-color: #eb0028;
+    color: #fff !important;
 
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.4;
-  text-align: center;
-  text-decoration: none;
-  text-transform: uppercase;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 26px;
+    text-align: center;
+    text-transform: uppercase;
 
-  transition: background-color 0.2s ease;
+    margin: 5px auto;
+    border: 2px solid transparent;
 }
 
 /* Button hover */
 .article-cta-card-button:hover {
-  background-color: #c9002b;
-  color: #fff;
-  text-decoration: none;
+    background-color: #5c2642;
+    color: #fff;
+    border: 2px solid #474546;
 }
 
-/* Responsive styles */
-@media (max-width: 768px) {
-  .article-cta-card-wrapper {
-    grid-template-columns: 1fr;
-  }
-
-  .article-cta-card-icon {
-    justify-content: flex-start;
-    padding: 0 0 12px;
-  }
-
-  .article-cta-card-content {
-    padding: 24px;
-    min-height: auto;
-  }
-
-  .article-cta-card-text {
-    font-size: 18px;
-    margin-bottom: 28px;
-  }
-
-  .article-cta-card-button {
-    min-width: 0;
-    width: 100%;
-    font-size: 15px;
-  }
-}
