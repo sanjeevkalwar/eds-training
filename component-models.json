@@ -217,6 +217,36 @@
     ]
   },
   {
+    "id": "article-related-links",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "heading",
+        "label": "Section Heading",
+        "value": "You may also like..."
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "link1",
+        "label": "Article URL 1"
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "link2",
+        "label": "Article URL 2"
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "link3",
+        "label": "Article URL 3"
+      }
+    ]
+  },
+  {
     "id": "article-survey-cta",
     "fields": [
       {
