@@ -196,6 +196,23 @@
         "label": "Publication Date",
         "valueType": "string",
         "value": "<p>Published on</p>"
+      },
+      {
+        "component": "select",
+        "name": "displayVariant",
+        "label": "Header Variant",
+        "valueType": "string",
+        "value": "full",
+        "options": [
+          {
+            "name": "Full Article Header",
+            "value": "full"
+          },
+          {
+            "name": "Title Only",
+            "value": "title-only"
+          }
+        ]
       }
     ]
   },

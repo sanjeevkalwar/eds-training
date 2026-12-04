@@ -113,7 +113,8 @@
                   "name": "article-header",
                   "model": "article-header",
                   "heading_h1": "<h1>Enter article heading</h1>",
-                  "publicationDate": "<p>Enter Publication Date</p>"
+                  "publicationDate": "<p>Enter Publication Date</p>",
+                  "displayVariant": "full"
                 }
               }
             }
