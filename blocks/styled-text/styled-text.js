@@ -14,13 +14,18 @@ const ALLOWED_VALUES = {
     'heading-xxl',
   ]),
   fontWeight: new Set(['400', '500', '700']),
-  textColor: new Set(['text', 'dark', 'link', 'link-hover']),
+  textColor: new Set(['text', 'dark', 'red', 'plum']),
   textAlign: new Set(['left', 'center', 'right']),
-  backgroundColor: new Set(['white', 'light', 'dark', 'link', 'link-hover']),
+  backgroundColor: new Set(['white', 'light-beige', 'beige', 'light-grey', 'plum', 'red']),
 };
 
 function normalizeKey(value) {
-  return value.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
+  return value.trim()
+    .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
+    .replace(/[\s_]+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '')
+    .toLowerCase();
 }
 
 function getRows(block) {
@@ -67,7 +72,7 @@ export default function decorate(block) {
   if (values.fontFamily === 'heading' && values.fontWeight
     && values.fontWeight !== '700') {
     // eslint-disable-next-line no-console
-    console.warn('Styled Text reset an unsupported Roboto Condensed font weight to 700', {
+    console.warn('Styled Text reset an unsupported heading font weight to 700', {
       requested: values.fontWeight,
       block,
     });

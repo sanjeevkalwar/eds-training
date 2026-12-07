@@ -1606,11 +1606,11 @@
             "value": ""
           },
           {
-            "name": "Roboto",
+            "name": "Body font",
             "value": "body"
           },
           {
-            "name": "Roboto Condensed",
+            "name": "Heading font",
             "value": "heading"
           }
         ]
@@ -1670,7 +1670,7 @@
         "name": "fontWeight",
         "label": "Font Weight",
         "value": "",
-        "description": "Roboto supports 400, 500, and 700. Roboto Condensed supports 700 only.",
+        "description": "Body font supports 400, 500 and 700. Heading font is bold (700) only.",
         "options": [
           {
             "name": "Default / Inherit",
@@ -1696,7 +1696,7 @@
         "name": "textColor",
         "label": "Text Color",
         "value": "",
-        "description": "All explicit options meet WCAG AA on the inherited white page background.",
+        "description": "On Plum or Red backgrounds, leave Text Color at Default / Inherit. Jackson Red is not WCAG AA on Beige or Light Grey.",
         "options": [
           {
             "name": "Default / Inherit",
@@ -1711,12 +1711,12 @@
             "value": "dark"
           },
           {
-            "name": "Link Blue",
-            "value": "link"
+            "name": "Jackson Red",
+            "value": "red"
           },
           {
-            "name": "Deep Blue",
-            "value": "link-hover"
+            "name": "Jackson Plum",
+            "value": "plum"
           }
         ]
       },
@@ -1751,7 +1751,7 @@
         "name": "backgroundColor",
         "label": "Background Color",
         "value": "",
-        "description": "Dark and blue surfaces preserve inherited text for this POC and may require an explicit Text Color.",
+        "description": "Plum and red surfaces use white inherited text. Leave Text Color and inline colors unselected there.",
         "options": [
           {
             "name": "Default / Inherit",
@@ -1762,20 +1762,24 @@
             "value": "white"
           },
           {
-            "name": "Soft Light",
-            "value": "light"
+            "name": "Light Beige",
+            "value": "light-beige"
           },
           {
-            "name": "Dark Gray",
-            "value": "dark"
+            "name": "Beige",
+            "value": "beige"
           },
           {
-            "name": "Link Blue",
-            "value": "link"
+            "name": "Light Grey",
+            "value": "light-grey"
           },
           {
-            "name": "Deep Blue",
-            "value": "link-hover"
+            "name": "Jackson Plum",
+            "value": "plum"
+          },
+          {
+            "name": "Jackson Red",
+            "value": "red"
           }
         ]
       }

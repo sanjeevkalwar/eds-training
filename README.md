@@ -135,10 +135,10 @@ Text instance. Select **Default / Inherit** to retain the site's existing style.
 Only values backed by existing typography and color tokens are available.
 Use the native RTE **Text Color** style picker for selected words or phrases.
 The properties-panel **Text Color** applies to the whole block. The optional
-**Background Color** supports Default / Inherit, White, Soft Light, Dark Gray,
-Link Blue, and Deep Blue. Dark Gray and the blue backgrounds intentionally retain
-inherited text for this POC and may fail WCAG contrast; authors must inspect the
-rendered result or select a suitable whole-block Text Color explicitly.
+**Background Color** supports Default / Inherit, White, Light Beige, Beige,
+Light Grey, Jackson Plum, and Jackson Red. Plum and red backgrounds use
+white inherited text; explicit whole-block or inline text colors can still create
+contrast failures and must be reviewed in the rendered result.
 
 Content uses the same native Universal Editor RTE capabilities as normal text:
 paragraphs and headings, bold, italic, underline, strike-through, inline code,
@@ -147,7 +147,7 @@ indentation, superscript/subscript, paste, remove formatting, and full-screen
 editing. The Content area is instrumented for in-context editing; authors can
 select only specific words and apply native inline formatting.
 
-Roboto supports weights 400, 500, and 700. Roboto Condensed supports 700 only;
+Body font supports weights 400, 500, and 700. Heading font supports 700 only;
 selecting an incompatible explicit weight is corrected to 700 during decoration.
 The block preserves the authored semantic rich text and Universal Editor
 instrumentation rather than rebuilding the content as HTML.
@@ -158,38 +158,38 @@ with a stable name:
 | Property | Purpose |
 | --- | --- |
 | `content` | Native semantic rich text |
-| `fontFamily` | Default, Roboto, or Roboto Condensed |
+| `fontFamily` | Default, body font, or heading font |
 | `fontSize` | Existing body or heading size tokens |
 | `fontWeight` | Existing 400, 500, or 700 weights |
-| `textColor` | Existing text, dark, link, or hover-link color |
+| `textColor` | Default text, dark gray, Jackson red, or Jackson plum |
 | `textAlign` | Default, left, center, or right |
-| `backgroundColor` | Default, white, or soft-light background |
+| `backgroundColor` | Default, white, Jackson neutral, plum, or red background |
 
 Author-facing values map to existing tokens as follows:
 
 | Author option | Stored value | CSS token |
 | --- | --- | --- |
-| Roboto | `body` | `--body-font-family` |
-| Roboto Condensed | `heading` | `--heading-font-family` |
+| Body font | `body` | `--body-font-family` |
+| Heading font | `heading` | `--heading-font-family` |
 | Body Extra Small | `body-xs` | `--body-font-size-xs` |
 | Body Small | `body-s` | `--body-font-size-s` |
 | Body Medium | `body-m` | `--body-font-size-m` |
 | Heading Extra Small through Heading XXL | `heading-xs` through `heading-xxl` | Corresponding `--heading-font-size-*` token |
 | Default Text | `text` | `--text-color` (`#131313`) |
 | Dark Gray | `dark` | `--dark-color` (`#505050`) |
-| Link Blue | `link` | `--link-color` (`#3b63fb`) |
-| Deep Blue | `link-hover` | `--link-hover-color` (`#1d3ecf`) |
+| Jackson Red | `red` | `--jackson-red` (`#c8102e`) |
+| Jackson Plum | `plum` | `--jackson-plum` (`#3b052e`) |
 
-All explicit text colors meet the normal-text WCAG AA contrast threshold against
-the default white inherited page surface. The approved POC exception for dark
-and blue backgrounds preserves inherited text and can produce inaccessible
-combinations; rendered contrast must be checked before production use.
+Jackson Red and Jackson Plum backgrounds automatically use white inherited text
+and links. Explicit whole-block or inline color selections always take precedence
+and can produce inaccessible combinations; rendered contrast must be checked
+before production use.
 
 #### POC demonstration
 
 1. Add an OOTB Text component and retain all default styling.
 2. Add a Styled Text block with every option set to **Default / Inherit**.
-3. Add a second Styled Text block with Roboto Condensed, a heading size, 700,
+3. Add a second Styled Text block with Heading font, a heading size, 700,
    Dark Gray, and Center alignment.
 4. Use bold, italic, a link, and a list in either Styled Text instance.
 5. Save and reopen the test page, then verify every value persists.

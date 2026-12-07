@@ -150,12 +150,12 @@
               "value": "styled-text-inline-color-dark"
             },
             {
-              "label": "Link Blue",
-              "value": "styled-text-inline-color-link"
+              "label": "Jackson Red",
+              "value": "styled-text-inline-color-red"
             },
             {
-              "label": "Deep Blue",
-              "value": "styled-text-inline-color-link-hover"
+              "label": "Jackson Plum",
+              "value": "styled-text-inline-color-plum"
             }
           ]
         }

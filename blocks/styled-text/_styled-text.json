@@ -39,8 +39,8 @@
           "value": "",
           "options": [
             { "name": "Default / Inherit", "value": "" },
-            { "name": "Roboto", "value": "body" },
-            { "name": "Roboto Condensed", "value": "heading" }
+            { "name": "Body font", "value": "body" },
+            { "name": "Heading font", "value": "heading" }
           ]
         },
         {
@@ -68,7 +68,7 @@
           "name": "fontWeight",
           "label": "Font Weight",
           "value": "",
-          "description": "Roboto supports 400, 500, and 700. Roboto Condensed supports 700 only.",
+          "description": "Body font supports 400, 500 and 700. Heading font is bold (700) only.",
           "options": [
             { "name": "Default / Inherit", "value": "" },
             { "name": "Regular (400)", "value": "400" },
@@ -82,13 +82,13 @@
           "name": "textColor",
           "label": "Text Color",
           "value": "",
-          "description": "All explicit options meet WCAG AA on the inherited white page background.",
+          "description": "On Plum or Red backgrounds, leave Text Color at Default / Inherit. Jackson Red is not WCAG AA on Beige or Light Grey.",
           "options": [
             { "name": "Default / Inherit", "value": "" },
             { "name": "Default Text", "value": "text" },
             { "name": "Dark Gray", "value": "dark" },
-            { "name": "Link Blue", "value": "link" },
-            { "name": "Deep Blue", "value": "link-hover" }
+            { "name": "Jackson Red", "value": "red" },
+            { "name": "Jackson Plum", "value": "plum" }
           ]
         },
         {
@@ -110,14 +110,15 @@
           "name": "backgroundColor",
           "label": "Background Color",
           "value": "",
-          "description": "Dark and blue surfaces preserve inherited text for this POC and may require an explicit Text Color.",
+          "description": "Plum and red surfaces use white inherited text. Leave Text Color and inline colors unselected there.",
           "options": [
             { "name": "Default / Inherit", "value": "" },
             { "name": "White", "value": "white" },
-            { "name": "Soft Light", "value": "light" },
-            { "name": "Dark Gray", "value": "dark" },
-            { "name": "Link Blue", "value": "link" },
-            { "name": "Deep Blue", "value": "link-hover" }
+            { "name": "Light Beige", "value": "light-beige" },
+            { "name": "Beige", "value": "beige" },
+            { "name": "Light Grey", "value": "light-grey" },
+            { "name": "Jackson Plum", "value": "plum" },
+            { "name": "Jackson Red", "value": "red" }
           ]
         }
       ]
@@ -164,8 +165,8 @@
             "options": [
               { "label": "Default Text", "value": "styled-text-inline-color-text" },
               { "label": "Dark Gray", "value": "styled-text-inline-color-dark" },
-              { "label": "Link Blue", "value": "styled-text-inline-color-link" },
-              { "label": "Deep Blue", "value": "styled-text-inline-color-link-hover" }
+              { "label": "Jackson Red", "value": "styled-text-inline-color-red" },
+              { "label": "Jackson Plum", "value": "styled-text-inline-color-plum" }
             ]
           }
         }

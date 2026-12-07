@@ -92,11 +92,20 @@ test('Styled Text is additive and leaves OOTB Text unchanged', async () => {
   assert.equal(fields.has('surfaceVariant'), false);
   assert.deepEqual(
     fields.get('backgroundColor').options.map(({ value }) => value),
-    ['', 'white', 'light', 'dark', 'link', 'link-hover'],
+    ['', 'white', 'light-beige', 'beige', 'light-grey', 'plum', 'red'],
   );
-  fields.get('textColor').options.forEach(({ name }) => {
-    assert.notEqual(name, 'White for Dark Surfaces');
-  });
+  assert.deepEqual(fields.get('fontFamily').options.map(({ name }) => name), [
+    'Default / Inherit',
+    'Body font',
+    'Heading font',
+  ]);
+  assert.deepEqual(fields.get('textColor').options.map(({ value }) => value), [
+    '',
+    'text',
+    'dark',
+    'red',
+    'plum',
+  ]);
   const rteItems = Object.values(rteFilter.rte.toolbar).flat();
   ['bold', 'italic', 'underline', 'ordered_list', 'bullet_list', 'link', 'unlink',
     'image', 'table', 'paragraph', 'h1', 'classes']
@@ -104,8 +113,8 @@ test('Styled Text is additive and leaves OOTB Text unchanged', async () => {
   assert.deepEqual(rteFilter.rte.actions.classes.options.map(({ value }) => value), [
     'styled-text-inline-color-text',
     'styled-text-inline-color-dark',
-    'styled-text-inline-color-link',
-    'styled-text-inline-color-link-hover',
+    'styled-text-inline-color-red',
+    'styled-text-inline-color-plum',
   ]);
 });
 
@@ -274,7 +283,7 @@ test('styled text preserves richtext and applies independent token-based options
     <div><div>content</div><div data-aue-prop="content" data-aue-type="richtext">
       <p data-richtext-resource="urn:styled" data-richtext-prop="content">
         A <strong>formatted</strong> paragraph with a
-        <span class="styled-text-inline-color-link">blue phrase</span>.
+        <span class="styled-text-inline-color-red">red phrase</span>.
       </p>
     </div></div>
     <div><div>fontFamily</div><div>heading</div></div>
@@ -282,7 +291,7 @@ test('styled text preserves richtext and applies independent token-based options
     <div><div>fontWeight</div><div>500</div></div>
     <div><div>textColor</div><div>dark</div></div>
     <div><div>textAlign</div><div>center</div></div>
-    <div><div>backgroundColor</div><div>light</div></div>
+    <div><div>backgroundColor</div><div>light-beige</div></div>
   </div>`);
 
   decorateStyledText(block);
@@ -293,11 +302,11 @@ test('styled text preserves richtext and applies independent token-based options
   assert.ok(block.classList.contains('styled-text-font-weight-700'));
   assert.ok(block.classList.contains('styled-text-text-color-dark'));
   assert.ok(block.classList.contains('styled-text-text-align-center'));
-  assert.ok(block.classList.contains('styled-text-background-color-light'));
+  assert.ok(block.classList.contains('styled-text-background-color-light-beige'));
   assert.equal(block.querySelector('strong').textContent, 'formatted');
   assert.equal(
-    block.querySelector('.styled-text-inline-color-link').textContent,
-    'blue phrase',
+    block.querySelector('.styled-text-inline-color-red').textContent,
+    'red phrase',
   );
   assert.equal(block.querySelector('[data-aue-type="richtext"]').dataset.aueProp, 'content');
   assert.equal(warn.mock.callCount(), 1);
@@ -324,7 +333,7 @@ test('styled text instances keep independent configurations', () => {
   const first = element(`<div class="styled-text">
     <div><div>content</div><div><p>First</p></div></div>
     <div><div>fontFamily</div><div>body</div></div>
-    <div><div>textColor</div><div>link</div></div>
+    <div><div>textColor</div><div>red</div></div>
   </div>`);
   const second = element(`<div class="styled-text">
     <div><div>content</div><div><p>Second</p></div></div>
@@ -336,11 +345,29 @@ test('styled text instances keep independent configurations', () => {
   decorateStyledText(second);
 
   assert.ok(first.classList.contains('styled-text-font-family-body'));
-  assert.ok(first.classList.contains('styled-text-text-color-link'));
+  assert.ok(first.classList.contains('styled-text-text-color-red'));
   assert.equal(first.classList.contains('styled-text-font-family-heading'), false);
   assert.ok(second.classList.contains('styled-text-font-family-heading'));
   assert.ok(second.classList.contains('styled-text-text-color-dark'));
-  assert.equal(second.classList.contains('styled-text-text-color-link'), false);
+  assert.equal(second.classList.contains('styled-text-text-color-red'), false);
+});
+
+test('styled text normalizes spaced and underscored setting names', () => {
+  const keys = [
+    'Font Family',
+    'font_family',
+    'fontFamily',
+    'font-family',
+    '  Font___---Family  ',
+  ];
+  keys.forEach((key) => {
+    const block = element(`<div class="styled-text">
+      <div><div>content</div><div><p>Normalized text</p></div></div>
+      <div><div>${key}</div><div>heading</div></div>
+    </div>`);
+    decorateStyledText(block);
+    assert.ok(block.classList.contains('styled-text-font-family-heading'), key);
+  });
 });
 
 test('saved editor operations refresh before the CORS library can patch decorated markup', async () => {
