@@ -113,6 +113,79 @@
           }
         },
         {
+          "title": "Article CTA Card",
+          "id": "article-cta-card",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "article-cta-card",
+                  "model": "article-cta-card",
+                  "icon": "",
+                  "iconAlt": "Idea",
+                  "content_text": "<p>Enter your CTA description here.</p>",
+                  "content_cta": "/",
+                  "content_ctaText": "Learn more"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Article Header",
+          "id": "article-header",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "article-header",
+                  "model": "article-header",
+                  "heading_h1": "<h1>Enter article heading</h1>",
+                  "publicationDate": "<p>Enter Publication Date</p>",
+                  "displayVariant": "full"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Article Related Links",
+          "id": "article-related-links",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Article Related Links",
+                  "model": "article-related-links",
+                  "heading": "You may also like..."
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Survey CTA",
+          "id": "article-survey-cta",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "article-survey-cta",
+                  "model": "article-survey-cta",
+                  "content_header": "<h5>Did you find this article helpful?</h5>",
+                  "content_text": "<p>We're dedicated to providing timely and relevant content and your insights will help us create more meaningful articles. Take a quick survey to let us know your thoughts!</p>",
+                  "content_cta": "/survey",
+                  "content_ctaText": "TAKE SURVEY"
+                }
+              }
+            }
+          }
+        },
+        {
           "title": "Cards",
           "id": "cards",
           "plugins": {
@@ -313,6 +386,22 @@
                 "template": {
                   "name": "Fragment",
                   "model": "fragment"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Header Navigation Configuration",
+          "id": "header-navigation-config",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "header-navigation-config",
+                  "model": "header-navigation-config",
+                  "apiEndpoint": "https://api.example.com/api/navigation"
                 }
               }
             }

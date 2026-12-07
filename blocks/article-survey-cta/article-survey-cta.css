@@ -1,0 +1,53 @@
+/* Main Survey CTA container */
+.article-survey-cta {
+    border-left: 4px solid #eb0028;
+    padding: 0 30px;
+    margin: 40px 0;
+}
+
+/* Content heading */
+.article-survey-cta h5 {
+    font-family: Arial, sans-serif;
+    font-size: 2.4rem;
+    line-height: 3.4rem;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #000;
+}
+
+/* Description */
+.article-survey-cta p {
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+    line-height: 26px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #000;
+    margin: 0;
+}
+
+/* CTA button */
+.article-survey-cta a {
+    display: inline-block;
+    background-color: #eb0028;
+    color: #fff;
+
+    font-family: Arial, sans-serif;
+
+    border: 2px solid transparent;
+    margin: 5px auto;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 8px 25px;
+    text-transform: uppercase;
+}
+
+/* Button hover */
+.article-survey-cta a:hover {
+    background-color: #5c2642;
+    color: #fff;
+    border: 2px solid transparent;
+}
+

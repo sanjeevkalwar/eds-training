@@ -222,6 +222,142 @@
     ]
   },
   {
+    "id": "article-cta-card",
+    "fields": [
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "icon",
+        "label": "Bulb Icon",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "iconAlt",
+        "label": "Icon Alt Text"
+      },
+      {
+        "component": "richtext",
+        "name": "content_text",
+        "label": "Header Text",
+        "valueType": "string",
+        "required": true
+      },
+      {
+        "component": "aem-content",
+        "name": "content_cta",
+        "label": "Button Link",
+        "valueType": "string",
+        "required": true
+      },
+      {
+        "component": "text",
+        "name": "content_ctaText",
+        "label": "Button Text",
+        "valueType": "string",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "article-header",
+    "fields": [
+      {
+        "component": "richtext",
+        "name": "heading_h1",
+        "label": "H1 - Article Heading",
+        "valueType": "string",
+        "value": "<h1>Enter article heading</h1>"
+      },
+      {
+        "component": "text",
+        "name": "publicationDate",
+        "label": "Publication Date",
+        "valueType": "string",
+        "value": "<p>Published on</p>"
+      },
+      {
+        "component": "select",
+        "name": "displayVariant",
+        "label": "Header Variant",
+        "valueType": "string",
+        "value": "full",
+        "options": [
+          {
+            "name": "Full Article Header",
+            "value": "full"
+          },
+          {
+            "name": "Title Only",
+            "value": "title-only"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "article-related-links",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "heading",
+        "label": "Section Heading",
+        "value": "You may also like..."
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "link1",
+        "label": "Article URL 1"
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "link2",
+        "label": "Article URL 2"
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "link3",
+        "label": "Article URL 3"
+      }
+    ]
+  },
+  {
+    "id": "article-survey-cta",
+    "fields": [
+      {
+        "component": "richtext",
+        "name": "content_header",
+        "label": "Header",
+        "valueType": "string",
+        "value": "<h5>Did you find this article helpful?</h5>"
+      },
+      {
+        "component": "richtext",
+        "name": "content_text",
+        "label": "Description Text",
+        "valueType": "string",
+        "value": "<p>We're dedicated to providing timely and relevant content and your insights will help us create more meaningful articles. Take a quick survey to let us know your thoughts!</p>"
+      },
+      {
+        "component": "aem-content",
+        "name": "content_cta",
+        "label": "Button Link",
+        "valueType": "string"
+      },
+      {
+        "component": "text",
+        "name": "content_ctaText",
+        "label": "Button Text",
+        "valueType": "string"
+      }
+    ]
+  },
+  {
     "id": "card",
     "fields": [
       {
@@ -839,6 +975,19 @@
         "component": "aem-content",
         "name": "reference",
         "label": "Reference"
+      }
+    ]
+  },
+  {
+    "id": "header-navigation-config",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "apiEndpoint",
+        "label": "Navigation API Endpoint",
+        "description": "Enter the API URL that returns the navigation menu JSON.",
+        "required": true
       }
     ]
   },

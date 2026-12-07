@@ -1,0 +1,61 @@
+{
+  "definitions": [
+    {
+      "title": "Article Header",
+      "id": "article-header",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "article-header",
+              "model": "article-header",
+              "heading_h1": "<h1>Enter article heading</h1>",
+              "publicationDate": "<p>Enter Publication Date</p>",
+              "displayVariant": "full"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "article-header",
+      "fields": [
+        {
+          "component": "richtext",
+          "name": "heading_h1",
+          "label": "H1 - Article Heading",
+          "valueType": "string",
+          "value": "<h1>Enter article heading</h1>"
+        },
+        {
+          "component": "text",
+          "name": "publicationDate",
+          "label": "Publication Date",
+          "valueType": "string",
+          "value": "<p>Published on</p>"
+        },
+        {
+          "component": "select",
+          "name": "displayVariant",
+          "label": "Header Variant",
+          "valueType": "string",
+          "value": "full",
+          "options": [
+            {
+              "name": "Full Article Header",
+              "value": "full"
+            },
+            {
+              "name": "Title Only",
+              "value": "title-only"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "filters": []
+}
