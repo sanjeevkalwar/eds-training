@@ -19,7 +19,17 @@
       "carousel",
       "dynamic-dog-image",
       "list-dynamic-artwork",
+      "feature-card",
+      "media-list",
+      "split-banner",
+      "accordion",
       "styled-text"
+    ]
+  },
+  {
+    "id": "accordion",
+    "components": [
+      "accordion-item"
     ]
   },
   {
@@ -41,12 +51,15 @@
     ]
   },
   {
-    "id": "column",
+    "id": "feature-card",
     "components": [
-      "text",
-      "image",
-      "button",
-      "title"
+      "feature"
+    ]
+  },
+  {
+    "id": "hero",
+    "components": [
+      "hero-tab"
     ]
   },
   {

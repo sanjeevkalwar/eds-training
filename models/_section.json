@@ -7,7 +7,9 @@
         "xwalk": {
           "page": {
             "resourceType": "core/franklin/components/section/v1/section",
-            "template": { "model": "section" }
+            "template": {
+              "model": "section"
+            }
           }
         }
       }
@@ -21,13 +23,79 @@
           "component": "text",
           "name": "name",
           "label": "Section Name",
-          "description": "The label shown in the Content Tree"
+          "description": "The label shown for this section in the Content Tree"
+        },
+        {
+          "component": "text",
+          "name": "anchor",
+          "label": "Anchor ID",
+          "description": "Optional ID used for same-page links, e.g. 'ofertas' for a link to #ofertas"
         },
         {
           "component": "multiselect",
           "name": "style",
           "label": "Style",
-          "options": [{ "name": "Highlight", "value": "highlight" }]
+          "options": [
+            {
+              "name": "Highlight",
+              "value": "highlight"
+            },
+            {
+              "name": "Narrow (960px desktop / 720px tablet)",
+              "value": "narrow"
+            },
+            {
+              "name": "Full width (background spans the screen)",
+              "value": "full-width"
+            }
+          ],
+          "description": "Full width: the section background spans the whole screen (otherwise it stays within the 1440px max section width). Blocks and text always stay within the max content width."
+        },
+        {
+          "component": "select",
+          "name": "background",
+          "label": "Section background",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "None",
+              "value": ""
+            },
+            {
+              "name": "White",
+              "value": "white"
+            },
+            {
+              "name": "Grey",
+              "value": "grey"
+            },
+            {
+              "name": "Sand",
+              "value": "sand"
+            },
+            {
+              "name": "Tan",
+              "value": "tan"
+            },
+            {
+              "name": "Beige",
+              "value": "beige"
+            },
+            {
+              "name": "Blush",
+              "value": "blush"
+            },
+            {
+              "name": "Plum (white text)",
+              "value": "plum"
+            },
+            {
+              "name": "Red gradient (white text)",
+              "value": "red-gradient"
+            }
+          ],
+          "description": "Background color of the section, within the max section width or, with the Full width style, across the whole screen. Sections with a background get space above and below their content."
         }
       ]
     }
@@ -36,8 +104,22 @@
     {
       "id": "section",
       "components": [
-        "text", "image", "button", "title", "hero", "cards", "columns",
-        "fragment",         "carousel", "dynamic-dog-image", "list-dynamic-artwork", "styled-text"
+        "text",
+        "image",
+        "button",
+        "title",
+        "hero",
+        "cards",
+        "columns",
+        "fragment",
+        "carousel",
+        "dynamic-dog-image",
+        "list-dynamic-artwork",
+        "feature-card",
+        "media-list",
+        "split-banner",
+        "accordion",
+        "styled-text"
       ]
     }
   ]
