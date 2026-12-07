@@ -26,7 +26,8 @@
       "state-tabs",
       "disclosure-section",
       "disclosure-links",
-      "spacer"
+      "spacer",
+      "tabs"
     ]
   },
   {
@@ -63,6 +64,12 @@
     "id": "hero",
     "components": [
       "hero-tab"
+    ]
+  },
+  {
+    "id": "tabs",
+    "components": [
+      "tabs-item"
     ]
   }
 ]

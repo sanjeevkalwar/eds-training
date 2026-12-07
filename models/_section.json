@@ -122,7 +122,8 @@
         "state-tabs",
         "disclosure-section",
         "disclosure-links",
-        "spacer"
+        "spacer",
+        "tabs"
       ]
     }
   ]
