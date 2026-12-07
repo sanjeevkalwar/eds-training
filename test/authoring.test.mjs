@@ -1,3 +1,6 @@
+/* eslint-env node */
+/* eslint-disable class-methods-use-this, no-restricted-syntax */
+
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
@@ -9,9 +12,10 @@ const dom = new JSDOM('<html><head></head><body></body></html>', {
 globalThis.window = dom.window;
 globalThis.document = dom.window.document;
 globalThis.MutationObserver = dom.window.MutationObserver;
+globalThis.DOMParser = dom.window.DOMParser;
 const {
   setupAuthoringCodeBase, moveInstrumentation, decorateAuthoringSections,
-  decorateSectionMetadata, decorateRichtext,
+  decorateSectionMetadata, decorateRichtext, decorateSpacers,
 } = await import('../scripts/ue.js');
 const { decorateBlocks } = await import('../scripts/aem.js');
 const { default: decorateCards } = await import('../blocks/cards/cards.js');
@@ -20,6 +24,16 @@ const { default: decorateCarousel } = await import('../blocks/carousel/carousel.
 const { default: decorateWinners } = await import('../blocks/list-dynamic-artwork/list-dynamic-artwork.js');
 const { default: decorateDog } = await import('../blocks/dynamic-dog-image/dynamic-dog-image.js');
 const { default: decorateStyledText } = await import('../blocks/styled-text/styled-text.js');
+const { default: decorateAccordion } = await import('../blocks/accordion/accordion.js');
+const { default: decorateDisclosureLinks } = await import('../blocks/disclosure-links/disclosure-links.js');
+const { default: decorateDisclosureSection } = await import('../blocks/disclosure-section/disclosure-section.js');
+const { default: decorateStateTabs } = await import('../blocks/state-tabs/state-tabs.js');
+const { default: decorateTabs } = await import('../blocks/tabs/tabs.js');
+const { default: decorateArticleCta } = await import('../blocks/article-cta-card/article-cta-card.js');
+const { default: decorateArticleHeader } = await import('../blocks/article-header/article-header.js');
+const { default: decorateRelatedLinks } = await import('../blocks/article-related-links/article-related-links.js');
+const { default: decorateSurveyCta } = await import('../blocks/article-survey-cta/article-survey-cta.js');
+const { default: decorateNavigationConfig } = await import('../blocks/header-navigation-config/header-navigation-config.js');
 
 function element(html) {
   const container = document.createElement('div');
@@ -47,9 +61,22 @@ test('compiled configuration resolves models, filters, and insertable blocks', a
     assert.ok(ids.has(id) || id === 'column', `Unknown filtered component: ${id}`);
   }));
   const section = filters.find(({ id }) => id === 'section');
+  assert.equal(new Set(section.components).size, section.components.length);
   ['hero', 'cards', 'columns', 'fragment', 'carousel', 'dynamic-dog-image', 'list-dynamic-artwork']
     .forEach((id) => assert.ok(section.components.includes(id)));
   assert.ok(section.components.includes('styled-text'));
+  [
+    'disclosure-links',
+    'disclosure-section',
+    'state-tabs',
+    'spacer',
+    'tabs',
+    'article-cta-card',
+    'article-header',
+    'article-related-links',
+    'article-survey-cta',
+    'header-navigation-config',
+  ].forEach((id) => assert.ok(section.components.includes(id), `Missing section component: ${id}`));
 });
 
 test('Styled Text is additive and leaves OOTB Text unchanged', async () => {
@@ -368,6 +395,197 @@ test('styled text normalizes spaced and underscored setting names', () => {
     decorateStyledText(block);
     assert.ok(block.classList.contains('styled-text-font-family-heading'), key);
   });
+});
+
+test('spacer converts to an editable plain spacer with desktop and mobile sizes', () => {
+  const main = element(`<main>
+    <div class="spacer height-80 mobile-24" data-aue-resource="urn:spacer"></div>
+  </main>`);
+  decorateSpacers(main);
+  const spacer = main.firstElementChild;
+  assert.equal(spacer.hasAttribute('data-spacer'), true);
+  assert.equal(spacer.classList.contains('spacer'), false);
+  assert.equal(spacer.dataset.aueResource, 'urn:spacer');
+  assert.equal(spacer.style.getPropertyValue('--spacer-height'), '80px');
+  assert.equal(spacer.style.getPropertyValue('--spacer-mobile'), '24px');
+  assert.equal(spacer.getAttribute('aria-hidden'), 'true');
+});
+
+test('disclosure links renders authored links without losing instrumentation', () => {
+  const block = element(`<div class="disclosure-links" data-aue-resource="urn:block">
+    <div><div data-aue-resource="urn:link-1"><a href="/one">One</a></div></div>
+    <div><div data-aue-resource="urn:link-2"><a href="/two">Two</a></div></div>
+  </div>`);
+  decorateDisclosureLinks(block);
+  assert.equal(block.dataset.aueResource, 'urn:block');
+  assert.equal(block.querySelectorAll('ul > li').length, 2);
+  assert.equal(block.querySelector('li').dataset.aueResource, 'urn:link-1');
+  assert.equal(block.querySelectorAll('a[href="/one"]').length, 1);
+});
+
+test('disclosure section moves authored instrumentation into semantic content', () => {
+  const block = element(`<div class="disclosure-section">
+    <div><div data-aue-prop="sectionHeading">State disclosure</div></div>
+    <div><div data-aue-prop="sectionDescription"><p>Details</p></div></div>
+  </div>`);
+  decorateDisclosureSection(block);
+  assert.equal(block.querySelector('h2').textContent, 'State disclosure');
+  assert.equal(block.querySelector('h2').dataset.aueProp, 'sectionHeading');
+  assert.equal(block.querySelector('.disclosure-section-description').dataset.aueProp, 'sectionDescription');
+  assert.equal(block.querySelector('p').textContent, 'Details');
+});
+
+test('state tabs parse paired rows, preserve content, and switch accessibly', () => {
+  const block = element(`<div class="state-tabs">
+    <div><div data-aue-prop="tab1Label">All states</div></div>
+    <div><div data-aue-prop="tab1Content"><p>General terms</p></div></div>
+    <div><div data-aue-prop="tab2Label">New York</div></div>
+    <div><div data-aue-prop="tab2Content"><p>New York terms</p></div></div>
+  </div>`);
+  decorateStateTabs(block);
+  const buttons = block.querySelectorAll('[role="tab"]');
+  const panels = block.querySelectorAll('[role="tabpanel"]');
+  assert.equal(buttons.length, 2);
+  assert.equal(buttons[0].dataset.aueProp, 'tab1Label');
+  assert.equal(panels[0].dataset.aueProp, 'tab1Content');
+  assert.equal(panels[0].hidden, false);
+  buttons[1].click();
+  assert.equal(buttons[1].getAttribute('aria-selected'), 'true');
+  assert.equal(panels[1].hidden, false);
+  assert.equal(panels[0].hidden, true);
+});
+
+test('accordion preserves instrumentation and toggles an answer', () => {
+  const block = element(`<div class="accordion">
+    <div>
+      <div data-aue-prop="question">Question</div>
+      <div data-aue-prop="answer"><p>Answer</p></div>
+    </div>
+  </div>`);
+  decorateAccordion(block);
+  const button = block.querySelector('button');
+  const answer = block.querySelector('.accordion-answer');
+  assert.equal(button.dataset.aueProp, 'question');
+  assert.equal(answer.dataset.aueProp, 'answer');
+  assert.equal(answer.hidden, true);
+  button.click();
+  assert.equal(button.getAttribute('aria-expanded'), 'true');
+  assert.equal(answer.hidden, false);
+});
+
+test('tabs preserve tab labels, content, and selected-panel state', () => {
+  const block = element(`<div class="tabs">
+    <div>
+      <div data-aue-prop="title"><p>First</p></div>
+      <div data-aue-prop="content"><h2>One</h2><p>First body</p></div>
+    </div>
+    <div>
+      <div data-aue-prop="title"><p>Second</p></div>
+      <div data-aue-prop="content"><h2>Two</h2><p>Second body</p></div>
+    </div>
+  </div>`);
+  decorateTabs(block);
+  const buttons = block.querySelectorAll('.tabs-tab');
+  const panels = block.querySelectorAll('.tabs-panel');
+  assert.equal(buttons.length, 2);
+  assert.equal(buttons[0].dataset.aueProp, 'title');
+  assert.equal(panels[1].dataset.aueResource, undefined);
+  assert.equal(panels[0].getAttribute('aria-hidden'), 'false');
+  buttons[1].click();
+  assert.equal(panels[1].getAttribute('aria-hidden'), 'false');
+  assert.equal(buttons[1].getAttribute('aria-selected'), 'true');
+});
+
+test('article CTA card retains semantic text, image, and CTA target', async () => {
+  const block = element(`<div class="article-cta-card" data-aue-resource="urn:article-cta">
+    <div><div data-aue-prop="icon"><picture><img src="/icon.svg" alt="Idea"></picture></div></div>
+    <div><div data-aue-prop="contentText"><p>Helpful content</p></div></div>
+    <div><div data-aue-prop="contentCta"><a href="/learn">Learn more</a></div></div>
+  </div>`);
+  decorateArticleCta(block);
+  assert.equal(block.dataset.aueResource, 'urn:article-cta');
+  assert.equal(block.querySelector('.article-cta-card-text').textContent, 'Helpful content');
+  assert.equal(block.querySelector('.article-cta-card-button').getAttribute('href'), '/learn');
+  assert.equal(block.querySelector('.article-cta-card-button').target, '');
+  assert.equal(block.querySelector('img').loading, 'lazy');
+});
+
+test('article header supports full and title-only variants without Font Awesome', () => {
+  document.title = 'Article title';
+  const full = element(`<div class="article-header" data-aue-resource="urn:header">
+    <div data-aue-prop="heading"><h1>Article heading</h1></div>
+    <div data-aue-prop="publicationDate"><p>Published today</p></div>
+    <div><p>full</p></div>
+  </div>`);
+  decorateArticleHeader(full);
+  assert.equal(full.dataset.aueResource, 'urn:header');
+  assert.equal(full.querySelectorAll('h1').length, 1);
+  assert.equal(full.querySelector('h1').dataset.aueProp, 'heading');
+  assert.equal(full.querySelector('.article-header-date').dataset.aueProp, 'publicationDate');
+  assert.equal(full.querySelectorAll('.share-icon').length, 4);
+  assert.equal(full.querySelector('.share-icon').textContent.trim().length > 0, true);
+
+  const titleOnly = element(`<div class="article-header">
+    <div><h1>Title only</h1></div>
+    <div><p>Published today</p></div>
+    <div><p>title-only</p></div>
+  </div>`);
+  decorateArticleHeader(titleOnly);
+  assert.equal(titleOnly.querySelector('.article-header-date'), null);
+  assert.equal(titleOnly.querySelector('.article-header-share'), null);
+});
+
+test('survey CTA decorates native authored semantic content', () => {
+  const block = element(`<div class="article-survey-cta">
+    <div><div><h5>Helpful?</h5></div></div>
+    <div><div><p>Tell us what you think.</p></div></div>
+    <div><div><a href="/survey">Take survey</a></div></div>
+  </div>`);
+  decorateSurveyCta(block);
+  assert.equal(block.querySelector('.article-survey-cta-heading').textContent, 'Helpful?');
+  assert.equal(block.querySelector('.article-survey-cta-description').textContent, 'Tell us what you think.');
+  assert.equal(block.querySelector('.article-survey-cta-button').getAttribute('href'), '/survey');
+});
+
+test('related links render metadata and safe fallbacks', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () => ({
+    ok: true,
+    text: async () => '<title>Related article</title><meta name="description" content="Summary">',
+  }));
+  const block = element(`<div class="article-related-links" data-aue-resource="urn:related">
+    <div><div data-aue-prop="heading">Read more</div></div>
+    <div><div data-aue-prop="link1"><a href="/related-one">Related one</a></div></div>
+  </div>`);
+  await decorateRelatedLinks(block);
+  assert.equal(block.dataset.aueResource, 'urn:related');
+  assert.equal(block.querySelector('h2').dataset.aueProp, 'heading');
+  assert.equal(block.querySelector('h2').textContent, 'Read more');
+  assert.equal(block.querySelector('.article-related-links-card h3').textContent, 'Related article');
+  assert.equal(block.querySelector('.article-related-links-card p').textContent, 'Summary');
+  assert.equal(
+    block.querySelector('.article-related-links-card-link').getAttribute('href'),
+    'https://main--eds-training--sanjeevkalwar.aem.page/related-one',
+  );
+});
+
+test('related links skip unsafe, malformed, and cross-origin references', async (t) => {
+  const fetchMock = t.mock.method(globalThis, 'fetch');
+  const block = element(`<div class="article-related-links">
+    <div><div>Read more</div></div>
+    <div><div><a href="javascript:alert(1)">Unsafe</a></div></div>
+    <div><div><a href="https://other.example/article">External</a></div></div>
+    <div><div><a href="http://[">Malformed</a></div></div>
+  </div>`);
+  await decorateRelatedLinks(block);
+  assert.equal(block.querySelectorAll('.article-related-links-card').length, 0);
+  assert.equal(fetchMock.mock.callCount(), 0);
+});
+
+test('header navigation configuration exposes a configured HTTPS endpoint', () => {
+  const block = element('<div class="header-navigation-config">https://api.example.com/menu</div>');
+  decorateNavigationConfig(block);
+  assert.equal(block.dataset.apiEndpoint, 'https://api.example.com/menu');
+  assert.equal(block.getAttribute('aria-hidden'), 'true');
 });
 
 test('saved editor operations refresh before the CORS library can patch decorated markup', async () => {

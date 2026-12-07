@@ -1,5 +1,5 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
-import { moveInstrumentation } from '../../scripts/scripts.js';
+import { moveInstrumentation } from '../../scripts/ue.js';
 
 // keep track globally of the number of tabs blocks on the page
 let tabBlockCnt = 0;
@@ -58,6 +58,7 @@ export default async function decorate(block) {
   const tablist = document.createElement('div');
   tablist.className = 'tabs-list';
   tablist.setAttribute('role', 'tablist');
+  tablist.setAttribute('aria-label', 'Tab navigation');
   tabBlockCnt += 1;
   tablist.id = `tabs-tablist-${tabBlockCnt}`;
 
@@ -81,7 +82,8 @@ export default async function decorate(block) {
     const button = document.createElement('button');
     button.className = 'tabs-tab';
     button.id = `tab-${id}`;
-    button.innerHTML = tab.innerHTML;
+    moveInstrumentation(tab, button);
+    button.append(...tab.childNodes);
     button.setAttribute('aria-controls', id);
     button.setAttribute('aria-selected', i === 0);
     button.setAttribute('role', 'tab');
@@ -105,9 +107,6 @@ export default async function decorate(block) {
 
     // remove the tab label from the panel, which also removes it from the UE tree
     tab.remove();
-    if (button.firstElementChild) {
-      moveInstrumentation(button.firstElementChild, null);
-    }
 
     decoratePanel(tabpanel, i);
   });
@@ -147,4 +146,13 @@ export default async function decorate(block) {
 
   // tabs sit beneath the panels, matching the source layout
   block.append(tablist);
+
+  block.addEventListener('aue:ui-select', (event) => {
+    if (!event.detail?.selected) return;
+    const panel = [...block.querySelectorAll('.tabs-panel')]
+      .find((item) => item.contains(event.target)
+        || item.dataset.aueResource === event.detail.resource);
+    if (!panel) return;
+    tablist.querySelector(`[aria-controls="${panel.id}"]`)?.click();
+  });
 }

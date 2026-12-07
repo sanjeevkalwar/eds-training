@@ -1,5 +1,4 @@
-import { decorateRichtext } from './ue.js';
-import { decorateSpacers } from './scripts.js';
+import { decorateRichtext, decorateSpacers } from './ue.js';
 
 // Refresh from AEM after a saved authoring operation, rather than injecting HTML
 // patches into decorated blocks. The editor shell and saved content stay intact.

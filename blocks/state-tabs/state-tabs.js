@@ -1,92 +1,72 @@
+import { moveInstrumentation } from '../../scripts/ue.js';
+
 let instanceCount = 0;
 
 export default function decorate(block) {
   const rows = [...block.children];
+  const tabs = [];
 
-  if (rows.length !== 2) return;
+  for (let index = 0; index < rows.length; index += 2) {
+    tabs.push({
+      label: rows[index]?.firstElementChild,
+      content: rows[index + 1]?.firstElementChild,
+    });
+  }
 
-  // Extract the label and content from each row
-  const tabs = rows.map((row) => {
-    const fields = row.firstElementChild?.children;
-
-    return {
-      label: fields?.[0]?.textContent.trim(),
-      content: fields?.[1],
-    };
-  });
-
-  // Validate the extracted fields
-  if (tabs.some((tab) => !tab.label || !tab.content)) {
+  if (tabs.length !== 2 || tabs.some((tab) => !tab.label?.textContent.trim() || !tab.content)) {
     return;
   }
 
   instanceCount += 1;
   const id = `state-tabs-${instanceCount}`;
-
   const tabList = document.createElement('div');
   tabList.className = 'state-tabs-list';
   tabList.setAttribute('role', 'tablist');
-
+  tabList.setAttribute('aria-label', 'State disclosures');
   const panels = document.createElement('div');
   panels.className = 'state-tabs-panels';
 
-  // Handle tab switching
   function activateTab(index) {
-    [...tabList.children].forEach((button, i) => {
-      const active = i === index;
-
+    [...tabList.children].forEach((button, buttonIndex) => {
+      const active = buttonIndex === index;
       button.classList.toggle('active', active);
       button.setAttribute('aria-selected', String(active));
       button.tabIndex = active ? 0 : -1;
-
-      panels.children[i].hidden = !active;
+      panels.children[buttonIndex].hidden = !active;
     });
   }
 
-  // Create buttons and content panels
   tabs.forEach((tab, index) => {
     const tabId = `${id}-tab-${index}`;
     const panelId = `${id}-panel-${index}`;
-
     const button = document.createElement('button');
-
     button.type = 'button';
     button.className = 'state-tab';
-    button.textContent = tab.label;
+    button.textContent = tab.label.textContent.trim();
     button.id = tabId;
     button.setAttribute('role', 'tab');
     button.setAttribute('aria-controls', panelId);
+    moveInstrumentation(tab.label, button);
 
     const panel = document.createElement('div');
-
     panel.className = 'state-tab-panel';
     panel.id = panelId;
     panel.setAttribute('role', 'tabpanel');
     panel.setAttribute('aria-labelledby', tabId);
     panel.tabIndex = 0;
-
-    // Move content into the corresponding panel
+    moveInstrumentation(tab.content, panel);
     panel.append(...tab.content.childNodes);
 
-    button.addEventListener('click', () => {
-      activateTab(index);
-    });
-
+    button.addEventListener('click', () => activateTab(index));
     button.addEventListener('keydown', (event) => {
-      let next = index;
-
-      if (event.key === 'ArrowRight') {
-        next = (index + 1) % tabs.length;
-      } else if (event.key === 'ArrowLeft') {
-        next = (index - 1 + tabs.length) % tabs.length;
-      } else if (event.key === 'Home') {
-        next = 0;
-      } else if (event.key === 'End') {
-        next = tabs.length - 1;
-      } else {
-        return;
-      }
-
+      const nextByKey = {
+        ArrowRight: (index + 1) % tabs.length,
+        ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1,
+      };
+      const next = nextByKey[event.key];
+      if (next === undefined) return;
       event.preventDefault();
       activateTab(next);
       tabList.children[next].focus();
@@ -97,7 +77,5 @@ export default function decorate(block) {
   });
 
   block.replaceChildren(tabList, panels);
-
-  // Activate first tab by default
   activateTab(0);
 }

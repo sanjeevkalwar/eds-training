@@ -1,69 +1,63 @@
 .article-cta-card {
-    width: 100%;
+  width: 100%;
 }
 
-/* Main layout */
 .article-cta-card-wrapper {
-    display: flex;
-    gap: 1rem;
-    width: 100%;
-    margin: 0;
+  display: grid;
+  gap: var(--space-2xs);
+  width: 100%;
+  margin: 0;
 }
 
-/* Icon container */
 .article-cta-card-icon {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    padding-top: 30px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
 }
 
-/* Bulb image */
 .article-cta-card-image {
-    display: block;
-    width: 54px;
-    height: 54px;
-    object-fit: contain;
+  display: block;
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
 }
 
-/* Content background */
 .article-cta-card-content {
-    flex: 1;
-    background-color: #f1ece9;
-    padding: 30px 45px;
-    /* min-height: 213px; */
-    box-sizing: border-box;
+  box-sizing: border-box;
+  padding: var(--space-l);
+  background-color: var(--color-sand);
 }
 
-
-
-/* CTA button */
-.article-cta-card-button {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    min-width: 448px;
-    min-height: 55px;
-    padding: 8px 25px;
-    box-sizing: border-box;
-
-    background-color: #eb0028;
-    color: #fff !important;
-
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 26px;
-    text-align: center;
-    text-transform: uppercase;
-
-    margin: 5px auto;
-    border: 2px solid transparent;
+.article-cta-card-text {
+  margin-top: 0;
 }
 
-/* Button hover */
-.article-cta-card-button:hover {
-    background-color: #5c2642;
-    color: #fff;
-    border: 2px solid #474546;
+.article-cta-card-button:any-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 55px;
+  box-sizing: border-box;
+  padding: var(--space-2xs) var(--space-m);
+  border: 2px solid var(--color-red);
+  background-color: var(--color-red);
+  color: var(--color-white);
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
 }
 
+.article-cta-card-button:hover,
+.article-cta-card-button:focus-visible {
+  border-color: var(--color-charcoal);
+  background-color: var(--color-plum);
+  color: var(--color-white);
+  text-decoration: none;
+}
+
+@media (width >= 600px) {
+  .article-cta-card-wrapper {
+    grid-template-columns: 54px 1fr;
+  }
+}

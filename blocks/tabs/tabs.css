@@ -66,7 +66,7 @@ main > .section > .tabs-wrapper {
   display: flex;
   flex-direction: column;
   margin: 0 0 10px;
-  color: var(--brand-red);
+  color: var(--color-red);
   font-family: var(--heading-font-family);
   font-size: 28.8px;
   font-weight: 700;
@@ -78,7 +78,7 @@ main > .section > .tabs-wrapper {
   content: '';
   display: block;
   padding-bottom: 10px;
-  border-bottom: 4px solid var(--brand-red);
+  border-bottom: 4px solid var(--color-red);
 }
 
 .tabs .tabs-content p {
@@ -113,19 +113,20 @@ main > .section > .tabs-wrapper {
   left: 0;
   width: 17px;
   height: 17px;
-  background-color: var(--brand-red);
+  background-color: var(--color-red);
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M256 8c137 0 248 111 248 248S393 504 256 504 8 393 8 256 119 8 256 8zm0 48C145.5 56 56 145.5 56 256s89.5 200 200 200 200-89.5 200-200S366.5 56 256 56zm12.5 92.5 99 99c4.7 4.7 4.7 12.3 0 17l-99 99c-4.7 4.7-12.3 4.7-17 0l-11.3-11.3c-4.8-4.8-4.7-12.5.2-17.2l58.7-56H140c-6.6 0-12-5.4-12-12v-16c0-6.6 5.4-12 12-12h159.1l-58.7-56c-4.9-4.7-5-12.4-.2-17.2l11.3-11.3c4.7-4.7 12.3-4.7 17 0z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 /* tab buttons */
 .tabs .tabs-list {
   display: flex;
+  overflow-x: auto;
   column-gap: 4px;
   width: 100%;
   max-width: 1440px;
   margin: 0 auto;
   background-color: #fff;
-  box-shadow: 0 0 0 100vmax var(--brand-red);
+  box-shadow: 0 0 0 100vmax var(--color-red);
   clip-path: inset(0 -100vmax);
 }
 
@@ -133,7 +134,7 @@ main > .section > .tabs-wrapper {
   position: relative;
   box-sizing: border-box;
   display: flex;
-  flex: 1 1 0;
+  flex: 0 0 max(150px, 25%);
   align-items: center;
   justify-content: center;
   min-width: 0;
@@ -141,7 +142,7 @@ main > .section > .tabs-wrapper {
   border: 1px solid transparent;
   border-radius: 0;
   padding: 20px;
-  background-color: var(--brand-red);
+  background-color: var(--color-red);
   color: #fff;
   font-family: var(--body-font-family);
   font-size: 15.2px;
@@ -163,16 +164,16 @@ main > .section > .tabs-wrapper {
 }
 
 .tabs .tabs-list button:focus-visible {
-  outline: 2px solid var(--brand-plum);
+  outline: 2px solid var(--color-plum);
   outline-offset: -4px;
 }
 
 .tabs .tabs-list button[aria-selected='true'],
 .tabs .tabs-list button[aria-selected='true']:hover {
-  border-color: var(--brand-red) transparent;
+  border-color: var(--color-red) transparent;
   border-width: 3px 1px;
   background-color: #fff;
-  color: var(--brand-grey-text);
+  color: var(--color-charcoal);
   cursor: default;
 }
 
@@ -202,7 +203,7 @@ main > .section > .tabs-wrapper {
   .tabs .tabs-copy {
     max-width: 650px;
     margin: 0 15px 50px;
-    border: 1px solid var(--brand-light-grey);
+    border: 1px solid var(--color-border);
     padding: 30px;
   }
 
@@ -218,6 +219,7 @@ main > .section > .tabs-wrapper {
   }
 
   .tabs .tabs-list button {
+    flex: 1 1 0;
     padding: 10px 5px;
     font-size: 19px;
     line-height: 26px;

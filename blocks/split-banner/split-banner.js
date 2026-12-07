@@ -1,4 +1,3 @@
-
 import { createOptimizedPicture } from '../../scripts/aem.js';
 
 /**

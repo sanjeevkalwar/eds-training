@@ -11,7 +11,7 @@
             "template": {
               "name": "header-navigation-config",
               "model": "header-navigation-config",
-              "apiEndpoint": "https://api.example.com/api/navigation"
+              "apiEndpoint": ""
             }
           }
         }

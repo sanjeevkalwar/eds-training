@@ -1,84 +1,58 @@
-
 .article-related-links {
   width: 100%;
-  margin: 40px 0;
-}
-
-.article-related-links-container {
-  width: 100%;
+  margin: var(--space-l) 0;
 }
 
 .article-related-links-heading {
-  color: #4c263b;
-  font-size: 28px;
-  font-weight: 700;
-  margin: 0 0 20px;
-  padding-bottom: 20px;
-  border-bottom: 4px solid #e40046;
+  margin: 0 0 var(--space-s);
+  border-bottom: 4px solid var(--color-red);
+  padding-bottom: var(--space-s);
+  color: var(--color-deep-plum);
 }
 
 .article-related-links-cards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 40px;
-  padding: 16px 36px;
+  grid-template-columns: 1fr;
+  gap: var(--space-s);
 }
 
 .article-related-links-card {
-  background-color: #f0eeeb;
-  padding: 22px 24px;
   min-width: 0;
+  padding: var(--space-s);
+  background-color: var(--color-sand);
 }
 
 .article-related-links-card-link {
-  display: inline-block;
-  color: #c9003b;
-  text-decoration: underline;
-  font-size: 23px;
+  color: var(--color-dark-red);
+  font-size: var(--heading-font-size-xs);
   font-weight: 700;
-  line-height: 1.5;
-  margin-bottom: 8px;
+  line-height: var(--heading-line-height-xs);
+  text-decoration: underline;
 }
 
-.article-related-links-card-link:hover {
-  color: #8e002c;
+.article-related-links-card-link:hover,
+.article-related-links-card-link:focus-visible {
+  color: var(--color-deep-plum);
 }
 
-.article-related-links-card h4 {
+.article-related-links-card h3,
+.article-related-links-card p {
   margin: 0;
-  font-size: inherit;
-  line-height: inherit;
 }
 
 .article-related-links-card p {
-  color: #111;
-  font-size: 18px;
-  line-height: 1.35;
-  margin: 0;
+  margin-top: var(--space-2xs);
 }
 
-/* Tablet */
-@media (max-width: 900px) {
+@media (width >= 600px) {
   .article-related-links-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-    padding: 16px;
   }
 }
 
-/* Mobile */
-@media (max-width: 600px) {
+@media (width >= 900px) {
   .article-related-links-cards {
-    grid-template-columns: 1fr;
-    gap: 20px;
-    padding: 12px 0;
-  }
-
-  .article-related-links-heading {
-    font-size: 24px;
-  }
-
-  .article-related-links-card-link {
-    font-size: 20px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-l);
   }
 }

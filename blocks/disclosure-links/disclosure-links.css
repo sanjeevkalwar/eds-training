@@ -1,0 +1,21 @@
+.disclosure-links-list {
+  display: grid;
+  gap: var(--space-xs);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.disclosure-links-item a:any-link {
+  color: var(--link-color);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.disclosure-links-item a:hover {
+  color: var(--link-hover-color);
+}
+
+.disclosure-links-item[data-aue-resource] {
+  min-height: 24px;
+}

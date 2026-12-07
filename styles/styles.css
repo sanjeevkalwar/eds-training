@@ -534,6 +534,21 @@ main > .section {
   margin: 0;
 }
 
+[data-spacer] {
+  height: var(--spacer-mobile, var(--spacer-height, 40px));
+}
+
+[data-spacer][data-aue-resource] {
+  min-height: 8px;
+  outline: 1px dashed var(--color-border);
+  outline-offset: -1px;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent 0 6px,
+    rgb(0 0 0 / 4%) 6px 12px
+  );
+}
+
 /* section content: at most --section-max-width wide and centered. When the page is narrower
    than that, the content gets --section-padding-inline padding and --section-margin-inline
    margin on each side; from the max width up it has neither, so it lines up with the max width.
@@ -552,6 +567,10 @@ main > .section[id] {
 
 /* "Narrow" section style: content is at most 72rem (tablet) / 96rem (desktop) wide */
 @media (width >= 768px) {
+  [data-spacer] {
+    height: var(--spacer-height, 40px);
+  }
+
   main > .section.narrow > div {
     max-width: calc(var(--section-narrow-max-width) + 2 * var(--section-padding-inline));
     margin-inline: auto;

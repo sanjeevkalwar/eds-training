@@ -1,12 +1,12 @@
-
 export default function decorate(block) {
   const rows = [...block.children];
 
   // Read layout settings from the first Feature item
   const firstCells = [...(rows[0]?.children || [])];
 
-  const getValue = (cells, index, fallback = '') =>
-    cells[index]?.textContent.trim() || fallback;
+  const getValue = (cells, index, fallback = '') => (
+    cells[index]?.textContent.trim() || fallback
+  );
 
   const columns = getValue(firstCells, 5, '3');
   const gap = getValue(firstCells, 6, 'medium');

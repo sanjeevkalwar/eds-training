@@ -1,3 +1,5 @@
+import { moveInstrumentation } from '../../scripts/ue.js';
+
 export default function decorate(block) {
   const rows = [...block.children];
 
@@ -15,12 +17,14 @@ export default function decorate(block) {
   const headingElement = document.createElement('h2');
   headingElement.className = 'disclosure-section-heading';
   headingElement.textContent = heading;
+  moveInstrumentation(getField(rows[0]), headingElement);
 
   // Create description container
   const descriptionElement = document.createElement('div');
   descriptionElement.className = 'disclosure-section-description';
 
   if (description) {
+    moveInstrumentation(description, descriptionElement);
     descriptionElement.append(...description.childNodes);
   }
 

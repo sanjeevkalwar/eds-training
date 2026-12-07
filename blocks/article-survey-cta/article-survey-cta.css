@@ -1,53 +1,42 @@
 /* Main Survey CTA container */
 .article-survey-cta {
-    border-left: 4px solid #eb0028;
-    padding: 0 30px;
-    margin: 40px 0;
+  margin: var(--space-l) 0;
+  border-left: 4px solid var(--color-red);
+  padding: 0 var(--space-l);
 }
 
-/* Content heading */
-.article-survey-cta h5 {
-    font-family: Arial, sans-serif;
-    font-size: 2.4rem;
-    line-height: 3.4rem;
-    margin-bottom: 10px;
-    font-weight: 600;
-    color: #000;
+.article-survey-cta-heading {
+  margin-bottom: var(--space-2xs);
+  color: var(--color-black);
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-s);
+  font-weight: var(--heading-font-weight);
+  line-height: var(--heading-line-height-s);
 }
 
-/* Description */
-.article-survey-cta p {
-    font-family: Arial, sans-serif;
-    font-size: 20px;
-    line-height: 26px;
-    font-weight: 400;
-    line-height: 1.5;
-    color: #000;
-    margin: 0;
+.article-survey-cta-description {
+  margin: 0;
+  color: var(--color-black);
+  font-size: var(--body-font-size-m);
+  line-height: var(--body-line-height-m);
 }
 
-/* CTA button */
-.article-survey-cta a {
-    display: inline-block;
-    background-color: #eb0028;
-    color: #fff;
-
-    font-family: Arial, sans-serif;
-
-    border: 2px solid transparent;
-    margin: 5px auto;
-    text-align: center;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    padding: 8px 25px;
-    text-transform: uppercase;
+.article-survey-cta-button:any-link {
+  display: inline-block;
+  margin-top: var(--space-xs);
+  border: 2px solid var(--color-red);
+  padding: var(--space-2xs) var(--space-m);
+  background-color: var(--color-red);
+  color: var(--color-white);
+  font-weight: 700;
+  text-transform: uppercase;
 }
 
-/* Button hover */
-.article-survey-cta a:hover {
-    background-color: #5c2642;
-    color: #fff;
-    border: 2px solid transparent;
+.article-survey-cta-button:hover,
+.article-survey-cta-button:focus-visible {
+  border-color: var(--color-plum);
+  background-color: var(--color-plum);
+  color: var(--color-white);
+  text-decoration: none;
 }
 

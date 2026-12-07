@@ -271,7 +271,7 @@
         "value": "<h1>Enter article heading</h1>"
       },
       {
-        "component": "text",
+        "component": "richtext",
         "name": "publicationDate",
         "label": "Publication Date",
         "valueType": "string",
@@ -725,112 +725,112 @@
     "fields": [
       {
         "component": "text",
-        "name": "link_title_1",
+        "name": "link1Text",
         "label": "Link 1 - Title",
         "valueType": "string"
       },
       {
         "component": "aem-content",
-        "name": "link_url_1",
+        "name": "link1",
         "label": "Link 1 - URL"
       },
       {
         "component": "text",
-        "name": "link_title_2",
+        "name": "link2Text",
         "label": "Link 2 - Title",
         "valueType": "string"
       },
       {
         "component": "aem-content",
-        "name": "link_url_2",
+        "name": "link2",
         "label": "Link 2 - URL"
       },
       {
         "component": "text",
-        "name": "link_title_3",
+        "name": "link3Text",
         "label": "Link 3 - Title",
         "valueType": "string"
       },
       {
         "component": "aem-content",
-        "name": "link_url_3",
+        "name": "link3",
         "label": "Link 3 - URL"
       },
       {
         "component": "text",
-        "name": "link_title_4",
+        "name": "link4Text",
         "label": "Link 4 - Title",
         "valueType": "string"
       },
       {
         "component": "aem-content",
-        "name": "link_url_4",
+        "name": "link4",
         "label": "Link 4 - URL"
       },
       {
         "component": "text",
-        "name": "link_title_5",
+        "name": "link5Text",
         "label": "Link 5 - Title",
         "valueType": "string"
       },
       {
         "component": "aem-content",
-        "name": "link_url_5",
+        "name": "link5",
         "label": "Link 5 - URL"
       },
       {
         "component": "text",
-        "name": "link_title_6",
+        "name": "link6Text",
         "label": "Link 6 - Title",
         "valueType": "string"
       },
       {
         "component": "aem-content",
-        "name": "link_url_6",
+        "name": "link6",
         "label": "Link 6 - URL"
       },
       {
         "component": "text",
-        "name": "link_title_7",
+        "name": "link7Text",
         "label": "Link 7 - Title",
         "valueType": "string"
       },
       {
         "component": "aem-content",
-        "name": "link_url_7",
+        "name": "link7",
         "label": "Link 7 - URL"
       },
       {
         "component": "text",
-        "name": "link_title_8",
+        "name": "link8Text",
         "label": "Link 8 - Title",
         "valueType": "string"
       },
       {
         "component": "aem-content",
-        "name": "link_url_8",
+        "name": "link8",
         "label": "Link 8 - URL"
       },
       {
         "component": "text",
-        "name": "link_title_9",
+        "name": "link9Text",
         "label": "Link 9 - Title",
         "valueType": "string"
       },
       {
         "component": "aem-content",
-        "name": "link_url_9",
+        "name": "link9",
         "label": "Link 9 - URL"
       },
       {
         "component": "text",
-        "name": "link_title_10",
+        "name": "link10Text",
         "label": "Link 10 - Title",
         "valueType": "string"
       },
       {
         "component": "aem-content",
-        "name": "link_url_10",
+        "name": "link10",
         "label": "Link 10 - URL"
       }
     ]

@@ -1,147 +1,101 @@
-
-import { createElement } from '../../scripts/aem.js';
+import { moveInstrumentation } from '../../scripts/ue.js';
 
 const DEFAULT_HEADING = 'You may also like...';
+const METADATA_TIMEOUT = 8000;
 
-/**
- * Get the authored value from a Crosswalk field.
- * AEM content references are rendered as anchor elements.
- */
-function getFieldValue(field) {
-  if (!field) return '';
-
-  const link = field.querySelector('a');
-
-  if (link) {
-    return link.getAttribute('href') || '';
-  }
-
-  return field.textContent.trim();
+function fieldValue(field) {
+  if (!field) return { href: '', source: null };
+  const link = field.querySelector('a[href]');
+  const source = link
+    || field.querySelector('[data-aue-prop], [data-richtext-prop]')
+    || field;
+  return { href: link?.getAttribute('href') || field.textContent.trim(), source };
 }
 
-/**
- * Read the title and description from the referenced page.
- */
-async function getPageMetadata(url) {
-  const pageURL = new URL(url, window.location.href);
-
-  // This implementation expects pages on the same EDS origin.
-  if (pageURL.origin !== window.location.origin) {
-    throw new Error('Article URL must belong to the same site.');
+function normalizePageURL(url) {
+  try {
+    const pageURL = new URL(url, window.location.href);
+    if (!['http:', 'https:'].includes(pageURL.protocol)
+      || pageURL.origin !== window.location.origin) return null;
+    return pageURL;
+  } catch {
+    return null;
   }
-
-  const response = await fetch(pageURL.href);
-
-  if (!response.ok) {
-    throw new Error(`Unable to load ${pageURL.href}`);
-  }
-
-  const html = await response.text();
-
-  const parser = new DOMParser();
-  const doc = parser.parseFromString(html, 'text/html');
-
-  const title =
-    doc.querySelector('meta[property="og:title"]')?.content
-    || doc.querySelector('title')?.textContent.trim()
-    || '';
-
-  const description =
-    doc.querySelector('meta[name="description"]')?.content
-    || doc.querySelector('meta[property="og:description"]')?.content
-    || '';
-
-  return {
-    title,
-    description,
-    url: pageURL.href,
-  };
 }
 
-/**
- * Create one article card.
- */
-function createArticleCard(article) {
-  const card = createElement('div', {
-    class: 'article-related-links-card',
-  });
+async function getMetadata(pageURL) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), METADATA_TIMEOUT);
+  try {
+    const response = await fetch(pageURL.href, { signal: controller.signal });
+    if (!response.ok) throw new Error(`Unable to load ${pageURL.pathname}`);
+    const html = await response.text();
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    return {
+      title: doc.querySelector('meta[property="og:title"]')?.content
+        || doc.querySelector('title')?.textContent.trim()
+        || pageURL.pathname.split('/').filter(Boolean).pop()
+        || 'Read article',
+      description: doc.querySelector('meta[name="description"]')?.content
+        || doc.querySelector('meta[property="og:description"]')?.content
+        || '',
+      url: pageURL.href,
+    };
+  } finally {
+    clearTimeout(timeout);
+  }
+}
 
-  const link = createElement('a', {
-    class: 'article-related-links-card-link',
-    href: article.url,
-    'aria-label': article.title || 'Read related article',
-  });
-
-  const title = createElement('h4');
-  title.textContent = article.title || 'Read article';
-
-  link.append(title);
-
-  const description = createElement('p');
-  description.textContent = article.description || '';
-
+function articleCard(article, source) {
+  const card = document.createElement('div');
+  card.className = 'article-related-links-card';
+  const link = document.createElement('a');
+  link.className = 'article-related-links-card-link';
+  link.href = article.url;
+  link.setAttribute('aria-label', article.title);
+  moveInstrumentation(source, link);
+  const heading = document.createElement('h3');
+  heading.textContent = article.title;
+  link.append(heading);
+  const description = document.createElement('p');
+  description.textContent = article.description;
   card.append(link, description);
-
   return card;
 }
 
-/**
- * Decorate article-related-links block.
- */
 export default async function decorate(block) {
-  // Read the authored Crosswalk fields.
-  const fields = [...block.children];
-
-  const headingText =
-    getFieldValue(fields[0]) || DEFAULT_HEADING;
-
-  const articleURLs = [
-    getFieldValue(fields[1]),
-    getFieldValue(fields[2]),
-    getFieldValue(fields[3]),
-  ].filter(Boolean);
-
-  // Create the block structure.
-  const container = createElement('div', {
-    class: 'article-related-links-container',
-  });
-
-  const heading = createElement('h2', {
-    class: 'article-related-links-heading',
-  });
-
+  const [headingField, ...linkFields] = [...block.children];
+  const headingReference = fieldValue(headingField);
+  const headingText = headingReference.href || DEFAULT_HEADING;
+  const references = linkFields.slice(0, 3)
+    .map(fieldValue)
+    .map(({ href, source }) => ({ pageURL: normalizePageURL(href), source }))
+    .filter(({ pageURL }) => pageURL);
+  const heading = document.createElement('h2');
+  heading.className = 'article-related-links-heading';
   heading.textContent = headingText;
-
-  const cardsContainer = createElement('div', {
-    class: 'article-related-links-cards',
-  });
-
-  container.append(heading, cardsContainer);
-
-  // Remove the original Crosswalk authoring markup.
+  moveInstrumentation(headingReference.source, heading);
+  const cards = document.createElement('div');
+  cards.className = 'article-related-links-cards';
+  const container = document.createElement('div');
+  container.className = 'article-related-links-container';
+  container.append(heading, cards);
   block.replaceChildren(container);
 
-  // Fetch all three page metadata records in parallel.
-  const articles = await Promise.all(
-    articleURLs.map(async (url) => {
-      try {
-        return await getPageMetadata(url);
-      } catch (error) {
-        // Keep the block functional if one article fails.
-        // eslint-disable-next-line no-console
-        console.error('Related article metadata error:', error);
-
-        return {
-          title: '',
-          description: '',
-          url: new URL(url, window.location.href).href,
-        };
-      }
-    }),
-  );
-
-  // Render the cards.
-  articles.forEach((article) => {
-    cardsContainer.append(createArticleCard(article));
-  });
+  const articles = await Promise.all(references.map(async ({ pageURL, source }) => {
+    let article;
+    try {
+      article = await getMetadata(pageURL);
+    } catch (error) {
+      // eslint-disable-next-line no-console
+      console.error('Related article metadata error:', error);
+      article = {
+        title: pageURL.pathname.split('/').filter(Boolean).pop() || 'Read article',
+        description: '',
+        url: pageURL.href,
+      };
+    }
+    return { article, source };
+  }));
+  articles.forEach(({ article, source }) => cards.append(articleCard(article, source)));
 }

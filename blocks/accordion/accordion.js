@@ -1,3 +1,5 @@
+import { moveInstrumentation } from '../../scripts/ue.js';
+
 let accordionCount = 0;
 
 export default function decorate(block) {
@@ -18,13 +20,15 @@ export default function decorate(block) {
     button.type = 'button';
     button.textContent = questionText;
     button.setAttribute('aria-expanded', 'false');
+    moveInstrumentation(questionCell, button);
 
     const answer = document.createElement('div');
     answer.className = 'accordion-answer';
     answer.id = `accordion-${accordionCount}-answer-${index}`;
     answer.hidden = true;
 
-    answer.innerHTML = answerCell.innerHTML;
+    moveInstrumentation(answerCell, answer);
+    answer.append(...answerCell.childNodes);
 
     button.setAttribute('aria-controls', answer.id);
 

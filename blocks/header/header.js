@@ -86,6 +86,85 @@ function toggleMenu(nav, navSections, forceExpanded = null) {
   }
 }
 
+async function appendConfiguredNavigation(nav, navSections, config) {
+  if (!config) return navSections;
+  const endpoint = config.dataset.apiEndpoint || config.textContent.trim();
+  config.remove();
+  if (!endpoint) return navSections;
+
+  let target = navSections;
+  if (!target) {
+    target = document.createElement('div');
+    target.className = 'nav-sections';
+    const wrapper = document.createElement('div');
+    wrapper.className = 'default-content-wrapper';
+    wrapper.append(document.createElement('ul'));
+    target.append(wrapper);
+    nav.append(target);
+  }
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+  try {
+    const url = new URL(endpoint, window.location.href);
+    if (url.protocol !== 'https:') throw new Error('Navigation endpoint must use HTTPS.');
+    const response = await fetch(url.href, {
+      headers: { Accept: 'application/json' },
+      signal: controller.signal,
+    });
+    if (!response.ok) throw new Error(`Navigation request failed with ${response.status}.`);
+    const { menu } = await response.json();
+    if (!Array.isArray(menu)) throw new Error('Navigation response must contain a menu array.');
+    let list = target.querySelector(':scope > .default-content-wrapper > ul')
+      || target.querySelector('ul');
+    if (!list) {
+      list = document.createElement('ul');
+      target.append(list);
+    }
+    menu.forEach((item) => {
+      // eslint-disable-next-line no-use-before-define
+      const itemElement = createMenuItem(item, 0);
+      if (itemElement) list.append(itemElement);
+    });
+  } catch (error) {
+    // Keep the authored navigation available when the configured API cannot be used.
+    // eslint-disable-next-line no-console
+    console.error('Navigation loading failed:', error);
+  } finally {
+    clearTimeout(timeout);
+  }
+  return target;
+}
+
+function createMenuItem(item, depth) {
+  if (!item || depth > 5 || typeof item.title !== 'string' || typeof item.url !== 'string') {
+    return null;
+  }
+  let url;
+  try {
+    url = new URL(item.url, window.location.href);
+  } catch {
+    return null;
+  }
+  if (!['http:', 'https:'].includes(url.protocol)) return null;
+  const li = document.createElement('li');
+  const link = document.createElement('a');
+  link.href = url.href;
+  link.textContent = item.title.trim();
+  if (!link.textContent) return null;
+  li.append(link);
+  if (Array.isArray(item.children)) {
+    const children = item.children.map((child) => createMenuItem(child, depth + 1))
+      .filter(Boolean);
+    if (children.length) {
+      const ul = document.createElement('ul');
+      ul.append(...children);
+      li.append(ul);
+    }
+  }
+  return li;
+}
+
 /**
  * loads and decorates the header, mainly the nav
  * @param {Element} block The header block element
@@ -95,6 +174,7 @@ export default async function decorate(block) {
   const navMeta = getMetadata('nav');
   const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/nav';
   const fragment = await loadFragment(navPath);
+  if (!fragment) return;
 
   // decorate nav DOM
   block.textContent = '';
@@ -109,13 +189,15 @@ export default async function decorate(block) {
   });
 
   const navBrand = nav.querySelector('.nav-brand');
-  const brandLink = navBrand.querySelector('.button');
+  const brandLink = navBrand?.querySelector('.button');
   if (brandLink) {
     brandLink.className = '';
     brandLink.closest('.button-container').className = '';
   }
 
-  const navSections = nav.querySelector('.nav-sections');
+  const navConfig = nav.querySelector('.header-navigation-config');
+  let navSections = nav.querySelector('.nav-sections');
+  navSections = await appendConfiguredNavigation(nav, navSections, navConfig);
   if (navSections) {
     navSections.querySelectorAll(':scope .default-content-wrapper > ul > li').forEach((navSection) => {
       const subList = navSection.querySelector(':scope > ul');

@@ -17,6 +17,25 @@ export function moveInstrumentation(from, to) {
   });
 }
 
+export function decorateSpacers(container) {
+  container.querySelectorAll('div.spacer').forEach((block) => {
+    const spacer = document.createElement('div');
+    spacer.dataset.spacer = '';
+    spacer.setAttribute('aria-hidden', 'true');
+    moveInstrumentation(block, spacer);
+
+    const option = (prefix) => [...block.classList]
+      .map((name) => name.match(new RegExp(`^${prefix}-(\\d+)$`)))
+      .find(Boolean)?.[1];
+    const height = option('height') ?? '40';
+    spacer.style.setProperty('--spacer-height', `${height}px`);
+    const mobile = option('mobile');
+    if (mobile !== undefined) spacer.style.setProperty('--spacer-mobile', `${mobile}px`);
+
+    block.replaceWith(spacer);
+  });
+}
+
 export function decorateRichtext(container = document) {
   [...container.querySelectorAll('[data-richtext-prop]')].forEach((element) => {
     if (!element.hasAttribute('data-richtext-prop')) return;

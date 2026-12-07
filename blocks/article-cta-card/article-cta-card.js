@@ -1,56 +1,47 @@
+import { moveInstrumentation } from '../../scripts/ue.js';
+
+function fieldSource(element, block) {
+  let source = element;
+  while (source && source !== block) {
+    if ([...source.attributes].some(({ name }) => (
+      name.startsWith('data-aue-') || name.startsWith('data-richtext-')
+    ))) return source;
+    source = source.parentElement;
+  }
+  return null;
+}
 
 export default function decorate(block) {
-    // Get the block's direct child elements
-    const rows = [...block.children];
+  const picture = block.querySelector('picture, img');
+  const image = picture?.matches('img') ? picture : picture?.querySelector('img');
+  const link = block.querySelector('a[href]');
+  const text = [...block.querySelectorAll('p, h1, h2, h3, h4, h5, h6')]
+    .filter((element) => !element.contains(link));
 
-    // First row: Icon
-    const iconContainer = rows[0];
+  const wrapper = document.createElement('div');
+  wrapper.className = 'article-cta-card-wrapper';
+  if (picture) {
+    const icon = document.createElement('div');
+    icon.className = 'article-cta-card-icon';
+    moveInstrumentation(fieldSource(picture, block), icon);
+    picture.classList.add('article-cta-card-image');
+    if (image) image.loading = 'lazy';
+    icon.append(picture);
+    wrapper.append(icon);
+  }
 
-    // Second row: Text and CTA
-    const contentContainer = rows[1];
-
-    // Add CSS classes for styling
-    block.classList.add('article-cta-card-wrapper');
-
-    if (iconContainer) {
-        iconContainer.classList.add('article-cta-card-icon');
-
-        const icon = iconContainer.querySelector('img');
-
-        if (icon) {
-            icon.classList.add('article-cta-card-image');
-            icon.loading = 'lazy';
-        }
-    }
-
-    if (contentContainer) {
-        contentContainer.classList.add('article-cta-card-content');
-
-        // Header paragraph
-        const textField = [...contentContainer.children].find(
-            (child) => child.textContent.trim() && !child.querySelector('a'),
-        );
-
-        if (textField) {
-            let paragraph = textField.querySelector('p');
-
-            if (!paragraph) {
-                paragraph = document.createElement('p');
-                paragraph.textContent = textField.textContent.trim();
-                textField.replaceChildren(paragraph);
-            }
-
-            paragraph.classList.add('article-cta-card-text');
-        }
-
-        // CTA button
-        const button = contentContainer.querySelector('a');
-
-        if (button) {
-            button.classList.add('article-cta-card-button');
-
-            // Preserve the author-entered link URL
-            button.setAttribute('target', '_self');
-        }
-    }
+  const content = document.createElement('div');
+  content.className = 'article-cta-card-content';
+  text.forEach((element) => {
+    element.classList.add('article-cta-card-text');
+    content.append(element);
+  });
+  if (link) {
+    link.classList.add('article-cta-card-button');
+    const source = fieldSource(link, block);
+    if (source !== link) moveInstrumentation(source, link);
+    content.append(link);
+  }
+  wrapper.append(content);
+  block.replaceChildren(wrapper);
 }

@@ -205,6 +205,25 @@ properties-panel model. Styled Text therefore uses the supported
 `core/franklin/components/block/v1/block` model/field flow while leaving OOTB Text
 unchanged.
 
+### Consolidated XWalk blocks
+
+The `features/alan` consolidation adds these optional Universal Editor blocks:
+
+- `Disclosure Links`: up to ten authored document/content links.
+- `Disclosure Section`: a heading and rich-text disclosure description.
+- `State Tabs`: two accessible state-specific rich-text panels.
+- `Spacer`: independent desktop and mobile vertical spacing.
+- `Tabs`: repeatable tabs with headings, rich text, images, and CTAs.
+- `Article Header`: article title, publication date, and share actions.
+- `Article CTA Card`: icon, rich text, and a CTA.
+- `Survey CTA`: heading, description, and survey action.
+- `Article Related Links`: up to three same-site article references with fetched metadata.
+- `Header Navigation Configuration`: optional HTTPS JSON endpoint for additional navigation items.
+
+The optional navigation endpoint must return `{ "menu": [...] }` with each item
+containing string `title` and `url` fields and optional nested `children`. Invalid
+items and failed requests are ignored while the authored header remains available.
+
 For branch testing, append `?ref=<branch>` to the **author canvas URL** in Universal
 Editor. A PR must include the matching
 `https://<branch>--eds-training--sanjeevkalwar.aem.page/<path>` test link.
