@@ -58,6 +58,36 @@ async function loadFonts() {
   }
 }
 
+
+/**
+ * Turns Spacer components into plain divs, so they are not blocks: they stay part of the
+ * section content wherever they are placed and load no block code. The height comes from the
+ * Spacer options (height-<px>, mobile-<px> or mobile-same) and is set as --spacer-height and
+ * --spacer-mobile (see styles.css). The Universal Editor instrumentation is kept, so authors can
+ * still select and edit the spacer.
+ * @param {Element} container The element to look for spacers in
+ */
+export function decorateSpacers(container) {
+  container.querySelectorAll('div.spacer').forEach((block) => {
+    const spacer = document.createElement('div');
+    spacer.dataset.spacer = '';
+    spacer.setAttribute('aria-hidden', 'true');
+    [...block.attributes]
+      .filter(({ name }) => name.startsWith('data-aue-') || name.startsWith('data-richtext-'))
+      .forEach(({ name, value }) => spacer.setAttribute(name, value));
+
+    const option = (prefix) => [...block.classList]
+      .map((name) => name.match(new RegExp(`^${prefix}-(\\d+)$`)))
+      .find(Boolean)?.[1];
+    const height = option('height') ?? '40';
+    spacer.style.setProperty('--spacer-height', `${height}px`);
+    const mobile = option('mobile');
+    if (mobile !== undefined) spacer.style.setProperty('--spacer-mobile', `${mobile}px`);
+
+    block.replaceWith(spacer);
+  });
+}
+
 /**
  * Turns `/widgets/...` links into widget blocks.
  * @param {Element} main The container element
@@ -164,6 +194,7 @@ function decorateButtons(main) {
 export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
+  decorateSpacers(main);
   if (main.hasAttribute('data-aue-resource')) decorateAuthoringSections(main);
   else decorateSections(main);
   decorateSectionMetadata(main);

@@ -20,16 +20,13 @@
       "dynamic-dog-image",
       "list-dynamic-artwork",
       "feature-card",
-      "fragment",
-      "carousel",
-      "dynamic-dog-image",
-      "list-dynamic-artwork",
       "media-list",
       "split-banner",
       "accordion",
       "state-tabs",
       "disclosure-section",
-      "disclosure-links"
+      "disclosure-links",
+      "spacer"
     ]
   },
   {
