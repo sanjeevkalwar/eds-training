@@ -32,6 +32,14 @@
   --gradient-red-plum: linear-gradient(90deg, #eb0028, #760014, #5c2642);
   --gradient-red-plum-diagonal: linear-gradient(135deg, #eb0028, #760014, #5c2642);
 
+  /* Jackson Styled Text palette */
+  --jackson-red: #c8102e;
+  --jackson-plum: #3b052e;
+  --jackson-beige: #dbcfc7;
+  --jackson-light-beige: #f8f5f4;
+  --jackson-light-grey: #dadada;
+  --jackson-white: #fff;
+
   /* roles */
   --background-color: var(--color-white);
   --text-color: var(--color-black);

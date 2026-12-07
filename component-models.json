@@ -1859,6 +1859,207 @@
     ]
   },
   {
+    "id": "styled-text",
+    "fields": [
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "content",
+        "label": "Content",
+        "value": ""
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "fontFamily",
+        "label": "Font Family",
+        "value": "",
+        "options": [
+          {
+            "name": "Default / Inherit",
+            "value": ""
+          },
+          {
+            "name": "Body font",
+            "value": "body"
+          },
+          {
+            "name": "Heading font",
+            "value": "heading"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "fontSize",
+        "label": "Font Size",
+        "value": "",
+        "options": [
+          {
+            "name": "Default / Inherit",
+            "value": ""
+          },
+          {
+            "name": "Body Extra Small",
+            "value": "body-xs"
+          },
+          {
+            "name": "Body Small",
+            "value": "body-s"
+          },
+          {
+            "name": "Body Medium",
+            "value": "body-m"
+          },
+          {
+            "name": "Heading Extra Small",
+            "value": "heading-xs"
+          },
+          {
+            "name": "Heading Small",
+            "value": "heading-s"
+          },
+          {
+            "name": "Heading Medium",
+            "value": "heading-m"
+          },
+          {
+            "name": "Heading Large",
+            "value": "heading-l"
+          },
+          {
+            "name": "Heading Extra Large",
+            "value": "heading-xl"
+          },
+          {
+            "name": "Heading XXL",
+            "value": "heading-xxl"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "fontWeight",
+        "label": "Font Weight",
+        "value": "",
+        "description": "Body font supports 400, 500 and 700. Heading font is bold (700) only.",
+        "options": [
+          {
+            "name": "Default / Inherit",
+            "value": ""
+          },
+          {
+            "name": "Regular (400)",
+            "value": "400"
+          },
+          {
+            "name": "Medium (500)",
+            "value": "500"
+          },
+          {
+            "name": "Bold (700)",
+            "value": "700"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "textColor",
+        "label": "Text Color",
+        "value": "",
+        "description": "On Plum or Red backgrounds, leave Text Color at Default / Inherit. Jackson Red is not WCAG AA on Beige or Light Grey.",
+        "options": [
+          {
+            "name": "Default / Inherit",
+            "value": ""
+          },
+          {
+            "name": "Default Text",
+            "value": "text"
+          },
+          {
+            "name": "Dark Gray",
+            "value": "dark"
+          },
+          {
+            "name": "Jackson Red",
+            "value": "red"
+          },
+          {
+            "name": "Jackson Plum",
+            "value": "plum"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "textAlign",
+        "label": "Text Alignment",
+        "value": "",
+        "options": [
+          {
+            "name": "Default / Inherit",
+            "value": ""
+          },
+          {
+            "name": "Left",
+            "value": "left"
+          },
+          {
+            "name": "Center",
+            "value": "center"
+          },
+          {
+            "name": "Right",
+            "value": "right"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "backgroundColor",
+        "label": "Background Color",
+        "value": "",
+        "description": "Plum and red surfaces use white inherited text. Leave Text Color and inline colors unselected there.",
+        "options": [
+          {
+            "name": "Default / Inherit",
+            "value": ""
+          },
+          {
+            "name": "White",
+            "value": "white"
+          },
+          {
+            "name": "Light Beige",
+            "value": "light-beige"
+          },
+          {
+            "name": "Beige",
+            "value": "beige"
+          },
+          {
+            "name": "Light Grey",
+            "value": "light-grey"
+          },
+          {
+            "name": "Jackson Plum",
+            "value": "plum"
+          },
+          {
+            "name": "Jackson Red",
+            "value": "red"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "tabs-item",
     "fields": [
       {

@@ -123,6 +123,88 @@ paths specified by page metadata). Create and preview those pages in the chosen
 content source. They currently return 404 on this repository's preview, so local
 testing reports header/footer loading errors until that content is supplied.
 
+### Styled Text
+
+`Styled Text` is an optional XWalk block for content that needs component-level
+typography beyond the OOTB Text component. The existing Text component remains in
+the picker and keeps its native Universal Editor rich text behavior.
+
+Authors can configure the native `Content` rich text field, font family, font
+size, font weight, text color, and text alignment independently for each Styled
+Text instance. Select **Default / Inherit** to retain the site's existing style.
+Only values backed by existing typography and color tokens are available.
+Use the native RTE **Text Color** style picker for selected words or phrases.
+The properties-panel **Text Color** applies to the whole block. The optional
+**Background Color** supports Default / Inherit, White, Light Beige, Beige,
+Light Grey, Jackson Plum, and Jackson Red. Plum and red backgrounds use
+white inherited text; explicit whole-block or inline text colors can still create
+contrast failures and must be reviewed in the rendered result.
+
+Content uses the same native Universal Editor RTE capabilities as normal text:
+paragraphs and headings, bold, italic, underline, strike-through, inline code,
+ordered and unordered lists, links, images, tables, alignment, direction,
+indentation, superscript/subscript, paste, remove formatting, and full-screen
+editing. The Content area is instrumented for in-context editing; authors can
+select only specific words and apply native inline formatting.
+
+Body font supports weights 400, 500, and 700. Heading font supports 700 only;
+selecting an incompatible explicit weight is corrected to 700 during decoration.
+The block preserves the authored semantic rich text and Universal Editor
+instrumentation rather than rebuilding the content as HTML.
+
+The block is a key-value XWalk model so each configuration property is delivered
+with a stable name:
+
+| Property | Purpose |
+| --- | --- |
+| `content` | Native semantic rich text |
+| `fontFamily` | Default, body font, or heading font |
+| `fontSize` | Existing body or heading size tokens |
+| `fontWeight` | Existing 400, 500, or 700 weights |
+| `textColor` | Default text, dark gray, Jackson red, or Jackson plum |
+| `textAlign` | Default, left, center, or right |
+| `backgroundColor` | Default, white, Jackson neutral, plum, or red background |
+
+Author-facing values map to existing tokens as follows:
+
+| Author option | Stored value | CSS token |
+| --- | --- | --- |
+| Body font | `body` | `--body-font-family` |
+| Heading font | `heading` | `--heading-font-family` |
+| Body Extra Small | `body-xs` | `--body-font-size-xs` |
+| Body Small | `body-s` | `--body-font-size-s` |
+| Body Medium | `body-m` | `--body-font-size-m` |
+| Heading Extra Small through Heading XXL | `heading-xs` through `heading-xxl` | Corresponding `--heading-font-size-*` token |
+| Default Text | `text` | `--text-color` (`#131313`) |
+| Dark Gray | `dark` | `--dark-color` (`#505050`) |
+| Jackson Red | `red` | `--jackson-red` (`#c8102e`) |
+| Jackson Plum | `plum` | `--jackson-plum` (`#3b052e`) |
+
+Jackson Red and Jackson Plum backgrounds automatically use white inherited text
+and links. Explicit whole-block or inline color selections always take precedence
+and can produce inaccessible combinations; rendered contrast must be checked
+before production use.
+
+#### POC demonstration
+
+1. Add an OOTB Text component and retain all default styling.
+2. Add a Styled Text block with every option set to **Default / Inherit**.
+3. Add a second Styled Text block with Heading font, a heading size, 700,
+   Dark Gray, and Center alignment.
+4. Use bold, italic, a link, and a list in either Styled Text instance.
+5. Save and reopen the test page, then verify every value persists.
+6. Preview the branch and confirm the three components render independently.
+7. Select individual words in Content, use the RTE Text Color style picker, save,
+   and reopen to confirm the inline colors persist.
+8. Do not publish to live or merge the feature branch.
+
+The initial OOTB Text styling spike confirmed that its native rich text remained
+available in this AEM environment, but the core
+`core/franklin/components/text/v1/text` component did not expose the added
+properties-panel model. Styled Text therefore uses the supported
+`core/franklin/components/block/v1/block` model/field flow while leaving OOTB Text
+unchanged.
+
 For branch testing, append `?ref=<branch>` to the **author canvas URL** in Universal
 Editor. A PR must include the matching
 `https://<branch>--eds-training--sanjeevkalwar.aem.page/<path>` test link.

@@ -27,7 +27,8 @@
       "disclosure-section",
       "disclosure-links",
       "spacer",
-      "tabs"
+      "tabs",
+      "styled-text"
     ]
   },
   {
@@ -65,6 +66,106 @@
     "components": [
       "hero-tab"
     ]
+  },
+  {
+    "id": "styled-text-rte",
+    "rte": {
+      "toolbar": {
+        "format": [
+          "bold",
+          "italic",
+          "underline",
+          "strike",
+          "code_inline"
+        ],
+        "alignment": [
+          "left",
+          "center",
+          "right",
+          "justify"
+        ],
+        "direction": [
+          "rtl",
+          "ltr"
+        ],
+        "indentation": [
+          "indent",
+          "outdent"
+        ],
+        "blocks": [
+          "paragraph",
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "code_block",
+          "blockquote"
+        ],
+        "list": [
+          "bullet_list",
+          "ordered_list"
+        ],
+        "insert": [
+          "link",
+          "unlink",
+          "image",
+          "table",
+          "special_characters"
+        ],
+        "sr_script": [
+          "superscript",
+          "subscript"
+        ],
+        "advanced": [
+          "classes"
+        ],
+        "editor": [
+          "removeformat",
+          "clean_unsupported_tags",
+          "paste_text",
+          "fullscreen",
+          "find_and_replace"
+        ],
+        "sections": [
+          "blocks",
+          "format",
+          "alignment",
+          "direction",
+          "indentation",
+          "list",
+          "insert",
+          "sr_script",
+          "advanced",
+          "editor"
+        ]
+      },
+      "actions": {
+        "classes": {
+          "label": "Text Color",
+          "showMarkers": true,
+          "options": [
+            {
+              "label": "Default Text",
+              "value": "styled-text-inline-color-text"
+            },
+            {
+              "label": "Dark Gray",
+              "value": "styled-text-inline-color-dark"
+            },
+            {
+              "label": "Jackson Red",
+              "value": "styled-text-inline-color-red"
+            },
+            {
+              "label": "Jackson Plum",
+              "value": "styled-text-inline-color-plum"
+            }
+          ]
+        }
+      }
+    }
   },
   {
     "id": "tabs",

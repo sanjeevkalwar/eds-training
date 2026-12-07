@@ -1,0 +1,173 @@
+.styled-text-content {
+  overflow-wrap: anywhere;
+}
+
+.styled-text-font-family-body .styled-text-content,
+.styled-text-font-family-body .styled-text-content :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--body-font-family);
+}
+
+.styled-text-font-family-heading .styled-text-content,
+.styled-text-font-family-heading .styled-text-content :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--heading-font-family);
+}
+
+.styled-text-font-size-body-xs .styled-text-content,
+.styled-text-font-size-body-xs .styled-text-content :is(h1, h2, h3, h4, h5, h6) {
+  font-size: var(--body-font-size-xs);
+}
+
+.styled-text-font-size-body-s .styled-text-content,
+.styled-text-font-size-body-s .styled-text-content :is(h1, h2, h3, h4, h5, h6) {
+  font-size: var(--body-font-size-s);
+}
+
+.styled-text-font-size-body-m .styled-text-content,
+.styled-text-font-size-body-m .styled-text-content :is(h1, h2, h3, h4, h5, h6) {
+  font-size: var(--body-font-size-m);
+}
+
+.styled-text-font-size-heading-xs .styled-text-content,
+.styled-text-font-size-heading-xs .styled-text-content :is(h1, h2, h3, h4, h5, h6) {
+  font-size: var(--heading-font-size-xs);
+}
+
+.styled-text-font-size-heading-s .styled-text-content,
+.styled-text-font-size-heading-s .styled-text-content :is(h1, h2, h3, h4, h5, h6) {
+  font-size: var(--heading-font-size-s);
+}
+
+.styled-text-font-size-heading-m .styled-text-content,
+.styled-text-font-size-heading-m .styled-text-content :is(h1, h2, h3, h4, h5, h6) {
+  font-size: var(--heading-font-size-m);
+}
+
+.styled-text-font-size-heading-l .styled-text-content,
+.styled-text-font-size-heading-l .styled-text-content :is(h1, h2, h3, h4, h5, h6) {
+  font-size: var(--heading-font-size-l);
+}
+
+.styled-text-font-size-heading-xl .styled-text-content,
+.styled-text-font-size-heading-xl .styled-text-content :is(h1, h2, h3, h4, h5, h6) {
+  font-size: var(--heading-font-size-xl);
+}
+
+.styled-text-font-size-heading-xxl .styled-text-content,
+.styled-text-font-size-heading-xxl .styled-text-content :is(h1, h2, h3, h4, h5, h6) {
+  font-size: var(--heading-font-size-xxl);
+}
+
+.styled-text-font-weight-400 .styled-text-content,
+.styled-text-font-weight-400 .styled-text-content :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: 400;
+}
+
+.styled-text-font-weight-500 .styled-text-content,
+.styled-text-font-weight-500 .styled-text-content :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: 500;
+}
+
+.styled-text-font-weight-700 .styled-text-content,
+.styled-text-font-weight-700 .styled-text-content :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: 700;
+}
+
+.styled-text-text-color-text .styled-text-content {
+  color: var(--text-color);
+}
+
+.styled-text-text-color-dark .styled-text-content {
+  color: var(--color-charcoal);
+}
+
+.styled-text-text-color-red .styled-text-content {
+  color: var(--jackson-red);
+}
+
+.styled-text-text-color-plum .styled-text-content {
+  color: var(--jackson-plum);
+}
+
+.styled-text .styled-text-inline-color-text {
+  color: var(--text-color);
+}
+
+.styled-text .styled-text-inline-color-dark {
+  color: var(--color-charcoal);
+}
+
+.styled-text .styled-text-inline-color-red {
+  color: var(--jackson-red);
+}
+
+.styled-text .styled-text-inline-color-plum {
+  color: var(--jackson-plum);
+}
+
+.styled-text-text-align-left .styled-text-content {
+  text-align: left;
+}
+
+.styled-text-text-align-center .styled-text-content {
+  text-align: center;
+}
+
+.styled-text-text-align-right .styled-text-content {
+  text-align: right;
+}
+
+.styled-text-background-color-white,
+.styled-text-background-color-light-beige,
+.styled-text-background-color-beige,
+.styled-text-background-color-light-grey,
+.styled-text-background-color-plum,
+.styled-text-background-color-red {
+  padding: 16px 20px;
+  border-radius: 8px;
+}
+
+.styled-text-background-color-white {
+  background-color: var(--jackson-white);
+}
+
+.styled-text-background-color-light-beige {
+  background-color: var(--jackson-light-beige);
+}
+
+.styled-text-background-color-beige {
+  background-color: var(--jackson-beige);
+}
+
+.styled-text-background-color-light-grey {
+  background-color: var(--jackson-light-grey);
+}
+
+.styled-text-background-color-plum {
+  background-color: var(--jackson-plum);
+}
+
+.styled-text-background-color-red {
+  background-color: var(--jackson-red);
+}
+
+.styled-text-background-color-plum:not([class*="styled-text-text-color-"]) .styled-text-content,
+.styled-text-background-color-red:not([class*="styled-text-text-color-"]) .styled-text-content {
+  color: var(--jackson-white);
+}
+
+.styled-text-background-color-plum:not([class*="styled-text-text-color-"]) a:any-link,
+.styled-text-background-color-red:not([class*="styled-text-text-color-"]) a:any-link {
+  color: var(--jackson-white);
+  text-decoration: underline;
+}
+
+@media (width >= 600px) {
+  .styled-text-background-color-white,
+  .styled-text-background-color-light-beige,
+  .styled-text-background-color-beige,
+  .styled-text-background-color-light-grey,
+  .styled-text-background-color-plum,
+  .styled-text-background-color-red {
+    padding: 24px 32px;
+  }
+}
